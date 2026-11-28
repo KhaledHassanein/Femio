@@ -252,7 +252,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(space5, space4, space5, fabClearance),
             children: [
-              TabHeader(title: l.calendarTitle),
+              TabHeader(title: l.calendarTitle, controller: widget.controller),
               const SizedBox(height: space4),
               if (pregnant) ...[
                 PregnancyWeekStrip(edd: profile.edd!, today: widget.today, library: widget.library ?? Library()),

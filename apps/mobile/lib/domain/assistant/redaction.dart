@@ -77,6 +77,8 @@ CloudSafeText? toCloudSafe(String question) {
     final cut = text.lastIndexOf(' ', maxCloudQuestionChars);
     text = text.substring(0, cut > 0 ? cut : maxCloudQuestionChars);
   }
-  if (words(text).length < 2) return null;
+  // One topic word ("heartburn") says nothing about her; only an empty remainder stays home
+  // (owner 2026-11-28: a one-word question was wrongly told "it is about you").
+  if (words(text).isEmpty) return null;
   return CloudSafeText._(text);
 }

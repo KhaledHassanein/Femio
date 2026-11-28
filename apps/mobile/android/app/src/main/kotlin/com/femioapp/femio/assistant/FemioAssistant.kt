@@ -37,6 +37,9 @@ import android.net.Uri
 import android.os.SystemClock
 import android.util.Log
 import com.femioapp.femio.BuildConfig
+import com.google.android.gms.tasks.Tasks
+import com.google.firebase.appcheck.FirebaseAppCheck
+import java.util.concurrent.TimeUnit
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
@@ -105,6 +108,12 @@ private const val LOG_MESSAGE_LIMIT = 300
 
 /** The longest technical detail the Cloud boost check shows her under its result. */
 private const val DETAIL_LIMIT = 240
+
+/** The check's line may carry the App Check probe after the call's own error. */
+private const val CHECK_DETAIL_LIMIT = 480
+
+/** Seconds the App Check probe waits for a fresh token. */
+private const val PROBE_TIMEOUT_S = 20L
 
 /** The fixed, public sentence the Cloud boost check sends. Nothing about her. */
 const val CLOUD_CHECK_PROMPT = "Reply with the single word OK."
@@ -313,13 +322,30 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
         } catch (e: Exception) {
             val reason = failureReason(e)
             logFailure("check", reason, e)
+            // The server only says "App Check token is invalid"; asking App Check for a fresh
+            // token surfaces Play Integrity's own error, which names the console setting to fix.
+            val probe = if (reason == "app_check") " | token: ${appCheckProbe()}" else ""
             mapOf(
                 "ok" to false,
                 "reason" to reason,
-                "detail" to failureDetail(e),
+                "detail" to (failureDetail(e) + probe).take(CHECK_DETAIL_LIMIT),
                 "ms" to (SystemClock.elapsedRealtime() - started).toInt(),
             )
         }
+    }
+
+    /**
+     * Asks App Check for a fresh token and returns "ok", or the error chain that stopped it
+     * (for example a Play Integrity error code). Used only by the manual Cloud boost check.
+     */
+    private suspend fun appCheckProbe(): String = try {
+        val firebase = firebase() ?: return "not_configured"
+        withContext(Dispatchers.IO) {
+            Tasks.await(FirebaseAppCheck.getInstance(firebase).getAppCheckToken(true), PROBE_TIMEOUT_S, TimeUnit.SECONDS)
+        }
+        "ok"
+    } catch (t: Exception) {
+        failureDetail(if (t is java.util.concurrent.ExecutionException && t.cause != null) t.cause!! else t)
     }
 
     /** "ON_DEVICE" or "IN_CLOUD", spelled here so Dart never depends on the SDK's toString. */

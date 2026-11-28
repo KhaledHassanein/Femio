@@ -139,6 +139,10 @@ void main() {
         expect(toCloudSafe(t), isNull, reason: t);
       }
     });
+    test('a one-word topic may go; numbers alone may not', () {
+      expect(toCloudSafe('heartburn')?.value, 'heartburn');
+      expect(toCloudSafe('28'), isNull);
+    });
     test('"my" does not match "myth"', () {
       expect(isAboutHer('Is it a myth that pineapple helps?'), isFalse);
     });

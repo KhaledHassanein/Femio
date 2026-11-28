@@ -27,7 +27,6 @@ import '../help/help_now_screen.dart';
 import '../help/red_flags_screen.dart';
 import '../pregnancy/this_week_card.dart';
 import 'stage_cards.dart';
-import '../settings/settings_screen.dart';
 import '../../widgets/tab_header.dart';
 import '../record/medicines_screen.dart';
 import '../../domain/assistant/safety.dart' show postpartumWarningDays;
@@ -96,15 +95,7 @@ class TodayScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 HelpNowButton(color: p.dangerText),
-                IconButton(
-                  tooltip: l.settingsTitle,
-                  icon: Icon(Icons.settings_outlined, color: p.textMuted),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => SettingsScreen(controller: controller),
-                    ),
-                  ),
-                ),
+                SettingsButton(controller: controller, color: p.textMuted),
               ],
             ),
             const SizedBox(height: space1),

@@ -52,7 +52,7 @@ class _LearnScreenState extends State<LearnScreen> {
             return ListView(
               padding: const EdgeInsets.fromLTRB(space5, space3, space5, fabClearance),
               children: [
-                TabHeader(title: l.learnTitle),
+                TabHeader(title: l.learnTitle, controller: widget.controller),
                 const SizedBox(height: space1),
                 Text(l.learnSub, style: t.bodyMedium?.copyWith(color: p.textMuted)),
                 const SizedBox(height: space4),

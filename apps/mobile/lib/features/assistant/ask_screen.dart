@@ -11,6 +11,9 @@
 //      (a CloudSafeText) and the public passages may go to the hybrid call;
 //   5. otherwise she reads the passages word for word. Every answer lists its sources.
 
+import 'dart:io' show Platform;
+import 'dart:isolate';
+
 import 'package:flutter/material.dart';
 
 import '../../app.dart';
@@ -46,6 +49,29 @@ enum _Stage { asking, confirming, working, answered }
 
 /// Wraps [s] in a left-to-right isolate (U+2066 … U+2069) so Arabic text around it does not
 /// reorder its digits and dots.
+/// Long enough for the "Searching" state to paint before the synchronous search starts.
+const _paintPause = Duration(milliseconds: 50);
+
+/// Widget tests drive fake time, which a background isolate would escape; the app runs the
+/// searches off the UI thread so the spinner keeps turning.
+final bool _offMain = !Platform.environment.containsKey('FLUTTER_TEST');
+
+/// Runs [work] on a background isolate in the app, inline in tests or if the isolate fails.
+Future<T> _searchOffMain<T>(T Function() work) async {
+  if (!_offMain) return work();
+  try {
+    return await Isolate.run(work);
+  } on Object {
+    return work();
+  }
+}
+
+// Top-level so each closure captures only its arguments, never the screen's state.
+Future<RegistryAnswer> _registryOffMain(String q, SourceRegistry registry, String? goal, String lang) =>
+    _searchOffMain(() => searchRegistry(q, registry, goal: goal, lang: lang));
+
+Future<List<GuideHit>> _guidesOffMain(String q, List<GuideText> texts) => _searchOffMain(() => searchGuides(q, texts));
+
 String _ltrIsolate(String s) => '${String.fromCharCode(0x2066)}$s${String.fromCharCode(0x2069)}';
 
 /// The Ask femio screen. [library] supplies the related guides; [controller] supplies her life
@@ -115,20 +141,24 @@ class _AskScreenState extends State<AskScreen> {
       _summary = null;
       _note = null;
       _origin = AnswerOrigin.verbatim;
+      // The spinner shows at once: the searches below run on this thread and took seconds on
+      // a real phone, which read as a frozen app (owner 2026-11-28).
+      if (_signal == SafetySignal.none) _stage = _Stage.working;
     });
+    if (_signal == SafetySignal.none) await Future<void>.delayed(_paintPause);
     _guides = await _related(q, lang);
     if (_signal != SafetySignal.none) {
       if (mounted) setState(() => _stage = _Stage.asking);
       return;
     }
-    setState(() => _stage = _Stage.working);
     final registry = widget.registry ?? await loadTrustedRegistry();
     _registryVersion = registry.version;
-    var found = searchRegistry(q, registry, goal: profile?.goal.name, lang: lang);
+    final goal = profile?.goal.name;
+    var found = await _registryOffMain(q, registry, goal, lang);
     if (found.notCovered) {
       // The passages are in English: her words, translated on the phone, may find them.
       final english = await gateway.questionInEnglish(q, lang);
-      if (english != null) found = searchRegistry(english, registry, goal: profile?.goal.name, lang: lang);
+      if (english != null) found = await _registryOffMain(english, registry, goal, lang);
     }
     if (found.notCovered) {
       if (mounted) setState(() => (_found = found, _stage = _Stage.answered));
@@ -232,13 +262,17 @@ class _AskScreenState extends State<AskScreen> {
 
   String _today() => widget.today ?? todayISO();
 
+  /// The question box and Ask button work before a search and after an answer.
+  bool get _canAsk => _stage == _Stage.asking || _stage == _Stage.answered;
+
   Future<List<GuideHit>> _related(String q, String lang) async {
     final library = widget.library;
     if (library == null) return const [];
     try {
       final articles = await library.articles(lang);
       _articles = {for (final a in articles) a.slug: a};
-      return searchGuides(q, [for (final a in articles) guideTextOf(a)]);
+      final texts = [for (final a in articles) guideTextOf(a)];
+      return await _guidesOffMain(q, texts);
     } on Object {
       return const [];
     }
@@ -275,7 +309,9 @@ class _AskScreenState extends State<AskScreen> {
               controller: _question,
               minLines: 1,
               maxLines: 4,
-              enabled: _stage == _Stage.asking,
+              // Editable after an answer too: she can change the words and ask again at once
+              // (owner 2026-11-28: the Ask button seemed gone once an answer showed).
+              enabled: _canAsk,
               // Her question stays in full colour above the answer; a disabled grey reads as
               // if it were a hint she has not typed.
               style: t.bodyLarge?.copyWith(color: p.text),
@@ -284,10 +320,10 @@ class _AskScreenState extends State<AskScreen> {
               decoration: InputDecoration(
                 hintText: askHintFor(l, hintStage(_profile)),
                 border: const OutlineInputBorder(),
-                suffixIcon: AssistantInputActions(text: _question, controller: widget.controller, today: _today(), enabled: _stage == _Stage.asking),
+                suffixIcon: AssistantInputActions(text: _question, controller: widget.controller, today: _today(), enabled: _canAsk),
               ),
             ),
-            if (_stage == _Stage.asking) ...[
+            if (_canAsk) ...[
               const SizedBox(height: space3),
               FilledButton.icon(onPressed: _ask, icon: const Icon(Icons.search_rounded), label: Text(l.askAction)),
             ],

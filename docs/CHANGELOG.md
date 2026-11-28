@@ -3,6 +3,8 @@ All notable changes to Femio V2.
 
 ## [Unreleased]
 ### Changed
+- **Ask femio no longer looks frozen.** It shows that it is searching straight away, and the search runs in the background. You can change your question and ask again without starting over, and a one-word question can use Cloud boost. Build 6 (1.0.0).
+- **Settings is on every tab**, next to Help now.
 - **Reports and notes can be read in the cloud on phones without built-in AI.** If you turn on cloud reading in Cloud boost, Read a report, After a visit and Say it can use Google's cloud AI. Each time, femio shows you exactly what would be sent and sends it only when you tap Send. Build 5 (1.0.0).
 - **Check Cloud boost shows technical details** when it fails, so the exact cause can be read from one screenshot.
 - **Cloud boost is offered when your phone has no built-in AI.** Ask femio and Settings → Assistant show a button to turn it on, and your question is answered again once you do. The Cloud boost status messages are clearer.

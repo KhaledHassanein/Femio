@@ -152,7 +152,7 @@ class LogScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(space5, space4, space5, fabClearance),
             children: [
-              TabHeader(title: l.logTitle),
+              TabHeader(title: l.logTitle, controller: controller),
               const SizedBox(height: space3),
               Container(
                 decoration: BoxDecoration(
