@@ -66,6 +66,9 @@ class _FakeDevice implements DocumentSource {
   Future<PickedDocument?> takePhoto() async => nextPhoto;
 
   @override
+  Future<PickedDocument?> pickFromGallery() async => nextPhoto;
+
+  @override
   Future<List<Uint8List>> pdfPages(Uint8List pdf) async => pages;
 
   @override

@@ -5137,4 +5137,92 @@ class L10nFr extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get chatAttachKept => 'Conservé dans Mes documents sur ce téléphone';
+
+  @override
+  String get chatAttachRemove => 'Retirer';
+
+  @override
+  String chatReadMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'et $count autres',
+      one: 'et 1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatReadTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'femio a lu $count éléments de votre fichier',
+      one: 'femio a lu 1 élément de votre fichier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatReadSave => 'Vérifier et enregistrer dans mon dossier';
+
+  @override
+  String get chatSend => 'Envoyer';
+
+  @override
+  String get chatAttachTitle =>
+      'Ajouter un compte rendu, une ordonnance ou un résultat';
+
+  @override
+  String get chatAttachGallery => 'Photothèque';
+
+  @override
+  String get chatAttachWhy =>
+      'femio lit les comptes rendus, ordonnances et résultats d’analyses, puis répond à partir de sources fiables. Elle n’évalue pas les photos du corps.';
+
+  @override
+  String get chatAboutAttachment => 'Que dit ce document ?';
+
+  @override
+  String get chatReading => 'Lecture de votre fichier…';
+
+  @override
+  String get chatAttachNoAi =>
+      'Ce téléphone n’a pas d’IA capable de lire les images, donc femio n’a pas pu lire votre fichier. Il est conservé dans Mes documents, et vous pouvez saisir les résultats.';
+
+  @override
+  String get chatAttachNothing =>
+      'femio n’a trouvé aucun compte rendu, ordonnance ou résultat dans ce fichier. Elle n’évalue pas les photos du corps ; votre soignant le peut.';
+
+  @override
+  String get chatNew => 'Nouvelle discussion';
+
+  @override
+  String get chatFollowUpHint => 'Posez une autre question…';
+
+  @override
+  String get chatStarterAttach =>
+      'Poser une question sur un compte rendu ou un résultat';
+
+  @override
+  String get chatStarterPeriod =>
+      'Qu’est-ce qui soulage les crampes de règles ?';
+
+  @override
+  String get chatStarterTtc => 'Quand se situe la période fertile ?';
+
+  @override
+  String get chatStarterPregnant =>
+      'Qu’est-ce qui soulage les brûlures d’estomac pendant la grossesse ?';
+
+  @override
+  String get chatStarterPostpartum =>
+      'Qu’est-ce qui soulage les mamelons douloureux pendant l’allaitement ?';
+
+  @override
+  String get chatStarterMenopause =>
+      'Qu’est-ce qui soulage les bouffées de chaleur ?';
 }

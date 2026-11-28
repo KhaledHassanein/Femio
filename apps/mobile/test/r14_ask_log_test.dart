@@ -96,7 +96,7 @@ Widget _app(String lang, Brightness b, Widget home) => MaterialApp(
 
 Future<void> _ask(WidgetTester tester, String q) async {
   await tester.enterText(find.byType(TextField).first, q);
-  await tester.tap(find.byIcon(Icons.search_rounded));
+  await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
   await tester.pumpAndSettle();
 }
 

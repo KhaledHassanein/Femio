@@ -5108,4 +5108,87 @@ class L10nEs extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get chatAttachKept => 'Guardado en Mis documentos en este teléfono';
+
+  @override
+  String get chatAttachRemove => 'Quitar';
+
+  @override
+  String chatReadMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'y $count más',
+      one: 'y 1 más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatReadTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'femio leyó $count elementos de tu archivo',
+      one: 'femio leyó 1 elemento de tu archivo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatReadSave => 'Revisar y guardar en mi registro';
+
+  @override
+  String get chatSend => 'Enviar';
+
+  @override
+  String get chatAttachTitle => 'Añadir un informe, una receta o un resultado';
+
+  @override
+  String get chatAttachGallery => 'Galería de fotos';
+
+  @override
+  String get chatAttachWhy =>
+      'femio lee informes, recetas y resultados de análisis, y responde con fuentes de confianza. No evalúa fotos del cuerpo.';
+
+  @override
+  String get chatAboutAttachment => '¿Qué dice esto?';
+
+  @override
+  String get chatReading => 'Leyendo tu archivo…';
+
+  @override
+  String get chatAttachNoAi =>
+      'Este teléfono no tiene una IA que lea imágenes, así que femio no pudo leer tu archivo. Está guardado en Mis documentos y puedes escribir los resultados.';
+
+  @override
+  String get chatAttachNothing =>
+      'femio no encontró ningún informe, receta o resultado en este archivo. No evalúa fotos del cuerpo; tu profesional de salud sí puede.';
+
+  @override
+  String get chatNew => 'Nuevo chat';
+
+  @override
+  String get chatFollowUpHint => 'Haz otra pregunta…';
+
+  @override
+  String get chatStarterAttach => 'Preguntar por un informe o resultado';
+
+  @override
+  String get chatStarterPeriod => '¿Qué ayuda con los cólicos menstruales?';
+
+  @override
+  String get chatStarterTtc => '¿Cuándo es la ventana fértil?';
+
+  @override
+  String get chatStarterPregnant => '¿Qué alivia la acidez en el embarazo?';
+
+  @override
+  String get chatStarterPostpartum =>
+      '¿Qué alivia los pezones doloridos al dar el pecho?';
+
+  @override
+  String get chatStarterMenopause => '¿Qué alivia los sofocos?';
 }

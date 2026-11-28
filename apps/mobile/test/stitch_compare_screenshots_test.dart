@@ -227,7 +227,7 @@ void main() {
       final c = await _controller(_ttcRegular(lang), lang);
       await tester.pumpWidget(_wrap(lang, b, bridge, AskScreen(controller: c, registry: _registry, today: _today)));
       await tester.enterText(find.byType(TextField).first, arabic ? 'ما الذي يخفف مغص الدورة؟' : 'what helps with period cramps?');
-      await tester.tap(find.byIcon(Icons.search_rounded));
+      await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.verified_rounded), findsOneWidget);
       await _shoot('5_ask_femio', lang, b);

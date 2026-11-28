@@ -30,3 +30,12 @@ String askHintFor(L10n l, StageBand stage) => switch (stage) {
       StageBand.postpartum => l.askHintPostpartum,
       StageBand.menopause => l.askHintMenopause,
     };
+
+/// The Ask femio starter question for [stage]: a general question, so it can use Cloud boost.
+String askStarterFor(L10n l, StageBand stage) => switch (stage) {
+      StageBand.period => l.chatStarterPeriod,
+      StageBand.ttc => l.chatStarterTtc,
+      StageBand.pregnant => l.chatStarterPregnant,
+      StageBand.postpartum => l.chatStarterPostpartum,
+      StageBand.menopause => l.chatStarterMenopause,
+    };

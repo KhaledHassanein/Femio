@@ -3,6 +3,7 @@ All notable changes to Femio V2.
 
 ## [Unreleased]
 ### Changed
+- **Ask femio is now a chat.** Every question and answer stays on screen, the box stays at the bottom, and you can add a photo from your gallery, take one, or add a file and ask about it. femio keeps it in My documents, reads it on your phone (or in the cloud only after you see and approve exactly what is sent), lists what it read so you can check and save it, and answers from trusted sources. New chat starts over. Build 8 (1.0.0).
 - **Ask femio no longer looks frozen.** It shows that it is searching straight away, and the search runs in the background. You can change your question and ask again without starting over, and a one-word question can use Cloud boost. Build 6 (1.0.0).
 - **Settings is on every tab**, next to Help now.
 - **Reports and notes can be read in the cloud on phones without built-in AI.** If you turn on cloud reading in Cloud boost, Read a report, After a visit and Say it can use Google's cloud AI. Each time, femio shows you exactly what would be sent and sends it only when you tap Send. Build 5 (1.0.0).

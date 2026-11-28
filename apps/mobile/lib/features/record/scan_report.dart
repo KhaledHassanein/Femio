@@ -10,13 +10,11 @@
 // them on a preview. Saved results join her record, so her history and charts include them.
 
 import 'dart:math';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app.dart';
-import '../../data/assistant_gateway.dart';
 import '../../data/record_documents.dart';
 import '../../domain/assistant/record_draft.dart';
 import '../../domain/dates.dart';
@@ -25,9 +23,8 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
 import '../../theme/spacing.dart';
 import '../../theme/type_sizes.dart';
-import '../../domain/assistant/approved_record.dart';
 import '../assistant/assistant_scope.dart';
-import '../assistant/cloud_reading.dart';
+import '../assistant/attachment_reading.dart';
 import 'draft_lines.dart';
 import 'record_editor.dart';
 
@@ -106,10 +103,14 @@ Future<void> startScanReport(BuildContext context, {required FemioController con
 /// Reads document [documentId] on the phone and shows the draft for her to check. [today] is
 /// the ISO day. Public for the document viewer's "Read with AI" and for tests.
 class ScanDraftScreen extends StatefulWidget {
-  const ScanDraftScreen({super.key, required this.controller, required this.documentId, required this.today});
+  const ScanDraftScreen({super.key, required this.controller, required this.documentId, required this.today, this.initial});
   final FemioController controller;
   final String documentId;
   final String today;
+
+  /// A reading already made (Ask femio read the picture she added); the screen shows it
+  /// instead of reading, and asking, again.
+  final ReportReading? initial;
 
   @override
   State<ScanDraftScreen> createState() => _ScanDraftScreenState();
@@ -131,66 +132,40 @@ class _ScanDraftScreenState extends State<ScanDraftScreen> {
   /// She was offered cloud reading and sent nothing.
   bool _declined = false;
 
+  /// Whether femio tried the cloud for this document (she approved, and it gave no answer).
+  bool _triedCloud = false;
+
+  bool _started = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_reading && _lines.isEmpty && !_failed) _read();
   }
 
-  bool _started = false;
-
   Future<void> _read() async {
     if (_started) return;
     _started = true;
-    final gateway = AssistantScope.gatewayOf(context);
-    final status = await gateway.status();
-    final pages = await _pages();
-    var result = const AssistantResult<RecordDraft>.rules();
-    if (pages.isNotEmpty && status.canRunPrivate) {
-      result = await gateway.readDocument(pages, widget.today);
-    } else if (pages.isNotEmpty && status.canRunHybrid && mounted) {
-      // No Gemini Nano here: ask before anything goes to the cloud (ADR-089).
-      final approved = await approveCloudReading(
-        context,
-        widget.controller,
-        reading: RecordReading.report,
-        pages: pages,
-        today: widget.today,
-      );
-      if (approved == null) {
-        _declined = true;
-      } else {
-        final consent = widget.controller.profile?.settings.cloud;
-        _triedCloud = true;
-        if (consent != null) result = await gateway.readDocumentInCloud(approved, consent);
-      }
+    var reading = widget.initial;
+    if (reading == null) {
+      final pages = await documentPages(widget.controller, widget.documentId);
+      if (!mounted) return;
+      reading = await readReportPages(context, widget.controller, pages: pages, today: widget.today);
     }
     if (!mounted) return;
-    final draft = result.value;
+    final done = reading;
+    final draft = done.draft;
     setState(() {
       _reading = false;
-      _cloud = result.ranOn == RanOn.cloud;
+      _cloud = done.cloud;
+      _declined = done.declined;
+      _triedCloud = done.triedCloud;
       _failed = draft == null;
       _lines = draft?.lines ?? const [];
       _kept.addAll(List.generate(_lines.length, (i) => i));
       _date = draft?.date;
       _unread = draft?.unreadPages ?? 0;
     });
-  }
-
-  /// Whether femio tried the cloud for this document (she approved, and it gave no answer).
-  bool _triedCloud = false;
-  bool get _wasCloudTry => _triedCloud;
-
-  /// The pictures the AI reads: the photo itself, or the first [maxScanPages] PDF pages.
-  Future<List<Uint8List>> _pages() async {
-    final docs = widget.controller.documents;
-    final a = docs.byId(widget.documentId);
-    final bytes = await docs.bytes(widget.documentId);
-    if (a == null || bytes == null) return const [];
-    if (a.isImage) return [bytes];
-    final pages = await widget.controller.deviceFiles.pdfPages(bytes);
-    return pages.take(maxScanPages).toList();
   }
 
   Future<void> _pickDate() async {
@@ -251,7 +226,7 @@ class _ScanDraftScreenState extends State<ScanDraftScreen> {
               children: [
                 Text(
                   _failed
-                      ? (_declined ? l.scanCloudDeclined : (_wasCloudTry ? l.scanCloudFailed : l.scanFailed))
+                      ? (_declined ? l.scanCloudDeclined : (_triedCloud ? l.scanCloudFailed : l.scanFailed))
                       : (_lines.isEmpty ? l.scanNothing : l.scanIntro),
                   style: t.bodyMedium,
                 ),

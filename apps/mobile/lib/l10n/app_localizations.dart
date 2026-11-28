@@ -8146,6 +8146,132 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'{taken, plural, =0{You marked no doses this month.} =1{You marked a dose on 1 day this month.} other{You marked a dose on {taken} days this month.}}'**
   String medMonthCountAsNeeded(int taken);
+
+  /// Ask chat: under a file she added; it is saved on her phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in My documents on this phone'**
+  String get chatAttachKept;
+
+  /// Ask chat: removes the file waiting to be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get chatAttachRemove;
+
+  /// Ask chat: under the first lines femio read from her file.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more} other{and {count} more}}'**
+  String chatReadMore(int count);
+
+  /// Ask chat: heading of the card listing what was read from her file.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{femio read 1 item from your file} other{femio read {count} items from your file}}'**
+  String chatReadTitle(int count);
+
+  /// Ask chat: opens the screen to check what was read and save it.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save to my record'**
+  String get chatReadSave;
+
+  /// Ask chat: the send button's tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Ask chat: title of the sheet that adds a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a report, prescription or result'**
+  String get chatAttachTitle;
+
+  /// Ask chat: choose a photo from the phone's photo picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo library'**
+  String get chatAttachGallery;
+
+  /// Ask chat: line at the bottom of the add-a-file sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'femio reads reports, prescriptions and test results, then answers from trusted sources. It does not assess photos of the body.'**
+  String get chatAttachWhy;
+
+  /// Ask chat: her question when she sends a file without typing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this say?'**
+  String get chatAboutAttachment;
+
+  /// Ask chat: shown while femio reads the file she added.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your file…'**
+  String get chatReading;
+
+  /// Ask chat: the phone has neither Gemini Nano nor Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no AI that can read pictures, so femio could not read your file. It is kept in My documents, and you can type the results from it.'**
+  String get chatAttachNoAi;
+
+  /// Ask chat: the AI read the file and found nothing to record.
+  ///
+  /// In en, this message translates to:
+  /// **'femio found no report, prescription or result in this file. It does not assess photos of the body; your clinician can.'**
+  String get chatAttachNothing;
+
+  /// Ask chat: app bar button that clears the thread.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get chatNew;
+
+  /// Ask chat: the box's hint after the first answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a follow-up…'**
+  String get chatFollowUpHint;
+
+  /// Ask chat: starter chip that opens the add-a-file sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about a report or result'**
+  String get chatStarterAttach;
+
+  /// Ask chat: a starter question for her life stage, general enough for Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps with period cramps?'**
+  String get chatStarterPeriod;
+
+  /// Ask chat: a starter question for her life stage, general enough for Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'When is the fertile window?'**
+  String get chatStarterTtc;
+
+  /// Ask chat: a starter question for her life stage, general enough for Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps with heartburn in pregnancy?'**
+  String get chatStarterPregnant;
+
+  /// Ask chat: a starter question for her life stage, general enough for Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps with sore nipples when breastfeeding?'**
+  String get chatStarterPostpartum;
+
+  /// Ask chat: a starter question for her life stage, general enough for Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps with hot flushes?'**
+  String get chatStarterMenopause;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

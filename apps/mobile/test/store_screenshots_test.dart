@@ -403,7 +403,8 @@ Future<void> _shoot(WidgetTester tester, String lang, _Shot shot, int index) asy
       ));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).first, lang == 'ar' ? _askQuestion.ar : _askQuestion.en);
-      await tester.tap(find.byIcon(Icons.search_rounded));
+      // The keyboard's send key: the store frame draws the bottom box outside the tap area.
+      await tester.testTextInput.receiveAction(TextInputAction.send);
       await tester.pumpAndSettle();
       expect(find.text(l.askVerbatimLabel), findsOneWidget);
       // Scroll the intro away so the answer and its source list are what the frame shows.

@@ -5164,4 +5164,94 @@ class L10nAr extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get chatAttachKept => 'محفوظ في «مستنداتي» على هذا الهاتف';
+
+  @override
+  String get chatAttachRemove => 'إزالة';
+
+  @override
+  String chatReadMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'و$count عنصر آخر',
+      many: 'و$count عنصراً آخر',
+      few: 'و$count عناصر أخرى',
+      two: 'وعنصران آخران',
+      one: 'وعنصر آخر',
+      zero: '',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatReadTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قرأت femio $count عنصر من ملفكِ',
+      many: 'قرأت femio $count عنصراً من ملفكِ',
+      few: 'قرأت femio $count عناصر من ملفكِ',
+      two: 'قرأت femio عنصرين من ملفكِ',
+      one: 'قرأت femio عنصراً واحداً من ملفكِ',
+      zero: 'لم تقرأ femio أي عنصر من ملفكِ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatReadSave => 'راجعيه واحفظيه في سجلي';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String get chatAttachTitle => 'أضيفي تقريراً أو وصفة أو نتيجة';
+
+  @override
+  String get chatAttachGallery => 'مكتبة الصور';
+
+  @override
+  String get chatAttachWhy =>
+      'تقرأ femio التقارير والوصفات ونتائج التحاليل، ثم تجيب من مصادر موثوقة. ولا تقيّم صور الجسم.';
+
+  @override
+  String get chatAboutAttachment => 'ماذا يقول هذا؟';
+
+  @override
+  String get chatReading => 'جارٍ قراءة ملفكِ…';
+
+  @override
+  String get chatAttachNoAi =>
+      'لا يوجد على هذا الهاتف ذكاء اصطناعي يقرأ الصور، لذلك لم تستطع femio قراءة ملفكِ. إنه محفوظ في «مستنداتي»، ويمكنكِ كتابة النتائج منه.';
+
+  @override
+  String get chatAttachNothing =>
+      'لم تجد femio تقريراً أو وصفة أو نتيجة في هذا الملف. ولا تقيّم femio صور الجسم؛ طبيبتكِ أو طبيبكِ يستطيع ذلك.';
+
+  @override
+  String get chatNew => 'محادثة جديدة';
+
+  @override
+  String get chatFollowUpHint => 'اسألي سؤالاً آخر…';
+
+  @override
+  String get chatStarterAttach => 'اسألي عن تقرير أو نتيجة';
+
+  @override
+  String get chatStarterPeriod => 'ما الذي يخفف مغص الدورة؟';
+
+  @override
+  String get chatStarterTtc => 'متى تكون فترة الخصوبة؟';
+
+  @override
+  String get chatStarterPregnant => 'ما الذي يخفف حرقة المعدة أثناء الحمل؟';
+
+  @override
+  String get chatStarterPostpartum => 'ما الذي يخفف ألم الحلمات أثناء الرضاعة؟';
+
+  @override
+  String get chatStarterMenopause => 'ما الذي يخفف الهبات الساخنة؟';
 }

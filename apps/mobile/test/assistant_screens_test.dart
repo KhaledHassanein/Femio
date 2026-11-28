@@ -201,7 +201,7 @@ void main() {
 
     Future<void> askIt(WidgetTester tester, String q) async {
       await tester.enterText(find.byType(TextField).first, q);
-      await tester.tap(find.byIcon(Icons.search_rounded));
+      await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
       await tester.pumpAndSettle();
     }
 
@@ -409,7 +409,7 @@ void main() {
           _app(lang, b, bridge, AskScreen(controller: c, registry: _registry, today: _today)),
         );
         await tester.enterText(find.byType(TextField).first, arabic ? 'هل عندي تكيس مبايض؟' : 'Do I have PCOS?');
-        await tester.tap(find.byIcon(Icons.search_rounded));
+        await tester.tap(find.byIcon(Icons.arrow_upward_rounded));
         await tester.pumpAndSettle();
         expect(
           find.text(arabic ? 'الطبيب وحده يستطيع أن يحدّد' : 'Only a clinician can tell'),

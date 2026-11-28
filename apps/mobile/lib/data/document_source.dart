@@ -80,6 +80,10 @@ abstract class DocumentSource {
   /// Opens the system camera. Null when she cancels.
   Future<PickedDocument?> takePhoto();
 
+  /// Opens Android's photo picker (no storage permission; she sees only what she picks).
+  /// Null when she cancels.
+  Future<PickedDocument?> pickFromGallery();
+
   /// The pages of [pdf] as PNG images, at most [maxPdfPages]. Empty when the file cannot be
   /// drawn (damaged, password-protected, or no Android host).
   Future<List<Uint8List>> pdfPages(Uint8List pdf);
@@ -111,6 +115,21 @@ class SystemDocumentSource implements DocumentSource {
   Future<PickedDocument?> takePhoto() async {
     final photo = await ImagePicker().pickImage(
       source: ImageSource.camera,
+      maxWidth: cameraMaxWidth,
+      imageQuality: cameraQuality,
+      requestFullMetadata: false,
+    );
+    if (photo == null) return null;
+    final bytes = await photo.readAsBytes();
+    await _deletePhotoCopy(photo.path);
+    if (bytes.length > maxAttachmentBytes) return const PickedDocument.tooLarge();
+    return PickedDocument(bytes, '', mime: 'image/jpeg');
+  }
+
+  @override
+  Future<PickedDocument?> pickFromGallery() async {
+    final photo = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
       maxWidth: cameraMaxWidth,
       imageQuality: cameraQuality,
       requestFullMetadata: false,

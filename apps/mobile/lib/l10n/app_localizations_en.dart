@@ -5076,4 +5076,87 @@ class L10nEn extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get chatAttachKept => 'Kept in My documents on this phone';
+
+  @override
+  String get chatAttachRemove => 'Remove';
+
+  @override
+  String chatReadMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+      one: 'and 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatReadTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'femio read $count items from your file',
+      one: 'femio read 1 item from your file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatReadSave => 'Check and save to my record';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatAttachTitle => 'Add a report, prescription or result';
+
+  @override
+  String get chatAttachGallery => 'Photo library';
+
+  @override
+  String get chatAttachWhy =>
+      'femio reads reports, prescriptions and test results, then answers from trusted sources. It does not assess photos of the body.';
+
+  @override
+  String get chatAboutAttachment => 'What does this say?';
+
+  @override
+  String get chatReading => 'Reading your file…';
+
+  @override
+  String get chatAttachNoAi =>
+      'This phone has no AI that can read pictures, so femio could not read your file. It is kept in My documents, and you can type the results from it.';
+
+  @override
+  String get chatAttachNothing =>
+      'femio found no report, prescription or result in this file. It does not assess photos of the body; your clinician can.';
+
+  @override
+  String get chatNew => 'New chat';
+
+  @override
+  String get chatFollowUpHint => 'Ask a follow-up…';
+
+  @override
+  String get chatStarterAttach => 'Ask about a report or result';
+
+  @override
+  String get chatStarterPeriod => 'What helps with period cramps?';
+
+  @override
+  String get chatStarterTtc => 'When is the fertile window?';
+
+  @override
+  String get chatStarterPregnant => 'What helps with heartburn in pregnancy?';
+
+  @override
+  String get chatStarterPostpartum =>
+      'What helps with sore nipples when breastfeeding?';
+
+  @override
+  String get chatStarterMenopause => 'What helps with hot flushes?';
 }

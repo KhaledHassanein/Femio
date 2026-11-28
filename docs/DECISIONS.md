@@ -1418,3 +1418,22 @@ Android's technical line, and a disabled API is no longer mislabelled `app_check
 **Cost.** Her record can now leave the phone, one approved item at a time: the privacy notice must
 say so (owner action, website legal pages), and CLAUDE.md rule 4 is amended. Not yet tried on a
 real phone: Cloud boost itself still fails App Check on the owner's phone.
+
+## ADR-090 · Ask femio is a chat she can add a picture or file to, with no new cloud content (2026-11-28)
+
+**Context.** The owner asked for a chat like ChatGPT or Claude: add a photo from the gallery, take
+one, or add a file, then ask about it, with every exchange kept on screen.
+**Decision.** Ask femio becomes a thread (`features/assistant/ask_screen.dart`, `ask_turn.dart`,
+`ask_chat_widgets.dart`): her question bubbles, femio's cards under each, the box pinned at the
+bottom with paperclip, mic and send. A picture or file is first kept in My documents (on the phone),
+then read by the same code as Read a report (`attachment_reading.dart`, shared with
+`record/scan_report.dart`): Gemini Nano on the phone; without Nano only through ADR-089's cloud
+reading consent and preview sheet; with neither, nothing is sent and she is told why. What was read
+is listed with "Check and save to my record"; nothing is written until she checks it. Up to five
+test or medicine names from the reading join the words used to search the trusted registry; the
+answer still comes only from the registry with citations, and Cloud boost still sees only a
+redacted question she approves (its preview shows the exact text). A follow-up retries with the
+previous question's words when it finds nothing alone. Gallery uses Android's photo picker (no
+storage permission).
+**Cost.** No new cloud content type and no new consent: the tripwire is unchanged. The thread lives
+only in memory (New chat clears it; leaving the screen clears it). Not verified on a real phone.

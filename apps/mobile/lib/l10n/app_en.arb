@@ -3657,5 +3657,89 @@
         "type": "int"
       }
     }
-  }
+  },
+  "chatAttachKept": "Kept in My documents on this phone",
+  "@chatAttachKept": {
+    "description": "Ask chat: under a file she added; it is saved on her phone."
+  },
+  "chatAttachRemove": "Remove",
+  "@chatAttachRemove": {
+    "description": "Ask chat: removes the file waiting to be sent."
+  },
+  "chatReadMore": "{count, plural, =1{and 1 more} other{and {count} more}}",
+  "@chatReadMore": {
+    "description": "Ask chat: under the first lines femio read from her file.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatReadTitle": "{count, plural, =1{femio read 1 item from your file} other{femio read {count} items from your file}}",
+  "@chatReadTitle": {
+    "description": "Ask chat: heading of the card listing what was read from her file.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatReadSave": "Check and save to my record",
+  "@chatReadSave": {
+    "description": "Ask chat: opens the screen to check what was read and save it."
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Ask chat: the send button's tooltip."
+  },
+  "chatAttachTitle": "Add a report, prescription or result",
+  "@chatAttachTitle": {
+    "description": "Ask chat: title of the sheet that adds a file."
+  },
+  "chatAttachGallery": "Photo library",
+  "@chatAttachGallery": {
+    "description": "Ask chat: choose a photo from the phone's photo picker."
+  },
+  "chatAttachWhy": "femio reads reports, prescriptions and test results, then answers from trusted sources. It does not assess photos of the body.",
+  "@chatAttachWhy": {
+    "description": "Ask chat: line at the bottom of the add-a-file sheet."
+  },
+  "chatAboutAttachment": "What does this say?",
+  "@chatAboutAttachment": {
+    "description": "Ask chat: her question when she sends a file without typing anything."
+  },
+  "chatReading": "Reading your file…",
+  "@chatReading": {
+    "description": "Ask chat: shown while femio reads the file she added."
+  },
+  "chatAttachNoAi": "This phone has no AI that can read pictures, so femio could not read your file. It is kept in My documents, and you can type the results from it.",
+  "@chatAttachNoAi": {
+    "description": "Ask chat: the phone has neither Gemini Nano nor Cloud boost."
+  },
+  "chatAttachNothing": "femio found no report, prescription or result in this file. It does not assess photos of the body; your clinician can.",
+  "@chatAttachNothing": {
+    "description": "Ask chat: the AI read the file and found nothing to record."
+  },
+  "chatNew": "New chat",
+  "@chatNew": {
+    "description": "Ask chat: app bar button that clears the thread."
+  },
+  "chatFollowUpHint": "Ask a follow-up…",
+  "@chatFollowUpHint": {
+    "description": "Ask chat: the box's hint after the first answer."
+  },
+  "chatStarterAttach": "Ask about a report or result",
+  "@chatStarterAttach": {
+    "description": "Ask chat: starter chip that opens the add-a-file sheet."
+  },
+  "chatStarterPeriod": "What helps with period cramps?",
+  "@chatStarterPeriod": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "chatStarterTtc": "When is the fertile window?",
+  "@chatStarterTtc": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "chatStarterPregnant": "What helps with heartburn in pregnancy?",
+  "@chatStarterPregnant": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "chatStarterPostpartum": "What helps with sore nipples when breastfeeding?",
+  "@chatStarterPostpartum": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "chatStarterMenopause": "What helps with hot flushes?",
+  "@chatStarterMenopause": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."}
 }

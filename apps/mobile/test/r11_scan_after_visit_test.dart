@@ -85,6 +85,9 @@ class _Device implements DocumentSource {
   Future<PickedDocument?> takePhoto() async => null;
 
   @override
+  Future<PickedDocument?> pickFromGallery() async => null;
+
+  @override
   Future<List<Uint8List>> pdfPages(Uint8List pdf) async => pages;
 
   @override

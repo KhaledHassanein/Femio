@@ -16,6 +16,8 @@ history and `docs/archive/`.
 
 ## Latest (2026-11-28)
 
+Build 8 (1.0.0, versionCode 8), R14.47 / ADR-090: Ask femio is a chat thread with photo, camera and file attachments read on the phone (or via ADR-089 cloud reading after a preview), stage starter questions and a thinking animation. Build 7 made the Cloud boost check ask App Check first and show its token error. Cloud boost on the owner's phone still needs the console steps (Play Integrity linked to femio-app, Play app-signing SHA-256 in Firebase); research in `docs/research/FIREBASE_APPCHECK_2026-11-28.md`. Next: R14.42 quoted-mode collapse, R14.43-46.
+
 Build 6 (1.0.0, versionCode 6), R14.41: Ask femio searches off the UI thread with a visible searching state; the Ask box stays after an answer; one-word topics may use Cloud boost; Settings on every tab; the Cloud boost check reports App Check's token error. Cloud boost on the owner's phone fails with "Firebase App Check token is invalid" (Play-installed build): an App Check / Play Integrity console setting, owner action. UX review findings queued as R14.42 to R14.46.
 
 Build 5 (1.0.0, versionCode 5): cloud reading on phones without Gemini Nano (ADR-089, R14.40): a third Cloud boost purpose, a preview sheet before each report, visit words or Say it note goes to Google; the Cloud boost check shows a technical details line. Privacy policy v5 / health data v4 name it. Not verified on a real phone: Cloud boost still fails App Check on the owner's phone; the new details line names the cause.
