@@ -308,6 +308,19 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
      */
     private suspend fun check(): Map<String, Any?> {
         val started = SystemClock.elapsedRealtime()
+        // App Check first: after one failed exchange the SDK backs off and later answers only
+        // "Too many attempts", hiding the real cause (owner's phone, build 6). Asked before the
+        // model call, the first error of a fresh app start is the one she screenshots.
+        val token = appCheckProbe(force = false)
+        if (token != "ok" && token != "not_configured") {
+            Log.w(LOG_TAG, "check: app check token failed: $token")
+            return mapOf(
+                "ok" to false,
+                "reason" to "app_check",
+                "detail" to "token: $token".take(CHECK_DETAIL_LIMIT),
+                "ms" to (SystemClock.elapsedRealtime() - started).toInt(),
+            )
+        }
         return try {
             val model = model(InferenceMode.ONLY_IN_CLOUD)
             val response = withTimeout(CALL_TIMEOUT_MS) { withContext(Dispatchers.IO) { model.generateContent(CLOUD_CHECK_PROMPT) } }
@@ -324,7 +337,7 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
             logFailure("check", reason, e)
             // The server only says "App Check token is invalid"; asking App Check for a fresh
             // token surfaces Play Integrity's own error, which names the console setting to fix.
-            val probe = if (reason == "app_check") " | token: ${appCheckProbe()}" else ""
+            val probe = if (reason == "app_check") " | token was issued; the server refused it" else ""
             mapOf(
                 "ok" to false,
                 "reason" to reason,
@@ -335,13 +348,13 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
     }
 
     /**
-     * Asks App Check for a fresh token and returns "ok", or the error chain that stopped it
+     * Asks App Check for a token ([force] skips the cache) and returns "ok", or the error chain that stopped it
      * (for example a Play Integrity error code). Used only by the manual Cloud boost check.
      */
-    private suspend fun appCheckProbe(): String = try {
+    private suspend fun appCheckProbe(force: Boolean): String = try {
         val firebase = firebase() ?: return "not_configured"
         withContext(Dispatchers.IO) {
-            Tasks.await(FirebaseAppCheck.getInstance(firebase).getAppCheckToken(true), PROBE_TIMEOUT_S, TimeUnit.SECONDS)
+            Tasks.await(FirebaseAppCheck.getInstance(firebase).getAppCheckToken(force), PROBE_TIMEOUT_S, TimeUnit.SECONDS)
         }
         "ok"
     } catch (t: Exception) {
