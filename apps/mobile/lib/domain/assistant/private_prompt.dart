@@ -43,6 +43,11 @@ class PrivatePrompt {
         answerPrompt(question, [for (final p in passages) (publisher: p.publisher, text: p.text)], languageCode),
       );
 
+  /// Beyond the sources (ADR-091): her [question], read only on the phone, answered from
+  /// general knowledge in [languageCode].
+  factory PrivatePrompt.general(String question, String languageCode) =>
+      PrivatePrompt._(AssistantUse.generalOnPhone, generalPrompt(question, languageCode));
+
   /// Say it to log: the [note] she typed, turned into log terms she then confirms.
   factory PrivatePrompt.sayIt(String note) => PrivatePrompt._(AssistantUse.sayItToLog, extractionPrompt(note));
 

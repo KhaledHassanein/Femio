@@ -19,6 +19,9 @@ const double fontSizeChip = 14;
 /// Small inline icons that sit beside a caption (the lock, the check in a chip).
 const double iconSizeInline = 16;
 
+/// 24px: an icon that leads a tile or card (Material's standard icon size).
+const double iconSizeTile = 24;
+
 /// The minus and plus icons of a number stepper.
 const double iconSizeStepper = 28;
 

@@ -1437,3 +1437,25 @@ previous question's words when it finds nothing alone. Gallery uses Android's ph
 storage permission).
 **Cost.** No new cloud content type and no new consent: the tripwire is unchanged. The thread lives
 only in memory (New chat clears it; leaving the screen clears it). Not verified on a real phone.
+
+## ADR-091 · AI answers beyond the trusted sources, labelled and rules-first (2026-11-29)
+
+**Context.** The owner asked that a question the bundled trusted sources do not cover get an AI
+answer instead of only "not covered", as the familiar chat apps do.
+**Decision.** When the registry search finds nothing, Ask femio may write a short general-wellness
+answer (`generalPrompt`, at most about 140 words) through two new uses in `uses.dart`:
+`generalOnPhone` (Gemini Nano, her question stays on the phone) and `generalInCloud` (Cloud boost,
+purpose "questions": only the redacted question she approves on the preview, built as
+`CloudPrompt.general(CloudSafeText)`, so the cloud type stays closed). The red-flag and
+contraception rules run first and win; a question asking what she has is never sent; the model may
+reply `OUT_OF_SCOPE`; every reply passes `answerBreaksRules` and `parseGeneral` (no citations, no
+verdicts, no doses) or nothing is shown. The answer sits in its own card labelled "AI answer, not
+from femio's trusted sources", says who wrote it (on this phone or Google's cloud AI), and ends with
+"AI can make mistakes. This is not medical advice; talk to your clinician." Related guides still
+show. With AI off, or no Nano and no Cloud boost, she sees the old "not covered" notice and an
+offer to turn Cloud boost on. `cloudConsentVersion` goes to 5 because the questions purpose now
+covers general answers: everyone with Cloud boost re-agrees once.
+**Cost.** The first model text not grounded in a cited passage. It is held to general wellness by
+the prompt, the rules check and the label; quality is not verified on a real phone (Nano is absent
+on the test phones, Cloud boost App Check passed only on the owner's phone in build 8). The privacy
+notice on the website names general answers (messages updated in 4 languages).

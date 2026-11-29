@@ -141,7 +141,8 @@ Future<void> _shoot(WidgetTester tester, String lang, int index) async {
       await tester.pumpAndSettle();
       expect(find.text(l.calendarTitle), findsWidgets);
     }
-    if (index == 0) expect(find.text(l.aiChipNano), findsOneWidget);
+    // Build 12: the AI chip left Today (owner 2026-11-29); the shot is Today with Nano ready.
+    if (index == 0) expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     if (index == 2) expect(find.text(l.trimesterLabel(2).toUpperCase()), findsOneWidget);
   }
 

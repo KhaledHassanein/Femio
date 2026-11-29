@@ -40,7 +40,7 @@ void main() {
   for (final (slug, make) in [('ttc', _ttc), ('pregnant', _pregnant)]) {
     for (final (lang, b) in const [('en', Brightness.light), ('ar', Brightness.light), ('ar', Brightness.dark)]) {
       testWidgets('today $slug ($lang ${b.name})', (tester) async {
-        tester.view.physicalSize = const Size(780, 5600);
+        tester.view.physicalSize = const Size(780, 7600); // build 12: Today is longer (overview, warning-sign list)
         tester.view.devicePixelRatio = 2;
         tester.platformDispatcher.platformBrightnessTestValue = b;
         addTearDown(tester.view.reset);
@@ -50,7 +50,8 @@ void main() {
         await tester.pumpWidget(FemioApp(controller: c, today: _today));
         await tester.pumpAndSettle();
         final l = lookupL10n(Locale(lang));
-        // The urgent-care notice comes after the tips, and the privacy line is last.
+        // The urgent-care notice comes after the tips; the privacy line still closes the page.
+        // (Build 12: "Private by design" moved just before the urgent notices; owner 2026-11-29.)
         final urgent = tester.getTopLeft(find.text(l.pregRedFlagsHeading)).dy;
         final privacy = tester.getTopLeft(find.text(l.privacyLine)).dy;
         expect(urgent, lessThan(privacy));

@@ -3,6 +3,15 @@ All notable changes to Femio V2.
 
 ## [Unreleased]
 ### Changed
+- **Answers when femio's sources don't cover your question.** With Gemini Nano on your phone, or Cloud boost on, femio can write a short general answer, clearly labelled "AI answer, not from femio's trusted sources", with a reminder that AI can make mistakes. Safety rules still come first, and with Cloud boost you see and approve the exact question before it is sent. Cloud boost asks you to agree again once.
+- **Add several photos or files at once.** The + beside the mic offers camera, gallery or file, up to five at a time, in Ask femio, Read a report and the other assistant boxes.
+- **A chat box like the apps you know.** + to attach, mic, and a round send button; added files show as chips you can remove.
+- **Starter questions in Ask femio**, picked for your life stage.
+- **Today is your home.** Your week or cycle card comes first, then a small overview of your health record, charts, medicines and visit summary; empty parts say when they will fill (for example "after 3 readings").
+- **Pregnancy warning signs as a list** you can scan, with where to go at the end.
+- **Easier to read and tap.** Stronger text contrast, bigger tap targets, and screen readers (TalkBack) read cards, tabs and calendar days properly.
+- **Log any past day** with a calendar date picker; **Calendar** has a Today button and swipes between months; **Learn** has topic filters, reading time and a clear button; **Settings** has one Language row and no repeated headings; the **+** sheet shows full-width options.
+- **Plainer words** about the assistant: no "AICore", "femio's rules" or "four broad facts".
 - **No freeze after setup.** Loading femio's trusted sources now happens in the background; on some phones it froze the app after the first questions and at the next start.
 - **No more "femio isn't responding".** Text boxes no longer wait on Android's clipboard check, which froze some phones. Build 10 (1.0.0).
 - **Ask femio answers faster.** It searches only your language, gets ready when the app opens, and no longer waits up to 20 seconds to learn whether Gemini Nano is there.

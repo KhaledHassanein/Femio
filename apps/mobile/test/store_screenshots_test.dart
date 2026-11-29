@@ -342,6 +342,8 @@ Future<void> _shoot(WidgetTester tester, String lang, _Shot shot, int index) asy
     case 0 || 2 || 3: // Today
       await start();
       expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+      // Build 12: the notice sits just before the urgent notices (owner 2026-11-29).
+      if (index == 0) await _scrollTo(tester, find.text(l.firstRunStorageTitle), nudge: 0);
       if (index == 0) expect(find.text(l.firstRunStorageTitle), findsOneWidget);
       if (index == 2) expect(find.text(l.irregularNote), findsOneWidget);
       if (index == 3) expect(find.text(l.trimesterLabel(2).toUpperCase()), findsOneWidget);
@@ -377,7 +379,8 @@ Future<void> _shoot(WidgetTester tester, String lang, _Shot shot, int index) asy
       expect(find.text(l.contractionsHeading), findsOneWidget);
     case 4: // Private AI: Gemini Nano is ready on this phone, so Today offers say-it-to-log
       await start(assistant: const _NanoReady());
-      expect(find.text(l.aiChipNano), findsOneWidget);
+      // Build 12: no AI chip on Today; the say-it bar sits after the stage cards.
+      await _scrollTo(tester, find.text(l.addSayItPrompt), nudge: 0);
       expect(find.text(l.addSayItPrompt), findsOneWidget);
     default: // Ask femio: a real registry answer, word for word, with its source
       final c = FemioController(MemoryStore(_profile(lang, index)), initialLocale: lang);

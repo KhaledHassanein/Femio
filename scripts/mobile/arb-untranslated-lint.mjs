@@ -32,6 +32,7 @@ const ALLOWED = {
   ],
   ar: [],
   fr: [
+    "learnFilterCycles", // "Cycles" is French too
     "logIrritable", "logConstipation", "logFatigue", "logSpotting", "legendSpotting", "weightUnitKg", "weightUnitLb", "settingsDates", "learnSources", "helpNowSource",
     "toolDueMethodConception", // R13: "Conception" is the French word too
     // Help now (R6.17): country names and service names spelt the same in French.

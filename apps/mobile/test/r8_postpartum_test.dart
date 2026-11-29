@@ -175,6 +175,8 @@ void main() {
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
       expect(c.profile!.birthDate, '2026-11-24');
+      // Today keeps its scroll place; the recovery guide sits above, near the top.
+      await tester.scrollUntilVisible(find.text(l.ppGuideEyebrow), -300, scrollable: find.byType(Scrollable).first);
       expect(find.text(l.ppGuideEyebrow), findsOneWidget);
     });
 

@@ -1190,7 +1190,7 @@
         "items": [
           {
             "lead": "Why, and on what legal basis.",
-            "body": "To summarise trusted sources for your question, and to put your tips in order, on phones that cannot do it on the phone. Because the four facts and your questions are about your health, we use them only with your explicit consent, given separately for each use on the Cloud boost screen. And, if you turn on cloud reading, to read a report, your visit words or a note into a draft you check; each item is sent only after you approve it on a preview."
+            "body": "To summarise trusted sources for your question (or, when they don't cover it, to give a general answer labelled as not from femio's sources), and to put your tips in order, on phones that cannot do it on the phone. Because the four facts and your questions are about your health, we use them only with your explicit consent, given separately for each use on the Cloud boost screen. And, if you turn on cloud reading, to read a report, your visit words or a note into a draft you check; each item is sent only after you approve it on a preview."
           },
           {
             "lead": "Who receives it, and where.",
@@ -1911,7 +1911,7 @@
       "upcomingPeriodsWider": "Each later period is a wider range: the further ahead, the less certain.",
       "upcomingPeriodsOnlyNext": "Only the next period is shown: your logged cycles vary too much, or there are too few yet, to reach further ahead.",
       "askTitle": "Ask femio",
-      "askIntro": "Ask a health question. femio answers only from trusted health sources it carries on your phone, such as CDC, MedlinePlus and the Office on Women's Health, and shows where every sentence came from.",
+      "askIntro": "Ask a health question. femio answers from trusted health sources it carries on your phone, such as CDC, MedlinePlus and the Office on Women's Health, and shows where every sentence came from. When they don't cover it and AI is on, femio can give a general AI answer, clearly labelled.",
       "askAction": "Ask",
       "askSearching": "Reading trusted sources…",
       "askAnswerOnPhone": "Summarised on your phone by Gemini Nano, from the sources below",
@@ -1946,7 +1946,7 @@
       "visitTitle": "Visit summary",
       "visitIntro": "A page to show your clinician, made from what you logged. It stays on your phone unless you share or copy it.",
       "boostTitle": "Cloud boost",
-      "boostIntro": "Some phones have no on-phone AI. On those phones, Cloud boost lets Google's cloud AI summarise trusted sources for a question you approve, put your tips in order, or read a report or your notes into a draft you check. Each is optional and stays off unless you agree below. Everything else in femio works without it.",
+      "boostIntro": "Some phones have no on-phone AI. On those phones, Cloud boost lets Google's cloud AI summarise trusted sources for a question you approve (or give a labelled general answer when they don't cover it), put your tips in order, or read a report or your notes into a draft you check. Each is optional and stays off unless you agree below. Everything else in femio works without it.",
       "boostStageLabel": "Life stage",
       "boostRegularityLabel": "Cycle regularity",
       "boostCategoriesLabel": "Kinds of symptom logged in the last month",

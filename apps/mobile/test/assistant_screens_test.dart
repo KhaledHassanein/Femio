@@ -23,6 +23,7 @@ import 'package:femio/features/assistant/ai_choices_wizard.dart';
 import 'package:femio/features/assistant/ai_choices_record_screen.dart';
 import 'package:femio/features/assistant/ai_sees_screen.dart';
 import 'package:femio/features/assistant/ask_screen.dart';
+import 'package:femio/features/assistant/general_answer_card.dart';
 import 'package:femio/features/assistant/assistant_scope.dart';
 import 'package:femio/features/assistant/assistant_settings_screen.dart';
 import 'package:femio/features/assistant/cloud_boost_screen.dart';
@@ -353,12 +354,16 @@ void main() {
     testWidgets('a question the registry does not cover says so', (
       tester,
     ) async {
-      final bridge = FakeAssistant(privateReply: 'Paris [1].');
+      // ADR-091: with Gemini Nano, a question the sources miss goes to the general-answer prompt
+      // on the phone; a model that declines (OUT_OF_SCOPE) leaves the not-covered card.
+      final bridge = FakeAssistant(privateReply: 'OUT_OF_SCOPE');
       final c = await _controller(_ttc('en'));
       await tester.pumpWidget(_app('en', Brightness.light, bridge, ask(c)));
       await askIt(tester, 'what is the capital of France?');
       expect(find.text('Not covered yet'), findsOneWidget);
-      expect(bridge.privatePrompts, isEmpty);
+      expect(bridge.privatePrompts, hasLength(1), reason: 'only the general-answer prompt, on the phone');
+      expect(bridge.sentToCloud, isEmpty);
+      expect(find.byType(GeneralAnswerCard), findsNothing);
       // R8.27: the not-covered card offers the visit pack, starting from her question.
       await tester.ensureVisible(find.text('Prepare a visit pack'));
       await tester.tap(find.text('Prepare a visit pack'));
@@ -756,7 +761,7 @@ void main() {
     final text = receiptsAsText(l, consent, 'en');
     expect(text, contains(consent.current!.seal!));
     expect(text, contains('2026-11-27T09:00:00Z'));
-    expect(text, contains('Cloud boost: Tips from four broad facts'));
+    expect(text, contains('Cloud boost: Tips from your life stage and cycle pattern'));
   });
 
   for (final (lang, b) in [('ar', Brightness.dark), ('ar', Brightness.light), ('en', Brightness.light)]) {

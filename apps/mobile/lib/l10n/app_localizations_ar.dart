@@ -1805,7 +1805,7 @@ class L10nAr extends L10n {
 
   @override
   String get askIntro =>
-      'اسألي سؤالاً صحياً. يجيب femio فقط من مصادر صحية موثوقة يحملها على هاتفكِ، مثل CDC وMedlinePlus ومكتب صحة المرأة الأمريكي، ويُريكِ مصدر كل جملة.';
+      'اسألي سؤالاً صحياً. يجيب femio من مصادر صحية موثوقة يحملها على هاتفكِ، مثل CDC وMedlinePlus ومكتب صحة المرأة، ويُظهر مصدر كل جملة. وعندما لا تغطي سؤالكِ والذكاء الاصطناعي مفعّل، يمكن أن يقدّم femio إجابة عامة من الذكاء الاصطناعي، مع توضيح ذلك.';
 
   @override
   String get askHint => 'مثلاً: ما الذي يخفف مغص الدورة؟';
@@ -1937,6 +1937,57 @@ class L10nAr extends L10n {
   @override
   String get askNotCovered =>
       'مصادر femio الموثوقة لا تجيب عن هذا، لذلك لن يُخمّن femio. جرّبي كلمات أخرى، أو اقرئي الروابط أدناه، أو اسألي مقدّم الرعاية الصحية لكِ.';
+
+  @override
+  String get askAiAnswerLabel =>
+      'إجابة من الذكاء الاصطناعي، وليست من مصادر femio الموثوقة';
+
+  @override
+  String get askAiAnswerOnPhone =>
+      'كتبها Gemini Nano على هاتفكِ، من المعرفة العامة';
+
+  @override
+  String get askAiAnswerCloud =>
+      'كتبها ذكاء Google السحابي (Cloud boost)، من المعرفة العامة';
+
+  @override
+  String get askAiAnswerDisclaimer =>
+      'قد يخطئ الذكاء الاصطناعي. هذه ليست نصيحة طبية؛ تحدّثي مع طبيبكِ.';
+
+  @override
+  String get askNotCoveredBoost =>
+      'عند تشغيل Cloud boost، يمكن لذكاء femio الاصطناعي أن يقدّم إجابة عامة، مع توضيح أنها ليست من مصادر femio الموثوقة.';
+
+  @override
+  String get askGeneralConfirm =>
+      'مصادر femio الموثوقة لا تغطي هذا السؤال. مع Cloud boost، يمكن لذكاء Google السحابي أن يقدّم إجابة عامة، مع توضيح أنها ليست من مصادر femio. راجعي السؤال أولًا.';
+
+  @override
+  String get askWillSendGeneral => 'هذا هو السؤال الذي سيُرسل بالضبط:';
+
+  @override
+  String get askGeneralPrivacy =>
+      'يُرسل هذا السؤال ولغة الإجابة فقط. لا شيء من تسجيلاتكِ.';
+
+  @override
+  String get askGeneralSkip => 'عدم الإرسال';
+
+  @override
+  String get askWriting => 'جارٍ كتابة الإجابة…';
+
+  @override
+  String get aiUseGeneral => 'إجابات خارج مصادر femio';
+
+  @override
+  String get aiUseGeneralCloud => 'إجابات خارج مصادر femio، مع Cloud boost';
+
+  @override
+  String get aiHelpsGeneral =>
+      'عندما لا تغطي مصادر femio الموثوقة سؤالكِ، يقدّم الذكاء الاصطناعي على هاتفكِ إجابة عامة قصيرة، مع توضيح أنها ليست من مصادر femio. ومن دونه، يخبركِ femio أن السؤال غير مغطّى.';
+
+  @override
+  String get aiHelpsGeneralCloud =>
+      'للهواتف التي لا تتضمن ذكاءً اصطناعيًا: بعد أن توافقي على سؤالكِ، مع حذف أي شيء شخصي، يقدّم ذكاء Google إجابة عامة قصيرة، مع توضيح أنها ليست من مصادر femio.';
 
   @override
   String askRegistryVersion(String version) {
@@ -2124,7 +2175,7 @@ class L10nAr extends L10n {
 
   @override
   String get assistantHowItWorks =>
-      'تبقى تسجيلاتكِ على هاتفكِ. تقرأ قواعد femio ملاحظاتكِ وتسجيلاتكِ، ويساعد Gemini Nano على الهاتف إن كان متاحاً. قواعد السلامة تأتي أولاً دائماً: علامات الخطر تفتح صفحة المساعدة، ولا يقدّم femio نصائح عن تجنّب الحمل. يجيب «اسألي femio» فقط من مصادر صحية موثوقة يحملها التطبيق، ويعرضها مع كل إجابة. Cloud boost متوقف ما لم توافقي عليه؛ وعندها لا يُرسَل إلى Google إلا ما تذكره شاشته.';
+      'تبقى تسجيلاتكِ على هاتفكِ. تقرأ فحوص femio المدمجة ملاحظاتكِ وتسجيلاتكِ، ويساعد Gemini Nano على الهاتف إن كان متاحاً. قواعد السلامة تأتي أولاً دائماً: علامات الخطر تفتح صفحة المساعدة، ولا يقدّم femio نصائح عن تجنّب الحمل. يجيب «اسألي femio» من مصادر صحية موثوقة يحملها التطبيق، ويعرضها مع كل إجابة؛ وعندما لا تغطي سؤالاً، تُوضَّح أي إجابة من الذكاء الاصطناعي. Cloud boost متوقف ما لم توافقي عليه؛ وعندها لا يُرسَل إلى Google إلا ما تذكره شاشته.';
 
   @override
   String get assistantCloudNotBuilt => 'غير متاح في هذه النسخة من التطبيق.';
@@ -2165,7 +2216,7 @@ class L10nAr extends L10n {
 
   @override
   String get aiModePhoneSub =>
-      'يعمل Gemini Nano داخل هاتفكِ. لا يغادره شيء مما تكتبينه أو تسجّلينه. الهواتف التي لا تحتوي على Gemini Nano تستخدم قواعد femio.';
+      'يعمل Gemini Nano داخل هاتفكِ. لا يغادره شيء مما تكتبينه أو تسجّلينه. الهواتف التي لا تحتوي على Gemini Nano تعمل أيضًا، من دون ذكاء اصطناعي.';
 
   @override
   String get aiModeCloud => 'ذكاء اصطناعي على هذا الهاتف، مع Cloud boost';
@@ -2190,7 +2241,7 @@ class L10nAr extends L10n {
 
   @override
   String get aiAckWellness =>
-      'أفهم أن الذكاء الاصطناعي في femio يقدّم معلومات صحية عامة من مصادر موثوقة وليس نصيحة طبية، وأن عليّ التحدث مع طبيب بشأن صحتي.';
+      'أفهم أن الذكاء الاصطناعي في femio يقدّم معلومات صحية عامة من مصادر موثوقة، أو من المعرفة العامة للذكاء الاصطناعي حيث يُوضَّح ذلك، وأنها ليست نصيحة طبية وقد تحتوي على أخطاء، وأن عليّ التحدث مع طبيب بشأن صحتي.';
 
   @override
   String get aiAckNotice => 'قرأتُ إشعار الخصوصية الخاص بـ femio.';
@@ -2444,7 +2495,7 @@ class L10nAr extends L10n {
 
   @override
   String get boostIntro =>
-      'بعض الهواتف ليس عليها ذكاء اصطناعي. على هذه الهواتف، يسمح Cloud boost لذكاء Google السحابي بتلخيص المصادر الموثوقة لسؤال توافقين عليه، أو بترتيب نصائحكِ، أو بقراءة تقرير أو ملاحظاتكِ إلى مسودة تراجعينها. كل منها اختياري، ويبقى متوقفاً ما لم توافقي أدناه. وكل ما عداه في femio يعمل من دونه.';
+      'بعض الهواتف ليس عليها ذكاء اصطناعي. على هذه الهواتف، يسمح Cloud boost لذكاء Google السحابي بتلخيص المصادر الموثوقة لسؤال توافقين عليه (أو بتقديم إجابة عامة موضَّحة عندما لا تغطيه)، أو بترتيب نصائحكِ، أو بقراءة تقرير أو ملاحظاتكِ إلى مسودة تراجعينها. كل منها اختياري، ويبقى متوقفاً ما لم توافقي أدناه. وكل ما عداه في femio يعمل من دونه.';
 
   @override
   String get boostSendsHeading => 'ما قد يُرسل';
@@ -2531,17 +2582,17 @@ class L10nAr extends L10n {
 
   @override
   String get boostAgreeQuestions =>
-      'أوافق على أن يرسل femio سؤالاً عاماً أوافق عليه، سؤالاً واحداً في كل مرة، مع المصادر العامة التي وجدها ولغة الإجابة، ليلخّصها ذكاء Google السحابي. يحذف femio الأرقام وعناوين البريد الإلكتروني والروابط أولاً، وأرى النص كما هو وأستطيع تعديله قبل إرسال أي شيء.';
+      'أوافق على أن يرسل femio سؤالاً عاماً أوافق عليه، سؤالاً واحداً في كل مرة، مع المصادر العامة التي وجدها (إن وُجدت) ولغة الإجابة، ليجيب عنه ذكاء Google السحابي: من تلك المصادر، أو من المعرفة العامة مع توضيح ذلك عندما لا تغطيه مصادر femio. يحذف femio الأرقام وعناوين البريد الإلكتروني والروابط أولاً، وأرى النص كما هو وأستطيع تعديله قبل إرسال أي شيء.';
 
   @override
   String get boostAgreeTips =>
-      'أوافق على أن يرسل femio هذه الحقائق العامة الأربع عن صحتي، كما تظهر هنا تماماً، ليرتّب ذكاء Google السحابي نصائحي. يحدث ذلك في الخلفية ما دام Cloud boost مفعّلاً.';
+      'أوافق على أن يرسل femio هذه المعلومات العامة الأربع عني (مرحلتي الحياتية، ومدى انتظام دورتي، وأنواع الأعراض التي أسجّلها، وكم مرة أسجّل)، كما تظهر هنا تماماً، ليرتّب ذكاء Google السحابي نصائحي. يحدث ذلك في الخلفية ما دام Cloud boost مفعّلاً.';
 
   @override
   String get boostPurposeQuestions => 'الأسئلة العامة';
 
   @override
-  String get boostPurposeTips => 'النصائح من أربع حقائق عامة';
+  String get boostPurposeTips => 'نصائح بحسب مرحلتكِ الحياتية ونمط دورتكِ';
 
   @override
   String get boostWhoHeading => 'من يستلمها، وأين';
@@ -3231,7 +3282,7 @@ class L10nAr extends L10n {
 
   @override
   String get leaveBoostBody =>
-      'فقط إن وافقتِ: يُرسَل سؤال عام توافقين عليه، أو أربع معلومات عامة، أو (على هاتف ليس عليه ذكاء اصطناعي، إن فعّلتِ القراءة السحابية) تقرير أو كلامكِ بعد أن توافقي عليه في كل مرة في المعاينة، إلى ذكاء Google الاصطناعي السحابي. ويتحقق Google Play أيضًا من أن الطلب صادر عن تطبيق femio الحقيقي.';
+      'فقط إن وافقتِ: يُرسَل سؤال عام توافقين عليه، أو أربع معلومات عامة (مرحلتكِ الحياتية، ونمط دورتكِ، وأنواع الأعراض، وكم مرة تسجّلين)، أو (على هاتف ليس عليه ذكاء اصطناعي، إن فعّلتِ القراءة السحابية) تقرير أو كلامكِ بعد أن توافقي عليه في كل مرة في المعاينة، إلى ذكاء Google الاصطناعي السحابي. ويتحقق Google Play أيضًا من أن الطلب صادر عن تطبيق femio الحقيقي.';
 
   @override
   String get leaveModelHeading => 'نموذج الذكاء الاصطناعي على الهاتف';
@@ -3379,7 +3430,7 @@ class L10nAr extends L10n {
 
   @override
   String get assistIntroCloudBody =>
-      'إذا لم يكن الذكاء الاصطناعي على هذا الهاتف جاهزاً، يمكنكِ السماح بإرسال سؤال عام توافقين عليه، أو أربع معلومات عامة، أو تقرير أو كلامكِ بعد زيارة أو ملاحظة «قوليها» توافقين عليها، إلى ذكاء Google الاصطناعي السحابي. يبقى كل منها متوقّفاً ما لم تشغّليه.';
+      'إذا لم يكن الذكاء الاصطناعي على هذا الهاتف جاهزاً، يمكنكِ السماح بإرسال سؤال عام توافقين عليه، أو مرحلتكِ الحياتية ونمط دورتكِ، أو تقرير أو كلامكِ بعد زيارة أو ملاحظة «قوليها» توافقين عليها، إلى ذكاء Google الاصطناعي السحابي. يبقى كل منها متوقّفاً ما لم تشغّليه.';
 
   @override
   String get assistIntroCloudAction => 'اختيار Cloud boost';
@@ -4932,7 +4983,7 @@ class L10nAr extends L10n {
   String get aiChipNano => 'Gemini Nano · على هذا الهاتف';
 
   @override
-  String get aiChipRules => 'على هذا الهاتف · قواعد femio';
+  String get aiChipRules => 'على هذا الهاتف · من دون ذكاء اصطناعي';
 
   @override
   String get aiChipOff => 'الذكاء الاصطناعي متوقف · القواعد والأدلة تعمل';
@@ -5230,6 +5281,36 @@ class L10nAr extends L10n {
       'تقرأ femio التقارير والوصفات ونتائج التحاليل، ثم تجيب من مصادر موثوقة. ولا تقيّم صور الجسم.';
 
   @override
+  String attachUpTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حتى $count ملف في كل مرة',
+      many: 'حتى $count ملفًا في كل مرة',
+      few: 'حتى $count ملفات في كل مرة',
+      two: 'ملفان في كل مرة',
+      one: 'ملف واحد في كل مرة',
+      zero: 'لا شيء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attachFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يمكنك إضافة $count ملف كحد أقصى في كل مرة.',
+      many: 'يمكنك إضافة $count ملفًا كحد أقصى في كل مرة.',
+      few: 'يمكنك إضافة $count ملفات كحد أقصى في كل مرة.',
+      two: 'يمكنك إضافة ملفين في كل مرة.',
+      one: 'يمكنك إضافة ملف واحد في كل مرة.',
+      zero: 'لا يمكن إضافة ملفات الآن.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get chatAboutAttachment => 'ماذا يقول هذا؟';
 
   @override
@@ -5308,15 +5389,220 @@ class L10nAr extends L10n {
 
   @override
   String get assistantOnDeviceNeedsUpdate =>
-      'هاتفكِ يدعم Gemini Nano، لكن خدمة الذكاء الاصطناعي من Google ‏(AICore) تحتاج إلى تحديث من Google Play أولًا. حتى ذلك الحين يجيب femio من مصادره الموثوقة، ويمكن لـ Cloud boost تلخيصها.';
+      'هاتفكِ يدعم Gemini Nano، لكن خدمة الذكاء الاصطناعي في Android تحتاج إلى تحديث من Google Play أولًا. حتى ذلك الحين يجيب femio من مصادره الموثوقة، ويمكن لـ Cloud boost تلخيصها.';
 
   @override
   String get askNanoNeedsUpdate =>
-      'يحتاج Gemini Nano إلى تحديث خدمة AICore من Google على هذا الهاتف (الإعدادات ← المساعد ← تحديث AICore). حتى ذلك الحين يعرض femio المصادر الموثوقة حرفيًا.';
+      'يحتاج Gemini Nano إلى تحديث خدمة الذكاء الاصطناعي في Android على هذا الهاتف (الإعدادات ← المساعد ← تحديث خدمة الذكاء الاصطناعي). حتى ذلك الحين يعرض femio المصادر الموثوقة حرفيًا.';
 
   @override
-  String get aicoreUpdateButton => 'تحديث AICore';
+  String get aicoreUpdateButton => 'تحديث خدمة الذكاء الاصطناعي';
 
   @override
   String get chatAskHint => 'اكتبي سؤالكِ الصحي';
+
+  @override
+  String get calendarDayStateToday => 'اليوم';
+
+  @override
+  String get calendarDayStatePeriod => 'دورة مسجلة';
+
+  @override
+  String get calendarDayStateSpotting => 'تبقيع مسجل';
+
+  @override
+  String get calendarDayStateFertile => 'فترة الخصوبة';
+
+  @override
+  String get calendarDayStateOvulation => 'التبويض المرجح';
+
+  @override
+  String get calendarDayStatePredicted => 'دورة متوقعة';
+
+  @override
+  String get calendarDayStatePossible => 'دورة محتملة';
+
+  @override
+  String get calendarDayStateLogged => 'فيه أعراض مسجلة';
+
+  @override
+  String get learnFilterForYou => 'لكِ';
+
+  @override
+  String get learnFilterTtc => 'محاولة الحمل';
+
+  @override
+  String get learnFilterPregnancy => 'الحمل';
+
+  @override
+  String get learnFilterCycles => 'الدورة الشهرية';
+
+  @override
+  String get learnFilterConditions => 'الحالات الصحية';
+
+  @override
+  String get learnFilterAfterBirth => 'بعد الولادة';
+
+  @override
+  String get learnFilterNewborn => 'المولود الجديد';
+
+  @override
+  String get learnFilterTeens => 'المراهقات';
+
+  @override
+  String get learnFilterMenopause => 'سن الأمل';
+
+  @override
+  String get learnFiltersLabel => 'تصفية الأدلة حسب الموضوع';
+
+  @override
+  String get learnSearchClear => 'مسح البحث';
+
+  @override
+  String learnReadMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة للقراءة',
+      many: '$count دقيقة للقراءة',
+      few: '$count دقائق للقراءة',
+      two: 'دقيقتان للقراءة',
+      one: 'دقيقة قراءة',
+      zero: 'أقل من دقيقة للقراءة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logPickDateHelp => 'اختاري يومًا للتسجيل';
+
+  @override
+  String get askStartersTitle => 'جرّبي أن تسألي';
+
+  @override
+  String get chatStarterPeriod2 => 'كم تستمر الدورة الشهرية الطبيعية؟';
+
+  @override
+  String get chatStarterPeriod3 => 'ما الذي يخفف أعراض ما قبل الدورة؟';
+
+  @override
+  String get chatStarterTtc2 => 'كيف يفيد حمض الفوليك قبل الحمل؟';
+
+  @override
+  String get chatStarterTtc3 => 'متى أُجري اختبار الحمل؟';
+
+  @override
+  String get chatStarterPregnant2 => 'ما الأطعمة التي يجب تجنّبها أثناء الحمل؟';
+
+  @override
+  String get chatStarterPregnant3 =>
+      'ما مقدار النشاط البدني الآمن أثناء الحمل؟';
+
+  @override
+  String get chatStarterPostpartum2 => 'كيف أنام بشكل أفضل مع مولود جديد؟';
+
+  @override
+  String get chatStarterPostpartum3 => 'متى تعود الدورة بعد الولادة؟';
+
+  @override
+  String get chatStarterMenopause2 =>
+      'ما الذي يساعد على النوم في سن انقطاع الطمث؟';
+
+  @override
+  String get chatStarterMenopause3 => 'كيف أحافظ على قوة عظامي؟';
+
+  @override
+  String get homeSectionTitle => 'صحتكِ في مكان واحد';
+
+  @override
+  String homeRecordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنصر محفوظ',
+      many: '$count عنصرًا محفوظًا',
+      few: '$count عناصر محفوظة',
+      two: 'عنصران محفوظان',
+      one: 'عنصر واحد محفوظ',
+      zero: 'لا شيء محفوظ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeRecordEmpty =>
+      'الزيارات والنتائج والأدوية والمستندات، محفوظة على هذا الهاتف. أضيفي أولها.';
+
+  @override
+  String homeChartsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رسم بياني جاهز',
+      many: '$count رسمًا بيانيًا جاهزًا',
+      few: '$count رسوم بيانية جاهزة',
+      two: 'رسمان بيانيان جاهزان',
+      one: 'رسم بياني واحد جاهز',
+      zero: 'لا رسوم بيانية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeChartsEmpty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يظهر الرسم البياني عندما تكون لديكِ $count قراءة للشيء نفسه.',
+      many: 'يظهر الرسم البياني عندما تكون لديكِ $count قراءة للشيء نفسه.',
+      few:
+          'يظهر الرسم البياني عندما تكون لديكِ $count قراءات للشيء نفسه، مثل ضغط الدم أو السكر أو الوزن.',
+      two: 'يظهر الرسم البياني عندما تكون لديكِ قراءتان للشيء نفسه، مثل ضغط الدم أو السكر أو الوزن.',
+      one:
+          'يظهر الرسم البياني عند إضافة قراءة، مثل ضغط الدم أو السكر أو الوزن.',
+      zero: 'يظهر الرسم البياني عند إضافة قراءات.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeMedsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دواء',
+      many: '$count دواءً',
+      few: '$count أدوية',
+      two: 'دواءان',
+      one: 'دواء واحد',
+      zero: 'لا أدوية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeMedsEmpty =>
+      'أضيفي دواءً لتصلكِ تذكيرات في الأوقات التي تختارينها.';
+
+  @override
+  String homeVisitHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ملخّصكِ جاهز لزيارتكِ القادمة.',
+      many: 'ملخّصكِ جاهز لزيارتكِ القادمة.',
+      few: 'ملخّصكِ جاهز لزيارتكِ القادمة.',
+      two: 'ملخّصكِ جاهز لزيارتكِ القادمة.',
+      one: 'ملخّصكِ جاهز لزيارتكِ القادمة.',
+      zero: 'صفحة واحدة بدوراتكِ وأسئلتكِ، تأخذينها إلى طبيبكِ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get redFlagsLead => 'اطلبي الرعاية فورًا إذا كان لديكِ أيٌّ مما يلي:';
+
+  @override
+  String get redFlagsWhere =>
+      'تواصلي مع وحدة الولادة أو خدمات الطوارئ المحلية. وإذا تعذّر الوصول إليهم، توجّهي إلى أقرب قسم طوارئ.';
 }

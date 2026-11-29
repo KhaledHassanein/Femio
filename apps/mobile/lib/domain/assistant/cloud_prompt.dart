@@ -5,6 +5,8 @@
 // channel method accepts only a [CloudPrompt], and a CloudPrompt can be made only from the two
 // cloud-safe types plus public data:
 //   - [CloudPrompt.answer]: a [CloudSafeText] question and public registry passages;
+//   - [CloudPrompt.general]: a [CloudSafeText] question the sources do not cover, alone
+//     (ADR-091);
 //   - [CloudPrompt.tips]: a [PseudonymisedProfile] and the reviewed tips for her whole life
 //     stage (never the subset that fits her, which would itself describe her);
 //   - [CloudPrompt.record]: an [ApprovedRecord], one item from her record she approved on a
@@ -38,6 +40,11 @@ class CloudPrompt {
       for (final p in passages) (publisher: p.publisher, text: p.text),
     ], languageCode),
   );
+
+  /// A redacted general [question] femio's sources do not cover, answered from the model's
+  /// general knowledge in [languageCode] (ADR-091). Nothing else is sent.
+  factory CloudPrompt.general(CloudSafeText question, String languageCode) =>
+      CloudPrompt._(generalPrompt(question.value, languageCode));
 
   /// Asks for the [pick] reviewed tips that best suit the coarse bands in [profile]. The list
   /// offered is every tip for her whole life stage ([forStage]), built here so no caller can

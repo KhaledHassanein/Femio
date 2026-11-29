@@ -23,13 +23,14 @@ import '../learn/article_screen.dart';
 import 'answer_card.dart';
 import 'ask_chat_widgets.dart';
 import 'attachment_reading.dart';
+import 'general_answer_card.dart';
 import 'safety_notice.dart';
 import 'save_to_record_card.dart';
 import 'visit_summary_screen.dart';
 
 /// One question and femio's answer to it. Fields are set as the answer is built.
 class AskTurn {
-  AskTurn({required this.question, required this.round, this.attachment});
+  AskTurn({required this.question, required this.round, this.attachments = const []});
 
   /// Her words as shown in her bubble.
   final String question;
@@ -37,8 +38,8 @@ class AskTurn {
   /// A counter that gives each answer a fresh save prompt.
   final int round;
 
-  /// The file she added with this question, if any.
-  final ChatAttachment? attachment;
+  /// The files she added with this question, in the order she added them.
+  final List<ChatAttachment> attachments;
 
   SafetySignal signal = SafetySignal.none;
 
@@ -57,6 +58,13 @@ class AskTurn {
   RegistryAnswer? found;
   CitedAnswer? summary;
   AnswerOrigin origin = AnswerOrigin.verbatim;
+
+  /// Waiting for Cloud boost to answer beyond the sources (ADR-091), not to summarise them.
+  bool general = false;
+
+  /// The AI's answer from general knowledge when the sources did not cover the question.
+  String? aiAnswer;
+  AnswerOrigin aiOrigin = AnswerOrigin.onPhone;
 
   /// True when Gemini Nano 4 wrote this turn's answer. Taken when the answer arrives, so a
   /// later answer from another model never relabels this one (audit, build 10).
@@ -98,7 +106,7 @@ class AskTurnView extends StatelessWidget {
     final lines = turn.reading?.draft?.lines ?? const [];
     final answered = turn.done;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      ChatEnter(child: ChatQuestionBubble(text: turn.question, attachment: turn.attachment)),
+      ChatEnter(child: ChatQuestionBubble(text: turn.question, attachments: turn.attachments)),
       if (turn.signal != SafetySignal.none) ...[
         const SizedBox(height: space4),
         SafetyNotice(signal: turn.signal, library: library),
@@ -123,8 +131,22 @@ class AskTurnView extends StatelessWidget {
         ],
       ],
       if (answered && found != null && found.notCovered) ...[
-        const SizedBox(height: space4),
-        NoticeCard(tone: NoticeTone.caution, heading: l.askNotCoveredHeading, body: l.askNotCovered),
+        if (turn.aiAnswer != null)
+          ChatEnter(child: GeneralAnswerCard(text: turn.aiAnswer!, origin: turn.aiOrigin))
+        else ...[
+          const SizedBox(height: space4),
+          NoticeCard(tone: NoticeTone.caution, heading: l.askNotCoveredHeading, body: l.askNotCovered),
+          // ADR-091: an AI answer is possible with Cloud boost; she is told, never left guessing.
+          if (turn.offerBoost && turn.note == null && onTurnOnBoost != null) ...[
+            const SizedBox(height: space2),
+            Text(l.askNotCoveredBoost, style: t.bodySmall),
+            const SizedBox(height: space2),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(onPressed: onTurnOnBoost, icon: const Icon(Icons.cloud_outlined), label: Text(l.askTurnOnBoost)),
+            ),
+          ],
+        ],
         // R8.27: what femio cannot answer is often worth asking at a visit.
         if (controller.profile != null) ...[
           const SizedBox(height: space2),

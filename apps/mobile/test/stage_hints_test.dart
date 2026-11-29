@@ -10,6 +10,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:femio/data/profile.dart';
+import 'package:femio/domain/assistant/diagnosis.dart';
 import 'package:femio/domain/assistant/log_phrases.dart';
 import 'package:femio/domain/assistant/pseudonymised_profile.dart';
 import 'package:femio/domain/assistant/safety.dart';
@@ -64,6 +65,22 @@ void main() {
           );
           final answer = searchRegistry(hint, _registry, goal: _goal[stage]!.name, lang: lang);
           expect(answer.notCovered, isFalse, reason: '"$hint" found no passage');
+        });
+      }
+
+      for (final stage in StageBand.values) {
+        test('Ask starters trip no safety or diagnosis rule and say no dose (${stage.name})', () {
+          final starters = askStartersFor(l, stage);
+          expect(starters, hasLength(3));
+          for (final q in starters) {
+            expect(
+              safetySignal(q, pregnant: stage == StageBand.pregnant, postpartum: stage == StageBand.postpartum),
+              SafetySignal.none,
+              reason: q,
+            );
+            expect(asksForDiagnosis(q), isFalse, reason: q);
+            expect(mentionsBirthControl(q), isFalse, reason: q);
+          }
         });
       }
 

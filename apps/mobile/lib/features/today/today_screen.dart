@@ -21,7 +21,7 @@ import '../../theme/spacing.dart';
 import '../../theme/type_sizes.dart';
 import '../../widgets/bloom.dart';
 import '../../widgets/notice_card.dart';
-import '../assistant/ai_status_chip.dart';
+import '../assistant/ai_status_chip.dart' show SayItBar;
 import '../assistant/assistant_pill.dart' show AssistantDoor, openAssistantDoor;
 import '../help/help_now_screen.dart';
 import '../help/red_flags_screen.dart';
@@ -33,8 +33,10 @@ import '../../domain/assistant/safety.dart' show postpartumWarningDays;
 import '../../domain/perimenopause.dart';
 import 'postpartum_cards.dart';
 import 'pregnancy_tools.dart';
+import 'home_overview_grid.dart';
 import 'tips_card.dart';
 import '../calendar/forecast_gap.dart' show showCycleLengthSheet;
+import '../help/red_flags_card.dart';
 import 'today_hero.dart';
 
 /// Today, v0: her first prediction, the moment onboarding ends (spec §3 step 5), and
@@ -105,36 +107,8 @@ class TodayScreen extends StatelessWidget {
             ),
             // Owner 2026-11-27: the stage femio follows is always visible, and one tap changes it.
             StageRow(controller: controller, today: now),
-            // R14.6: where the AI runs, and the one-sentence log, in the first screen.
-            const SizedBox(height: space2),
-            AiStatusChip(controller: controller),
-            if (profile.settings.assistantOn && canLog) ...[
-              const SizedBox(height: space3),
-              SayItBar(
-                onTap: () => openAssistantDoor(context, AssistantDoor.sayIt,
-                    controller: controller, today: now, library: library),
-              ),
-            ],
-            const SizedBox(height: space4),
-            if (!profile.settings.storageNoticeSeen) ...[
-              // Shown once, instead of a consent step: there is nothing to consent to
-              // because nothing leaves the phone (03_LEGAL_PACK §5, §7 row 21).
-              NoticeCard(
-                tone: NoticeTone.quiet,
-                heading: l.firstRunStorageTitle,
-                body: l.firstRunStorageNotice,
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
-                  onPressed: () => controller.setSettings(
-                    profile.settings.copyWith(storageNoticeSeen: true),
-                  ),
-                  child: Text(l.dismiss),
-                ),
-              ),
-              const SizedBox(height: space2),
-            ],
+            // UI/UX audit 2026-11-29: her prediction is the first thing under the header.
+            const SizedBox(height: space3),
             TodayHero(
               profile: profile,
               today: now,
@@ -205,6 +179,13 @@ class TodayScreen extends StatelessWidget {
             ],
             // R8.19: the after-birth stage follows her weeks since the birth.
             if (profile.isPostpartum) PostpartumToday(controller: controller, library: library ?? Library(), today: now),
+            if (profile.settings.assistantOn && canLog) ...[
+              const SizedBox(height: space4),
+              SayItBar(
+                onTap: () => openAssistantDoor(context, AssistantDoor.sayIt,
+                    controller: controller, today: now, library: library),
+              ),
+            ],
             if (canLog) ...[
               const SizedBox(height: space4),
               FilledButton.icon(
@@ -237,44 +218,39 @@ class TodayScreen extends StatelessWidget {
                 style: t.bodySmall,
               ),
             ),
-            // ADR-078, R14.6: the assistant's doors, through the same first-use sheet as "+".
-            // Both work with the AI off (rules and guides answer, product rule 7).
-            const SizedBox(height: space4),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => openAssistantDoor(context, AssistantDoor.ask,
-                        controller: controller, today: now, library: library),
-                    icon: const Icon(Icons.auto_stories_rounded),
-                    label: Text(l.askTitle),
-                  ),
-                ),
-                const SizedBox(width: space2),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => openAssistantDoor(context, AssistantDoor.visit,
-                        controller: controller, today: now, library: library),
-                    icon: const Icon(Icons.assignment_outlined),
-                    label: Text(l.visitButton),
-                  ),
-                ),
-              ],
-            ),
             // R11.6: the doses still to mark today, only when she set times on a medicine.
             MedicinesTodayCard(controller: controller, today: now),
-            const SizedBox(height: space4),
+            const SizedBox(height: space5),
+            // Owner 2026-11-29: Today is the home screen; her record and tools are one tap away.
+            HomeOverviewGrid(controller: controller, today: now, library: library),
+            const SizedBox(height: space2),
             TipsCard(controller: controller, today: now),
             const SizedBox(height: space7),
+            // Owner 2026-11-29: "Private by design" sits just before the warning signs.
+            if (!profile.settings.storageNoticeSeen) ...[
+              // Shown once, instead of a consent step: there is nothing to consent to
+              // because nothing leaves the phone (03_LEGAL_PACK §5, §7 row 21).
+              NoticeCard(
+                tone: NoticeTone.quiet,
+                heading: l.firstRunStorageTitle,
+                body: l.firstRunStorageNotice,
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  onPressed: () => controller.setSettings(
+                    profile.settings.copyWith(storageNoticeSeen: true),
+                  ),
+                  child: Text(l.dismiss),
+                ),
+              ),
+              const SizedBox(height: space4),
+            ],
             // R8.2 (owner 2026-11-24): the two notices sit at the bottom, under the dashboard,
             // the log and the tips. Help now also stays in the header on every tab (MR-38).
             if (profile.goal == Goal.pregnant && profile.birthDate == null) ...[
               const SizedBox(height: space4),
-              NoticeCard(
-                tone: NoticeTone.urgent,
-                heading: l.pregRedFlagsHeading,
-                body: l.pregRedFlagsBody,
-              ),
+              const RedFlagsCard(),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: TextButton(

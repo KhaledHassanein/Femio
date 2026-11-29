@@ -25,9 +25,13 @@ import '../assistant/assistant_pill.dart' show AssistantDoor, openAssistantDoor;
 import '../calendar/prediction_sheets.dart';
 import '../help/red_flags_screen.dart';
 import 'widgets/log_chip.dart';
+import 'widgets/log_door_strip.dart';
 import 'widgets/note_field.dart';
 import 'widgets/symptoms_section.dart';
 import 'widgets/temperature_field.dart';
+
+/// The earliest year the date picker offers (a log older than this is not a real use case).
+const int logEarliestYear = 2015;
 
 /// One day's log. Every tap saves (no save button to forget); the vocabulary is the
 /// website's, generated (`scripts/mobile/sync-log-vocabulary.mjs`), and every term is
@@ -70,21 +74,21 @@ class LogScreen extends StatelessWidget {
           await controller.setDayLog(date, log.copyWith(flow: flow));
           final after = controller.profile;
           if (after == null || !context.mounted) return;
-          String range(String a, String b) => l.rangeValue(
-                DateFormat.MMMd(locale).format(fromISO(a)),
-                DateFormat.MMMd(locale).format(fromISO(b)),
-              );
+          String range(String a, String b) =>
+              l.rangeValue(DateFormat.MMMd(locale).format(fromISO(a)), DateFormat.MMMd(locale).format(fromISO(b)));
           final text = predictionChangeText(l, predictionChange(before, after), range);
           if (text == null) return;
           ScaffoldMessenger.maybeOf(context)
             ?..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(
-              content: Text(text),
-              action: SnackBarAction(
-                label: l.predictionWhy,
-                onPressed: () => showWhyRangeSheet(context, profile: after, range: range),
+            ..showSnackBar(
+              SnackBar(
+                content: Text(text),
+                action: SnackBarAction(
+                  label: l.predictionWhy,
+                  onPressed: () => showWhyRangeSheet(context, profile: after, range: range),
+                ),
               ),
-            ));
+            );
         }
 
         void toggle(String key) {
@@ -168,12 +172,40 @@ class LogScreen extends StatelessWidget {
                       tooltip: l.previousDay,
                     ),
                     Expanded(
-                      child: Text(
-                        date == today
-                            ? '${l.navToday} · ${DateFormat.MMMd(locale).format(fromISO(date))}'
-                            : DateFormat.MMMMEEEEd(locale).format(fromISO(date)),
-                        textAlign: TextAlign.center,
-                        style: t.titleMedium,
+                      // Tapping the date opens a calendar to jump to any past day.
+                      child: Semantics(
+                        button: true,
+                        hint: l.logPickDateHelp,
+                        // Its own transparent Material, so the ripple never depends on the parent.
+                        child: Material(
+                          type: MaterialType.transparency,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(radiusPill),
+                            onTap: () async {
+                              final picked = await showDatePicker(
+                                context: context,
+                                initialDate: fromISO(date),
+                                firstDate: DateTime.utc(logEarliestYear),
+                                lastDate: fromISO(today),
+                                helpText: l.logPickDateHelp,
+                                initialEntryMode: DatePickerEntryMode.calendarOnly,
+                              );
+                              if (picked != null) onDateChanged(toISO(picked));
+                            },
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: minTapTarget),
+                              child: Center(
+                                child: Text(
+                                  date == today
+                                      ? '${l.navToday} · ${DateFormat.MMMd(locale).format(fromISO(date))}'
+                                      : DateFormat.MMMMEEEEd(locale).format(fromISO(date)),
+                                  textAlign: TextAlign.center,
+                                  style: t.titleMedium,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                     IconButton(
@@ -185,61 +217,58 @@ class LogScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: space3),
-              // ADR-078: one sentence instead of forty taps, read on the phone.
-              OutlinedButton.icon(
-                onPressed: () => openAssistantDoor(context, AssistantDoor.sayIt, controller: controller, today: date),
-                icon: const Icon(Icons.auto_awesome_rounded),
-                label: Text(l.sayItButton),
+              // ADR-078: one sentence instead of forty taps, read on the phone; and a report, scan
+              // or PDF from the page where she logs (owner 2026-11-28). One compact strip.
+              LogDoorStrip(
+                firstLabel: l.sayItButton,
+                firstIcon: Icons.auto_awesome_rounded,
+                onFirst: () => openAssistantDoor(context, AssistantDoor.sayIt, controller: controller, today: date),
+                secondLabel: l.attachReportButton,
+                secondIcon: Icons.attach_file_rounded,
+                onSecond: () =>
+                    openAssistantDoor(context, AssistantDoor.scanReport, controller: controller, today: today),
               ),
-              const SizedBox(height: space2),
-              // A report, scan or PDF from the page where she logs (owner 2026-11-28).
-              OutlinedButton.icon(
-                onPressed: () => openAssistantDoor(context, AssistantDoor.scanReport, controller: controller, today: today),
-                icon: const Icon(Icons.attach_file_rounded),
-                label: Text(l.attachReportButton),
-              ),
-              section(pregnant ? l.sectionBleedingPregnant : (profile.isPostpartum ? l.ppBleedingSection : l.sectionPeriod), [
-                LogChip(
-                  label: l.flowNone,
-                  selected: log.flow == null,
-                  tint: p.surfaceSunken,
-                  ink: p.text,
-                  onTap: () => setFlow(null),
-                ),
-                for (final f in flowLevels)
+              section(
+                pregnant ? l.sectionBleedingPregnant : (profile.isPostpartum ? l.ppBleedingSection : l.sectionPeriod),
+                [
                   LogChip(
-                    label: flowLabel(l, f),
-                    selected: log.flow == f,
-                    tint: p.logPeriodAlt,
-                    ink: p.logPeriod,
-                    icon: Icons.water_drop_rounded,
-                    onTap: () => setFlow(f),
+                    label: l.flowNone,
+                    selected: log.flow == null,
+                    tint: p.surfaceSunken,
+                    ink: p.text,
+                    onTap: () => setFlow(null),
                   ),
-              ]),
+                  for (final f in flowLevels)
+                    LogChip(
+                      label: flowLabel(l, f),
+                      selected: log.flow == f,
+                      tint: p.logPeriodAlt,
+                      ink: p.logPeriod,
+                      icon: Icons.water_drop_rounded,
+                      onTap: () => setFlow(f),
+                    ),
+                ],
+              ),
               // R8.20, MR-61: any bleeding after a year without periods needs a doctor.
               if (profile.goal == Goal.menopause) ...[
                 const SizedBox(height: space2),
                 Text(l.menoBleedLogNote, style: t.bodySmall),
               ],
               // R8.19, MR-60: after birth the bleed is healing, not a period.
-              if (profile.isPostpartum) ...[
-                const SizedBox(height: space2),
-                Text(l.ppBleedingNote, style: t.bodySmall),
-              ],
+              if (profile.isPostpartum) ...[const SizedBox(height: space2), Text(l.ppBleedingNote, style: t.bodySmall)],
               if (pregnant) ...[
                 const SizedBox(height: space2),
                 Text(l.bleedingPregnantNote, style: t.bodySmall),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const RedFlagsScreen()),
-                    ),
+                    onPressed: () =>
+                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RedFlagsScreen())),
                     child: Text(l.pregRedFlagsMore),
                   ),
                 ),
               ],
-              section(l.sectionMood, [termChips(LogDimension.mood, p.logMoodAlt, p.logMood)]),
+              section(l.sectionMood, [termChips(LogDimension.mood, p.logMoodAlt, p.warningText)]),
               // Owner 2026-11-27: folded to a few, with "Other" in her words and "Show all".
               section(l.sectionSymptoms, [
                 SymptomsSection(
@@ -247,15 +276,17 @@ class LogScreen extends StatelessWidget {
                   logs: profile.logs,
                   day: log,
                   onToggle: toggle,
-                  onOther: (v) => save(controller.profile!.logs[date]?.copyWith(otherSymptoms: v) ?? log.copyWith(otherSymptoms: v)),
+                  onOther: (v) => save(
+                    controller.profile!.logs[date]?.copyWith(otherSymptoms: v) ?? log.copyWith(otherSymptoms: v),
+                  ),
                   below: switch (log.otherSymptoms) {
                     final words? => switch (safetySignalFor(words, profile, today)) {
-                        final signal when signal != SafetySignal.none && signal != SafetySignal.birthControl => Padding(
-                            padding: const EdgeInsets.only(top: space3),
-                            child: SafetyNotice(signal: signal),
-                          ),
-                        _ => null,
-                      },
+                      final signal when signal != SafetySignal.none && signal != SafetySignal.birthControl => Padding(
+                        padding: const EdgeInsets.only(top: space3),
+                        child: SafetyNotice(signal: signal),
+                      ),
+                      _ => null,
+                    },
                     null => null,
                   },
                 ),

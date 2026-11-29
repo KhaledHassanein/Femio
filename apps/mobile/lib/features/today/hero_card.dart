@@ -20,6 +20,10 @@ typedef IsoRangeFormatter = String Function(String fromIso, String toIso);
 /// The text colour on the aurora, white in both themes (the gradient is always dark).
 const _onHero = Colors.white;
 
+/// The eyebrow's white: 0.85 measured 4.44:1 over the gradient's end, under WCAG AA; 0.95
+/// passes (UI/UX audit 2026-11-29).
+const _eyebrowAlpha = 0.95;
+
 /// The aurora card: a small caps [eyebrow], a large [headline] and optional [extra]
 /// widgets below (lines, meters).
 class HeroCard extends StatelessWidget {
@@ -32,7 +36,9 @@ class HeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final t = Theme.of(context).textTheme;
-    return Container(
+    return Semantics(
+      container: true,
+      child: Container(
       padding: const EdgeInsets.all(space5h),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radiusHero),
@@ -46,11 +52,15 @@ class HeroCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(eyebrow.toUpperCase(), style: t.labelMedium?.copyWith(color: _onHero.withValues(alpha: 0.85))),
+          Semantics(
+            header: true,
+            child: Text(eyebrow.toUpperCase(), style: t.labelMedium?.copyWith(color: _onHero.withValues(alpha: _eyebrowAlpha))),
+          ),
           const SizedBox(height: space2),
           Text(headline, style: t.displaySmall?.copyWith(color: _onHero, fontSize: fontSizeHeroHeadline)),
           ...extra,
         ],
+      ),
       ),
     );
   }
@@ -115,7 +125,9 @@ class HeroNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final t = Theme.of(context).textTheme;
-    return Container(
+    return Semantics(
+      container: true,
+      child: Container(
       margin: const EdgeInsets.only(top: space3),
       padding: const EdgeInsets.all(space3h),
       decoration: BoxDecoration(
@@ -124,6 +136,7 @@ class HeroNote extends StatelessWidget {
         border: Border.all(color: p.border),
       ),
       child: Text(text, style: t.bodySmall),
+      ),
     );
   }
 }

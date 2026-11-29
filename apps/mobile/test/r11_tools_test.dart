@@ -150,7 +150,7 @@ void main() {
     expect(find.text(l.toolScanWeeksLabel), findsOneWidget);
     await tester.tap(find.text('10').last); // scan on 2026-11-10 at 12w0d
     await tester.pumpAndSettle();
-    await _reveal(tester, find.text(l.toolScanNote));
+    await _reveal(tester, find.text(l.pregnancyWeek(14, 1)));
     expect(find.text(l.pregnancyWeek(14, 1)), findsOneWidget);
   });
 

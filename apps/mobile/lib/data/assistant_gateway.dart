@@ -13,6 +13,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import '../domain/assistant/ai_ledger.dart';
+import '../domain/assistant/answer_check.dart';
 import '../domain/assistant/approved_record.dart';
 import '../domain/assistant/cited_translation.dart';
 import '../domain/assistant/cloud_consent.dart';
@@ -266,6 +267,40 @@ class AssistantGateway {
     );
     if (reply == null) return const AssistantResult.rules();
     final parsed = _judge(AssistantUse.askInCloud, parseAnswer(reply.text, passages.length));
+    if (parsed == null) return const AssistantResult.rules();
+    return AssistantResult(parsed, reply.onDevice ? RanOn.phone : RanOn.cloud);
+  }
+
+  /// Beyond the sources on the phone (ADR-091): her [question], read only by Gemini Nano, answered
+  /// from general knowledge. Through English when the phone can translate, as [answerOnPhone]
+  /// does. The caller runs the safety and diagnosis checks first; the answer runs the rule
+  /// check here, in English and again in her language.
+  Future<AssistantResult<String>> generalOnPhone(String question, String languageCode) async {
+    if (!(await status()).canRunPrivate) return const AssistantResult.rules();
+    final t = await _translatorFor(languageCode);
+    final english = t == null ? null : await t.translate(question, from: languageCode, to: englishCode);
+    final inEnglish = english != null && english.trim().isNotEmpty;
+    final reply = await _private(PrivatePrompt.general(inEnglish ? english : question, inEnglish ? englishCode : languageCode));
+    if (reply == null || generalRefused(reply)) return const AssistantResult.rules();
+    final parsed = _judge(AssistantUse.generalOnPhone, parseGeneral(reply));
+    if (parsed == null) return const AssistantResult.rules();
+    if (!inEnglish) return AssistantResult(parsed, RanOn.phone);
+    final back = await t!.translate(parsed, from: englishCode, to: languageCode);
+    if (back == null || back.trim().isEmpty || answerBreaksRules(back)) return const AssistantResult.rules();
+    return AssistantResult(back.trim(), RanOn.phone);
+  }
+
+  /// Beyond the sources with Cloud boost (ADR-091): only the general [question] she approved.
+  /// Runs only when [consent] allows questions.
+  Future<AssistantResult<String>> generalWithBoost(
+    CloudSafeText question,
+    String languageCode,
+    CloudConsent consent,
+  ) async {
+    if (!(await status()).canRunHybrid) return const AssistantResult.rules();
+    final reply = await _hybrid(AssistantUse.generalInCloud, CloudPrompt.general(question, languageCode), consent);
+    if (reply == null || generalRefused(reply.text)) return const AssistantResult.rules();
+    final parsed = _judge(AssistantUse.generalInCloud, parseGeneral(reply.text));
     if (parsed == null) return const AssistantResult.rules();
     return AssistantResult(parsed, reply.onDevice ? RanOn.phone : RanOn.cloud);
   }

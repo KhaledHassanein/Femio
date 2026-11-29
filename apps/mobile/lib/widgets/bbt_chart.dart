@@ -26,7 +26,9 @@ class BbtChartCard extends StatelessWidget {
     final p = context.palette;
     final t = Theme.of(context).textTheme;
     final c = chart;
-    return Container(
+    return Semantics(
+      container: true,
+      child: Container(
       padding: const EdgeInsets.all(space4h),
       decoration: BoxDecoration(
         color: p.surface,
@@ -34,7 +36,7 @@ class BbtChartCard extends StatelessWidget {
         border: Border.all(color: p.border),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(l.bbtChartHeading, style: t.titleMedium),
+        Semantics(header: true, child: Text(l.bbtChartHeading, style: t.titleMedium)),
         const SizedBox(height: space2h),
         if (c == null)
           Text(l.bbtChartNeedData, style: t.bodySmall)
@@ -50,6 +52,7 @@ class BbtChartCard extends StatelessWidget {
           Text(l.bbtChartNote, style: t.bodySmall),
         ],
       ]),
+      ),
     );
   }
 }

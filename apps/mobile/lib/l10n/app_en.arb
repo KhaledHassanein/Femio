@@ -788,7 +788,7 @@
   "safetyPostpartumHeading": "A warning sign after birth",
   "safetyPostpartumBody": "In the year after birth, CDC's Hear Her campaign says to get medical care immediately for an urgent warning sign, such as heavy bleeding, a fever, a headache that won't go away, a swollen leg or thoughts of harming yourself or your baby. Call your doctor or midwife now, or your local emergency number.",
   "askTitle": "Ask femio",
-  "askIntro": "Ask a health question. femio answers only from trusted health sources it carries on your phone, such as CDC, MedlinePlus and the Office on Women's Health, and shows where every sentence came from.",
+  "askIntro": "Ask a health question. femio answers from trusted health sources it carries on your phone, such as CDC, MedlinePlus and the Office on Women's Health, and shows where every sentence came from. When they don't cover it and AI is on, femio can give a general AI answer, clearly labelled.",
   "askHint": "For example: what helps with period cramps?",
   "askAction": "Ask",
   "askWillSend": "This is exactly the question that will be sent, with the public sources:",
@@ -876,6 +876,62 @@
   "askReadSourcesInstead": "Read the sources instead",
   "askNotCoveredHeading": "Not covered yet",
   "askNotCovered": "femio's trusted sources don't answer this, so femio won't guess. Try other words, read the links below, or ask your clinician.",
+  "askAiAnswerLabel": "AI answer, not from femio's trusted sources",
+  "@askAiAnswerLabel": {
+    "description": "Ask: label on an AI answer written from general knowledge because the trusted sources do not cover the question (ADR-091)."
+  },
+  "askAiAnswerOnPhone": "Written on your phone by Gemini Nano, from general knowledge",
+  "@askAiAnswerOnPhone": {
+    "description": "Ask: who wrote the general-knowledge answer, on the phone."
+  },
+  "askAiAnswerCloud": "Written by Google's cloud AI (Cloud boost), from general knowledge",
+  "@askAiAnswerCloud": {
+    "description": "Ask: who wrote the general-knowledge answer, in the cloud."
+  },
+  "askAiAnswerDisclaimer": "AI can make mistakes. This is not medical advice; talk to your clinician.",
+  "@askAiAnswerDisclaimer": {
+    "description": "Ask: limits line under every general-knowledge AI answer."
+  },
+  "askNotCoveredBoost": "With Cloud boost on, femio's AI can give a general answer, clearly labelled as not from femio's trusted sources.",
+  "@askNotCoveredBoost": {
+    "description": "Ask: under \"Not covered yet\" when Cloud boost is off, above the button that turns it on."
+  },
+  "askGeneralConfirm": "femio's trusted sources don't cover this. With Cloud boost, Google's cloud AI can give a general answer, labelled as not from femio's sources. Check the question first.",
+  "@askGeneralConfirm": {
+    "description": "Ask: Cloud boost confirmation when the sources do not cover the question."
+  },
+  "askWillSendGeneral": "This is exactly the question that will be sent:",
+  "@askWillSendGeneral": {
+    "description": "Ask: title above the editable question that will be sent alone."
+  },
+  "askGeneralPrivacy": "Only this question and the language to answer in are sent. Nothing from your log is.",
+  "@askGeneralPrivacy": {
+    "description": "Ask: what is sent for a general answer (no sources, nothing from her log)."
+  },
+  "askGeneralSkip": "Don't send",
+  "@askGeneralSkip": {
+    "description": "Ask: button that sends nothing for a general answer."
+  },
+  "askWriting": "Writing an answer…",
+  "@askWriting": {
+    "description": "Ask: the thinking label while the AI writes an answer."
+  },
+  "aiUseGeneral": "Answers beyond femio's sources",
+  "@aiUseGeneral": {
+    "description": "What the AI can see: name of the general-answer use on the phone."
+  },
+  "aiUseGeneralCloud": "Answers beyond femio's sources, with Cloud boost",
+  "@aiUseGeneralCloud": {
+    "description": "What the AI can see: name of the general-answer use with Cloud boost."
+  },
+  "aiHelpsGeneral": "When femio's trusted sources don't cover your question, the AI on your phone gives a short general answer, labelled as not from femio's sources. Without it, femio says the question isn't covered.",
+  "@aiHelpsGeneral": {
+    "description": "What the AI can see: what the general-answer use does on the phone."
+  },
+  "aiHelpsGeneralCloud": "For phones without AI built in: after you approve your question, with anything personal taken out, Google's AI gives a short general answer, labelled as not from femio's sources.",
+  "@aiHelpsGeneralCloud": {
+    "description": "What the AI can see: what the general-answer use does with Cloud boost."
+  },
   "askRegistryVersion": "Trusted sources library {version}",
   "@askRegistryVersion": {
     "placeholders": {
@@ -976,7 +1032,7 @@
   "assistantDownload": "Download",
   "assistantCloudTitle": "Cloud boost",
   "assistantCloudOff": "Off. Everything is done on this phone.",
-  "assistantHowItWorks": "Your log stays on your phone. Your notes and your log are read by femio's rules and, where your phone has it, by Gemini Nano on the phone. Safety rules always come first: signs of danger open the help page, and femio never advises on avoiding pregnancy. Ask femio answers only from trusted health sources carried in the app and shows them with every answer. Cloud boost is off unless you agree to it; then only what its screen lists is sent to Google.",
+  "assistantHowItWorks": "Your log stays on your phone. Your notes and your log are read by femio's built-in checks and, where your phone has it, by Gemini Nano on the phone. Safety rules always come first: signs of danger open the help page, and femio never advises on avoiding pregnancy. Ask femio answers from trusted health sources carried in the app and shows them with every answer; when they don't cover a question, any AI answer is labelled. Cloud boost is off unless you agree to it; then only what its screen lists is sent to Google.",
   "assistantCloudNotBuilt": "Not available in this version of the app.",
   "aiChoicesTitle": "AI and Cloud boost",
   "aiChoicesSubOff": "Off. femio works with its own rules only.",
@@ -1001,14 +1057,14 @@
   "aiModeOff": "No AI",
   "aiModeOffSub": "femio works fully with its own rules: predictions, logging, guides and answers from trusted sources word for word.",
   "aiModePhone": "AI on this phone only",
-  "aiModePhoneSub": "Gemini Nano runs inside your phone. Nothing you type or log leaves it. Phones without Gemini Nano use femio's rules.",
+  "aiModePhoneSub": "Gemini Nano runs inside your phone. Nothing you type or log leaves it. Phones without Gemini Nano still work, without AI.",
   "aiModeCloud": "AI on this phone, plus Cloud boost",
   "aiModeCloudSub": "If your phone has no Gemini Nano, what you choose and approve can be answered by Google's cloud AI.",
   "aiWizardReadHeading": "What this means",
   "aiWizardOffBody": "femio stops using AI. Your records, predictions, reminders and guides stay as they are. Nothing is sent anywhere.",
   "aiWizardPhoneBody": "Your words and your record are read only on this phone, by Gemini Nano where your phone has it. femio's safety rules always run first: warning signs and help-now numbers never wait for the AI. Answers are wellness information with their sources, to talk over with your clinician. The AI never changes your record unless you confirm.",
   "aiWizardConfirmHeading": "Confirm",
-  "aiAckWellness": "I understand that femio's AI gives wellness information from trusted sources, not medical advice, and that I should talk to a clinician about my health.",
+  "aiAckWellness": "I understand that femio's AI gives wellness information from trusted sources or, where labelled, from general AI knowledge; it is not medical advice, it can make mistakes, and I should talk to a clinician about my health.",
   "aiAckNotice": "I have read femio's privacy notice.",
   "aiAckCloud": "I understand what Cloud boost may send, who receives it, and that I can turn it off at any time.",
   "aiWizardOffConfirm": "Nothing to tick: turning AI off is always one step. Your choice is recorded with the date.",
@@ -1218,7 +1274,7 @@
     "description": "What the AI can see: what the cloud Say it reading does."
   },
   "boostTitle": "Cloud boost",
-  "boostIntro": "Some phones have no on-phone AI. On those phones, Cloud boost lets Google's cloud AI summarise trusted sources for a question you approve, put your tips in order, or read a report or your notes into a draft you check. Each is optional and stays off unless you agree below. Everything else in femio works without it.",
+  "boostIntro": "Some phones have no on-phone AI. On those phones, Cloud boost lets Google's cloud AI summarise trusted sources for a question you approve (or give a labelled general answer when they don't cover it), put your tips in order, or read a report or your notes into a draft you check. Each is optional and stays off unless you agree below. Everything else in femio works without it.",
   "boostSendsHeading": "What may be sent",
   "boostStageLabel": "Life stage",
   "boostStage": "{value, select, period{Tracking periods} ttc{Trying to conceive} pregnant{Pregnant} postpartum{After birth} menopause{Menopause} other{Not set}}",
@@ -1261,10 +1317,10 @@
   "boostNever": "Nothing else from your record: not your log, notes, dates, cycle lengths, medicines, lab results, visits, documents, photos or birth year, unless you agree to cloud reading and approve that one item on a preview. Never your contacts or advertising ID.",
   "boostTurnOff": "Turn off Cloud boost",
   "boostNotNow": "Not now",
-  "boostAgreeQuestions": "I agree that femio may send a general question I approve, one at a time, with the public sources it found and the language to answer in, so Google's cloud AI can summarise them. femio removes numbers, e-mail addresses and links first, and I see and can edit the exact text before anything is sent.",
-  "boostAgreeTips": "I agree that femio may send these four broad facts about my health, exactly as shown, so Google's cloud AI can put my tips in order. This happens in the background while Cloud boost is on.",
+  "boostAgreeQuestions": "I agree that femio may send a general question I approve, one at a time, with the public sources it found (if any) and the language to answer in, so Google's cloud AI can answer it: from those sources or, when femio's sources don't cover it, from general knowledge, labelled as such. femio removes numbers, e-mail addresses and links first, and I see and can edit the exact text before anything is sent.",
+  "boostAgreeTips": "I agree that femio may send these four general facts about me (my life stage, how regular my cycle is, the kinds of symptoms I log and how often I log), exactly as shown, so Google's cloud AI can put my tips in order. This happens in the background while Cloud boost is on.",
   "boostPurposeQuestions": "General questions",
-  "boostPurposeTips": "Tips from four broad facts",
+  "boostPurposeTips": "Tips from your life stage and cycle pattern",
   "boostWhoHeading": "Who receives it, and where",
   "boostWho": "Google processes it for femio through Firebase AI Logic (the Gemini Developer API, paid tier). Google may process it in the United States or other countries where it has servers, under its data processing terms. femio (KM Digital Labs, Cairo, Egypt) decides what is sent and is responsible for it.",
   "boostKeptHeading": "How long it is kept",
@@ -1598,7 +1654,7 @@
       }
     }
   },
-  "leaveBoostBody": "Only if you agree: a general question you approve, four broad facts, or (on a phone without on-phone AI, if you turn on cloud reading) a report or your words that you approve each time on a preview, goes to Google's cloud AI. Google Play also confirms the request comes from the real femio app.",
+  "leaveBoostBody": "Only if you agree: a general question you approve, four general facts (your life stage, cycle pattern, kinds of symptoms and how often you log), or (on a phone without on-phone AI, if you turn on cloud reading) a report or your words that you approve each time on a preview, goes to Google's cloud AI. Google Play also confirms the request comes from the real femio app.",
   "leaveModelHeading": "The on-phone AI model",
   "leaveModelBody": "If you tap Download, Android's AI service (AICore, run by Google) downloads Gemini Nano and keeps it up to date. Whenever the on-phone AI runs, Google's AI software may send Google technical usage information, such as an identifier for this installation, device and app details, errors, speed and the size of a request. It does not include your words, and femio adds none of your records to it. If you tap Download under “Translate for the AI on this phone”, Google’s ML Kit downloads a language file of about 30 MB; translation then runs on the phone, and the pair of languages may be part of that usage data. Speech to text and translation run on the phone: no audio or text is sent. If you download an offline speech language, Android fetches it from Google. Reading your documents runs on the phone too, unless you turn on cloud reading and approve sending a page or your words (see Cloud boost). Google's Firebase and ML Kit libraries inside femio may also send Google their own technical reports, such as errors and usage counts, never your records. Checking Cloud boost sends one fixed sentence and an app check token, nothing about you.",
   "leavePlayHeading": "Google Play",
@@ -1664,7 +1720,7 @@
   "assistIntroPhone": "It works on this phone. It answers from femio's trusted sources, turns a sentence into log entries, and suggests questions for your visits. Your records stay here.",
   "assistIntroRules": "It never tells you what condition you have. femio's safety rules always answer first, and nothing is saved until you confirm it.",
   "assistIntroCloudTitle": "Cloud boost, only if you choose it",
-  "assistIntroCloudBody": "If the AI on this phone isn't ready, you can let a general question you approve, four broad facts, or a report, visit notes or a Say it note you approve go to Google's cloud AI. Each stays off unless you turn it on.",
+  "assistIntroCloudBody": "If the AI on this phone isn't ready, you can let a general question you approve, your life stage and cycle pattern, or a report, visit notes or a Say it note you approve go to Google's cloud AI. Each stays off unless you turn it on.",
   "assistIntroCloudAction": "Choose Cloud boost",
   "assistIntroContinue": "Continue on this phone",
   "assistIntroSettings": "You can change this, or turn the assistant off, in Settings › Assistant.",
@@ -3417,7 +3473,7 @@
     }
   },
   "aiChipNano": "Gemini Nano · on this phone",
-  "aiChipRules": "On this phone · femio's rules",
+  "aiChipRules": "On this phone · without AI",
   "aiChipOff": "AI off · rules and guides still work",
   "aiChipCloud": "Cloud boost on",
   "aiChipHint": "How femio's AI runs. Opens the assistant settings.",
@@ -3717,6 +3773,24 @@
   "@chatAttachWhy": {
     "description": "Ask chat: line at the bottom of the add-a-file sheet."
   },
+  "attachUpTo": "{count, plural, one{One at a time} other{Up to {count} at a time}}",
+  "@attachUpTo": {
+    "description": "Attach sheet: how many photos or files she can pick at once; {count} is the limit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attachFull": "{count, plural, one{You can add one file at a time.} other{You can add up to {count} files at a time.}}",
+  "@attachFull": {
+    "description": "Snackbar when she tries to add more files than the limit; {count} is the limit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chatAboutAttachment": "What does this say?",
   "@chatAboutAttachment": {
     "description": "Ask chat: her question when she sends a file without typing anything."
@@ -3818,20 +3892,218 @@
   "@settingsLicences": {
     "description": "Settings, About: opens the list of open-source licences used by the app."
   },
-  "assistantOnDeviceNeedsUpdate": "This phone supports Gemini Nano, but Google's AI service (AICore) needs an update from Google Play first. Until then femio answers from its trusted sources, and Cloud boost can summarise them.",
+  "assistantOnDeviceNeedsUpdate": "This phone supports Gemini Nano, but Android's AI service needs an update from Google Play first. Until then femio answers from its trusted sources, and Cloud boost can summarise them.",
   "@assistantOnDeviceNeedsUpdate": {
     "description": "Settings, Assistant: Gemini Nano status when AICore is still the factory stub. Keep AICore, Gemini Nano, Google Play and Cloud boost in English."
   },
-  "askNanoNeedsUpdate": "Gemini Nano needs Google's AICore service to be updated on this phone (Settings → Assistant → Update AICore). Until then femio shows the trusted sources word for word.",
+  "askNanoNeedsUpdate": "Gemini Nano needs Android's AI service to be updated on this phone (Settings → Assistant → Update Android AI service). Until then femio shows the trusted sources word for word.",
   "@askNanoNeedsUpdate": {
     "description": "Ask femio: why the answer was not summarised on the phone when AICore needs an update."
   },
-  "aicoreUpdateButton": "Update AICore",
+  "aicoreUpdateButton": "Update Android AI service",
   "@aicoreUpdateButton": {
     "description": "Settings, Assistant: opens AICore in Google Play."
   },
   "chatAskHint": "Type your health question",
   "@chatAskHint": {
     "description": "Ask femio: the chat box hint before her first question."
+  },
+  "calendarDayStateToday": "today",
+  "@calendarDayStateToday": {
+    "description": "Spoken after a calendar day's date when it is today."
+  },
+  "calendarDayStatePeriod": "logged period",
+  "@calendarDayStatePeriod": {
+    "description": "Spoken for a calendar day she logged as bleeding."
+  },
+  "calendarDayStateSpotting": "logged spotting",
+  "@calendarDayStateSpotting": {
+    "description": "Spoken for a calendar day she logged as spotting."
+  },
+  "calendarDayStateFertile": "fertile window",
+  "@calendarDayStateFertile": {
+    "description": "Spoken for a calendar day inside the estimated fertile window."
+  },
+  "calendarDayStateOvulation": "likely ovulation",
+  "@calendarDayStateOvulation": {
+    "description": "Spoken for the calendar day of estimated ovulation."
+  },
+  "calendarDayStatePredicted": "predicted period",
+  "@calendarDayStatePredicted": {
+    "description": "Spoken for a calendar day inside the predicted period range."
+  },
+  "calendarDayStatePossible": "possible period",
+  "@calendarDayStatePossible": {
+    "description": "Spoken for a calendar day in a low-confidence predicted range."
+  },
+  "calendarDayStateLogged": "has logged symptoms",
+  "@calendarDayStateLogged": {
+    "description": "Spoken for a calendar day with symptoms or a note logged."
+  },
+  "learnFilterForYou": "For you",
+  "@learnFilterForYou": {
+    "description": "Learn filter chip: the default order for her stage."
+  },
+  "learnFilterTtc": "Trying to conceive",
+  "@learnFilterTtc": {
+    "description": "Learn filter chip."
+  },
+  "learnFilterPregnancy": "Pregnancy",
+  "@learnFilterPregnancy": {
+    "description": "Learn filter chip."
+  },
+  "learnFilterCycles": "Cycles",
+  "@learnFilterCycles": {
+    "description": "Learn filter chip."
+  },
+  "learnFilterConditions": "Conditions",
+  "@learnFilterConditions": {
+    "description": "Learn filter chip."
+  },
+  "learnFilterAfterBirth": "After birth",
+  "@learnFilterAfterBirth": {
+    "description": "Learn filter chip."
+  },
+  "learnFilterNewborn": "Newborn",
+  "@learnFilterNewborn": {
+    "description": "Learn filter chip."
+  },
+  "learnFilterTeens": "Teens",
+  "@learnFilterTeens": {
+    "description": "Learn filter chip."
+  },
+  "learnFilterMenopause": "Menopause",
+  "@learnFilterMenopause": {
+    "description": "Learn filter chip."
+  },
+  "learnFiltersLabel": "Filter guides by topic",
+  "@learnFiltersLabel": {
+    "description": "Screen-reader label for the row of topic chips."
+  },
+  "learnSearchClear": "Clear search",
+  "@learnSearchClear": {
+    "description": "Tooltip of the x inside the Learn search field."
+  },
+  "learnReadMinutes": "{count, plural, =1{1 min read} other{{count} min read}}",
+  "@learnReadMinutes": {
+    "description": "Reading time badge on a guide card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logPickDateHelp": "Choose a day to log",
+  "@logPickDateHelp": {
+    "description": "Help text and tooltip of the date pill on the Log screen, which opens a calendar."
+  },
+  "askStartersTitle": "Try asking",
+  "@askStartersTitle": {
+    "description": "Ask chat: heading above the one-tap starter questions in the empty chat."
+  },
+  "chatStarterPeriod2": "How long does a normal period last?",
+  "@chatStarterPeriod2": {
+    "description": "Ask chat: a second starter question for the period stage; general wellness, no safety trigger."
+  },
+  "chatStarterPeriod3": "What can ease PMS?",
+  "@chatStarterPeriod3": {
+    "description": "Ask chat: a third starter question for the period stage."
+  },
+  "chatStarterTtc2": "How does folic acid help before pregnancy?",
+  "@chatStarterTtc2": {
+    "description": "Ask chat: a second starter question for trying to conceive."
+  },
+  "chatStarterTtc3": "When should I take a pregnancy test?",
+  "@chatStarterTtc3": {
+    "description": "Ask chat: a third starter question for trying to conceive."
+  },
+  "chatStarterPregnant2": "What foods should I avoid in pregnancy?",
+  "@chatStarterPregnant2": {
+    "description": "Ask chat: a second starter question in pregnancy."
+  },
+  "chatStarterPregnant3": "How much activity is safe in pregnancy?",
+  "@chatStarterPregnant3": {
+    "description": "Ask chat: a third starter question in pregnancy."
+  },
+  "chatStarterPostpartum2": "How can I sleep better with a newborn?",
+  "@chatStarterPostpartum2": {
+    "description": "Ask chat: a second starter question after birth."
+  },
+  "chatStarterPostpartum3": "When do periods come back after birth?",
+  "@chatStarterPostpartum3": {
+    "description": "Ask chat: a third starter question after birth."
+  },
+  "chatStarterMenopause2": "What helps with sleep during menopause?",
+  "@chatStarterMenopause2": {
+    "description": "Ask chat: a second starter question in menopause."
+  },
+  "chatStarterMenopause3": "How can I keep my bones strong?",
+  "@chatStarterMenopause3": {
+    "description": "Ask chat: a third starter question in menopause."
+  },
+  "homeSectionTitle": "Your health, in one place",
+  "@homeSectionTitle": {
+    "description": "Today: heading above the home grid (health record, charts, medicines, visit summary)."
+  },
+  "homeRecordCount": "{count, plural, one{1 item saved} other{{count} items saved}}",
+  "@homeRecordCount": {
+    "description": "Today home grid: health record tile when it has entries.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeRecordEmpty": "Visits, results, medicines and documents, kept on this phone. Add your first one.",
+  "@homeRecordEmpty": {
+    "description": "Today home grid: health record tile when empty (what it is, what to do)."
+  },
+  "homeChartsCount": "{count, plural, one{1 chart ready} other{{count} charts ready}}",
+  "@homeChartsCount": {
+    "description": "Today home grid: charts tile when at least one chart can be drawn.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeChartsEmpty": "{count, plural, one{A chart appears once you have a reading, such as blood pressure, glucose or weight.} other{A chart appears once you have {count} readings of the same thing, such as blood pressure, glucose or weight.}}",
+  "@homeChartsEmpty": {
+    "description": "Today home grid: charts tile when empty; {count} is how many readings a chart needs.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMedsCount": "{count, plural, one{1 medicine} other{{count} medicines}}",
+  "@homeMedsCount": {
+    "description": "Today home grid: medicines tile when she has medicines.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMedsEmpty": "Add a medicine to get reminders at the times you choose.",
+  "@homeMedsEmpty": {
+    "description": "Today home grid: medicines tile when empty."
+  },
+  "homeVisitHint": "{count, plural, =0{One page with your cycles and questions, to take to your clinician.} one{Your summary, ready for your next visit.} other{Your summary, ready for your next visit.}}",
+  "@homeVisitHint": {
+    "description": "Today home grid: visit summary tile; {count} is visits in her record (0 shows what it is).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "redFlagsLead": "Seek care now if you have any of these:",
+  "@redFlagsLead": {
+    "description": "Pregnancy warning-signs card: the line above the bulleted signs; the first part of pregRedFlagsBody."
+  },
+  "redFlagsWhere": "Contact your maternity unit or local emergency services. If you cannot reach them, go to the nearest emergency department.",
+  "@redFlagsWhere": {
+    "description": "Pregnancy warning-signs card: where to go, under the bullets; the last part of pregRedFlagsBody, verbatim."
   }
 }

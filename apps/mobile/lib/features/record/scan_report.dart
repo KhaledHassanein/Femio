@@ -15,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app.dart';
-import '../../data/record_documents.dart';
 import '../../domain/assistant/record_draft.dart';
 import '../../domain/dates.dart';
 import '../../domain/health_record.dart';
@@ -24,18 +23,19 @@ import '../../theme/femio_theme.dart';
 import '../../theme/spacing.dart';
 import '../../theme/type_sizes.dart';
 import '../assistant/assistant_scope.dart';
+import '../assistant/attach_picker.dart';
 import '../assistant/attachment_reading.dart';
 import 'draft_lines.dart';
 import 'record_editor.dart';
 
 /// Starts "Read a report with AI" from the + sheet: checks the phone can read documents, lets
-/// her take a photo or choose a file, saves it to My documents, then opens the draft. On a phone
+/// her take a photo or choose photos or files (several pages of one report at once), saves each
+/// to My documents, then opens the draft. On a phone
 /// without Gemini Nano that can reach Cloud boost the draft screen offers cloud reading; on any
 /// other phone without it, femio says why and opens a lab result entry to attach it by hand.
 Future<void> startScanReport(BuildContext context, {required FemioController controller, required String today}) async {
   final l = L10n.of(context);
   final nav = Navigator.of(context);
-  final messenger = ScaffoldMessenger.of(context);
   final status = await AssistantScope.gatewayOf(context).status();
   if (!context.mounted) return;
   if (!status.canRunPrivate && !status.canRunHybrid) {
@@ -57,55 +57,35 @@ Future<void> startScanReport(BuildContext context, {required FemioController con
     }
     return;
   }
-  final source = await showModalBottomSheet<bool>(
-    context: context,
-    showDragHandle: true,
-    builder: (ctx) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        ListTile(
-          leading: const Icon(Icons.photo_camera_outlined),
-          title: Text(l.recDocsTakePhoto),
-          onTap: () => Navigator.of(ctx).pop(true),
-        ),
-        ListTile(
-          leading: const Icon(Icons.upload_file_outlined),
-          title: Text(l.recDocsAddFile),
-          onTap: () => Navigator.of(ctx).pop(false),
-        ),
-      ]),
-    ),
-  );
-  if (source == null) return;
-  final picked = await (source ? controller.deviceFiles.takePhoto() : controller.deviceFiles.pickFile());
-  if (picked == null) return;
-  if (picked.tooLarge) {
-    messenger.showSnackBar(SnackBar(content: Text(l.recDocsTooLarge)));
-    return;
-  }
-  final name = picked.name.isNotEmpty ? picked.name : l.recDocsPhotoName(DateFormat.yMMMd(l.localeName).add_Hm().format(DateTime.now()));
-  final result = await controller.documents.add(picked.bytes, name, mime: picked.mime);
-  final added = result.attachment;
-  if (added == null) {
-    messenger.showSnackBar(SnackBar(
-      content: Text(switch (result.failure!) {
-        AddDocumentFailure.tooLarge => l.recDocsTooLarge,
-        AddDocumentFailure.unsupportedType => l.recDocsUnsupported,
-        AddDocumentFailure.empty => l.recDocUnreadable,
-      }),
-    ));
-    return;
-  }
+  final added = await addAttachments(context, controller);
+  if (added.isEmpty) return;
   await nav.push(MaterialPageRoute<void>(
-    builder: (_) => ScanDraftScreen(controller: controller, documentId: added.id, today: today),
+    builder: (_) => ScanDraftScreen(
+      controller: controller,
+      documentId: added.first.documentId,
+      moreDocumentIds: [for (final a in added.skip(1)) a.documentId],
+      today: today,
+    ),
   ));
 }
 
 /// Reads document [documentId] on the phone and shows the draft for her to check. [today] is
 /// the ISO day. Public for the document viewer's "Read with AI" and for tests.
 class ScanDraftScreen extends StatefulWidget {
-  const ScanDraftScreen({super.key, required this.controller, required this.documentId, required this.today, this.initial});
+  const ScanDraftScreen({
+    super.key,
+    required this.controller,
+    required this.documentId,
+    required this.today,
+    this.initial,
+    this.moreDocumentIds = const [],
+  });
   final FemioController controller;
   final String documentId;
+
+  /// Further pages of the same report she added with it (photos of pages 2 and 3), read with
+  /// [documentId] as one report.
+  final List<String> moreDocumentIds;
   final String today;
 
   /// A reading already made (Ask femio read the picture she added); the screen shows it
@@ -148,7 +128,7 @@ class _ScanDraftScreenState extends State<ScanDraftScreen> {
     _started = true;
     var reading = widget.initial;
     if (reading == null) {
-      final pages = await documentPages(widget.controller, widget.documentId);
+      final pages = await documentsPages(widget.controller, [widget.documentId, ...widget.moreDocumentIds]);
       if (!mounted) return;
       reading = await readReportPages(context, widget.controller, pages: pages, today: widget.today);
     }

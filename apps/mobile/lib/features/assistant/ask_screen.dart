@@ -22,14 +22,13 @@ import 'dart:io' show Platform;
 import 'dart:isolate';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app.dart';
 import '../../data/assistant_channel.dart' show AssistantStatus, MethodChannelAssistant, OnDeviceModel;
 import '../../data/assistant_gateway.dart';
+import '../../data/document_source.dart' show maxPickedFiles;
 import '../../data/library.dart';
 import '../../data/profile.dart';
-import '../../data/record_documents.dart';
 import '../../data/trusted_registry.dart';
 import '../../domain/dates.dart';
 import '../../domain/assistant/cloud_consent.dart';
@@ -39,7 +38,10 @@ import '../../domain/assistant/redaction.dart';
 import '../../domain/assistant/safety.dart';
 import '../../domain/assistant/source_registry.dart';
 import '../../l10n/app_localizations.dart';
+import '../../theme/femio_theme.dart';
+import '../../theme/radii.dart';
 import '../../theme/spacing.dart';
+import '../../theme/type_sizes.dart';
 import '../../widgets/notice_card.dart';
 import '../record/scan_report.dart';
 import 'ai_choices_wizard.dart' show AiMode, openAiChoicesWizard;
@@ -48,8 +50,10 @@ import 'answer_card.dart';
 import 'ask_chat_widgets.dart';
 import 'ask_turn.dart';
 import 'assistant_scope.dart';
+import 'attach_picker.dart';
 import 'attachment_reading.dart';
 import 'say_it_sheet.dart';
+import 'stage_hints.dart';
 
 enum _Stage { asking, confirming, working }
 
@@ -126,7 +130,7 @@ class _AskScreenState extends State<AskScreen> {
   /// One key per turn, so a finished answer can be scrolled into view from its question.
   final _turnKeys = <int, GlobalKey>{};
   _Stage _stage = _Stage.asking;
-  ChatAttachment? _pending;
+  List<ChatAttachment> _pending = const [];
   String _thinking = '';
   String _registryVersion = '';
   Map<String, Article> _articles = const {};
@@ -176,22 +180,23 @@ class _AskScreenState extends State<AskScreen> {
 
   Future<void> _ask() async {
     final typed = _question.text.trim();
-    final attachment = _pending;
-    if (typed.isEmpty && attachment == null) return;
+    final attachments = _pending;
+    final hasFiles = attachments.isNotEmpty;
+    if (typed.isEmpty && !hasFiles) return;
     final l = L10n.of(context);
     final gateway = AssistantScope.gatewayOf(context);
     final lang = Localizations.localeOf(context).languageCode;
     final profile = _profile;
     final question = typed.isEmpty ? l.chatAboutAttachment : typed;
-    final turn = AskTurn(question: question, round: ++_round, attachment: attachment)
+    final turn = AskTurn(question: question, round: ++_round, attachments: attachments)
       ..signal = profile == null ? safetySignal(question, pregnant: false) : safetySignalFor(question, profile, _today())
       ..diagnosis = asksForDiagnosis(question);
     final previous = _turns.isEmpty ? null : _turns.last;
     setState(() {
       _turns.add(turn);
       _question.clear();
-      _pending = null;
-      _thinking = attachment == null ? l.askSearching : l.chatReading;
+      _pending = const [];
+      _thinking = hasFiles ? l.chatReading : l.askSearching;
       // The dots show at once: the searches below took seconds on a real phone, which read
       // as a frozen app (owner 2026-11-28).
       _stage = _Stage.working;
@@ -203,8 +208,8 @@ class _AskScreenState extends State<AskScreen> {
     }
     await Future<void>.delayed(_paintPause);
     var search = question;
-    if (attachment != null && mounted) {
-      final pages = await documentPages(widget.controller, attachment.documentId);
+    if (hasFiles && mounted) {
+      final pages = await documentsPages(widget.controller, [for (final a in attachments) a.documentId]);
       if (!mounted) return;
       final reading = await readReportPages(context, widget.controller, pages: pages, today: _today());
       if (!mounted) return;
@@ -238,7 +243,7 @@ class _AskScreenState extends State<AskScreen> {
       if (english != null) found = await _registryOffMain(english, registry, goal, lang);
     }
     turn.found = found;
-    if (found.notCovered) return _finish(turn);
+    if (found.notCovered) return _beyondSources(turn, typed: typed, lang: lang);
     final status = await gateway.status();
     _perf('ready ${clock.elapsedMilliseconds}ms');
     if (status.canRunPrivate) {
@@ -254,7 +259,7 @@ class _AskScreenState extends State<AskScreen> {
     // Only her own typed words may go to Cloud boost. The test and medicine names read from an
     // attached report help the search on this phone but never join the cloud question, which
     // promises "nothing from your log" (audit, build 10).
-    final safe = toCloudSafe(attachment == null ? search : typed);
+    final safe = toCloudSafe(hasFiles ? typed : search);
     final paused = gateway.cloudPaused;
     if (!mounted) return;
     if (boost && status.canRunHybrid && safe != null && paused == null) {
@@ -272,6 +277,40 @@ class _AskScreenState extends State<AskScreen> {
             ? l.askCloudUnavailable(l.cloudCheckFailed(paused))
             : _whyNoAi(l, status, profile?.settings.assistantOn ?? true);
     turn.offerBoost = turn.note == l.askNoAiHere;
+    _finish(turn);
+  }
+
+  /// femio's trusted sources do not cover [turn]'s question. With the AI on this phone, or with
+  /// Cloud boost after she approves the outgoing words, the AI answers from general knowledge,
+  /// shown labelled as not from femio's sources (ADR-091, owner 2026-11-29). Never for a
+  /// question asking what she has (the fixed sentence stands) and never without her own words.
+  /// The safety rules have already run.
+  Future<void> _beyondSources(AskTurn turn, {required String typed, required String lang}) async {
+    if (turn.diagnosis || typed.isEmpty) return _finish(turn);
+    final l = L10n.of(context);
+    final gateway = AssistantScope.gatewayOf(context);
+    final profile = _profile;
+    final status = await gateway.status();
+    if (!mounted) return;
+    if (status.canRunPrivate) {
+      setState(() => _thinking = l.askWriting);
+      turn
+        ..aiAnswer = (await gateway.generalOnPhone(typed, lang)).value
+        ..aiOrigin = AnswerOrigin.onPhone;
+      return _finish(turn);
+    }
+    final boost = profile?.settings.cloud.allows(CloudPurpose.questions) ?? false;
+    final safe = toCloudSafe(typed);
+    if (boost && status.canRunHybrid && safe != null && gateway.cloudPaused == null) {
+      turn.general = true;
+      setState(() {
+        _outgoing.text = safe.value;
+        _stage = _Stage.confirming;
+      });
+      _toBottom();
+      return;
+    }
+    turn.offerBoost = !boost && status.canRunHybrid && (profile?.settings.assistantOn ?? true);
     _finish(turn);
   }
 
@@ -308,10 +347,22 @@ class _AskScreenState extends State<AskScreen> {
     final gateway = AssistantScope.gatewayOf(context);
     final lang = Localizations.localeOf(context).languageCode;
     setState(() {
-      _thinking = l.askSearching;
+      _thinking = turn.general ? l.askWriting : l.askSearching;
       _stage = _Stage.working;
     });
     final consent = _profile?.settings.cloud ?? const CloudConsent();
+    if (turn.general) {
+      final general = await gateway.generalWithBoost(safe, lang, consent);
+      turn
+        ..aiAnswer = general.value
+        ..aiOrigin = general.ranOn == RanOn.cloud ? AnswerOrigin.cloud : AnswerOrigin.onPhone;
+      // A refusal is the model working; only a failed call needs a word.
+      final why = gateway.lastCloudFailure;
+      if (general.value == null && why != null && why != 'other' && why != 'empty') {
+        turn.note = l.askCloudUnavailable(l.cloudCheckFailed(why));
+      }
+      return _finish(turn);
+    }
     final result = await gateway.answerWithBoost(safe, found.passages, lang, consent);
     final parsed = result.value;
     turn
@@ -347,8 +398,8 @@ class _AskScreenState extends State<AskScreen> {
     if (!(widget.controller.profile?.settings.cloud.allows(CloudPurpose.questions) ?? false)) return;
     final last = _turns.removeLast();
     setState(() {
-      _question.text = last.attachment != null && last.question == L10n.of(context).chatAboutAttachment ? '' : last.question;
-      _pending = last.attachment;
+      _question.text = last.attachments.isNotEmpty && last.question == L10n.of(context).chatAboutAttachment ? '' : last.question;
+      _pending = last.attachments;
     });
     await _ask();
   }
@@ -368,58 +419,28 @@ class _AskScreenState extends State<AskScreen> {
     }
   }
 
-  /// Adds a report, prescription or result from her gallery, camera or files. It is kept in My
-  /// documents on the phone and waits in the box until she sends her question.
-  /// Removes the picked file before she sends it. Picking had already saved it to My
+  /// Removes one picked file before she sends it. Picking had already saved it to My
   /// documents, so "Remove" deletes that copy too: she removed it, so it is not kept
   /// (audit, build 10).
-  Future<void> _removePending() async {
-    final pending = _pending;
-    if (pending == null) return;
-    setState(() => _pending = null);
+  Future<void> _removePending(ChatAttachment pending) async {
+    setState(() => _pending = [for (final a in _pending) if (a.documentId != pending.documentId) a]);
     await widget.controller.documents.delete(pending.documentId);
   }
 
+  /// Adds reports, prescriptions or results from her camera, photo library or files (several
+  /// at once). Each is kept in My documents on the phone and waits in the box until she sends.
   Future<void> _attach() async {
-    final l = L10n.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final source = await pickAttachSource(context);
-    if (source == null) return;
-    final files = widget.controller.deviceFiles;
-    final picked = await switch (source) {
-      AttachSource.gallery => files.pickFromGallery(),
-      AttachSource.camera => files.takePhoto(),
-      AttachSource.file => files.pickFile(),
-    };
-    if (picked == null || !mounted) return;
-    if (picked.tooLarge) {
-      messenger.showSnackBar(SnackBar(content: Text(l.recDocsTooLarge)));
-      return;
-    }
-    final name = picked.name.isNotEmpty ? picked.name : l.recDocsPhotoName(DateFormat.yMMMd(l.localeName).add_Hm().format(DateTime.now()));
-    final result = await widget.controller.documents.add(picked.bytes, name, mime: picked.mime);
-    final added = result.attachment;
-    if (!mounted) return;
-    if (added == null) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(switch (result.failure!) {
-          AddDocumentFailure.tooLarge => l.recDocsTooLarge,
-          AddDocumentFailure.unsupportedType => l.recDocsUnsupported,
-          AddDocumentFailure.empty => l.recDocUnreadable,
-        }),
-      ));
-      return;
-    }
-    final thumb = added.isImage ? await widget.controller.documents.bytes(added.id) : null;
-    if (!mounted) return;
-    setState(() => _pending = ChatAttachment(documentId: added.id, name: name, thumbnail: thumb));
+    final added = await addAttachments(context, widget.controller, room: maxPickedFiles - _pending.length);
+    if (!mounted || added.isEmpty) return;
+    setState(() => _pending = [..._pending, ...added]);
   }
 
   /// Opens the check-and-save screen with what femio already read from [turn]'s file.
   void _saveReading(AskTurn turn) => Navigator.of(context).push(MaterialPageRoute<void>(
         builder: (_) => ScanDraftScreen(
           controller: widget.controller,
-          documentId: turn.attachment!.documentId,
+          documentId: turn.attachments.first.documentId,
+          moreDocumentIds: [for (final a in turn.attachments.skip(1)) a.documentId],
           today: _today(),
           initial: turn.reading,
         ),
@@ -429,7 +450,7 @@ class _AskScreenState extends State<AskScreen> {
         _turns.clear();
         _turnKeys.clear();
         _stage = _Stage.asking;
-        _pending = null;
+        _pending = const [];
         _question.clear();
       });
 
@@ -472,7 +493,7 @@ class _AskScreenState extends State<AskScreen> {
                 today: _today(),
                 library: widget.library,
                 onTurnOnBoost: identical(turn, last) && _canAsk ? _turnOnBoost : null,
-                onSaveReading: turn.attachment == null ? null : () => _saveReading(turn),
+                onSaveReading: turn.attachments.isEmpty ? null : () => _saveReading(turn),
               ),
             if (_stage == _Stage.confirming) ..._confirm(l, t),
             if (_stage == _Stage.working) ThinkingRow(label: _thinking),
@@ -499,31 +520,45 @@ class _AskScreenState extends State<AskScreen> {
     );
   }
 
-  /// Before her first question: what Ask femio does and two clear buttons (upload a report,
-  /// log how she feels). No sample question: femio is a working product, not a demo (owner
-  /// 2026-11-29).
-  List<Widget> _emptyState(L10n l, TextTheme t) => [
-        Text(l.askIntro, style: t.bodyMedium),
-        const SizedBox(height: space5),
-        FilledButton.tonalIcon(
-          onPressed: _canAsk ? _attach : null,
-          icon: const Icon(Icons.add_photo_alternate_outlined),
-          label: Text(l.chatUploadButton),
+  /// The empty chat, as chat assistants open: what femio does, then one-tap starters for her
+  /// stage, a file, or logging in her words (UI/UX audit 2026-11-29: no blank page).
+  List<Widget> _emptyState(L10n l, TextTheme t) {
+    final p = context.palette;
+    final starters = askStartersFor(l, hintStage(_profile));
+    return [
+      Text(l.askIntro, style: t.bodyMedium?.copyWith(color: p.textMuted)),
+      const SizedBox(height: space5),
+      Semantics(header: true, child: Text(l.askStartersTitle, style: t.titleSmall)),
+      const SizedBox(height: space2),
+      for (final q in starters)
+        Padding(
+          padding: const EdgeInsets.only(bottom: space2),
+          child: _StarterRow(icon: Icons.chat_bubble_outline_rounded, label: q, onTap: _canAsk ? () => _askStarter(q) : null),
         ),
-        const SizedBox(height: space2),
-        OutlinedButton.icon(
-          onPressed: _canAsk ? () => showSayItSheet(context, controller: widget.controller, date: _today()) : null,
-          icon: const Icon(Icons.edit_note_rounded),
-          label: Text(l.chatLogButton),
-        ),
-      ];
+      _StarterRow(icon: Icons.add_photo_alternate_outlined, label: l.chatStarterAttach, onTap: _canAsk ? _attach : null),
+      const SizedBox(height: space2),
+      _StarterRow(
+        icon: Icons.edit_note_rounded,
+        label: l.chatLogButton,
+        onTap: _canAsk ? () => showSayItSheet(context, controller: widget.controller, date: _today()) : null,
+      ),
+    ];
+  }
+
+  /// Sends a starter question as if she had typed it.
+  Future<void> _askStarter(String question) {
+    _question.text = question;
+    return _ask();
+  }
 
   /// The Cloud boost step: exactly what will be sent, editable, with Send or read the sources.
-  List<Widget> _confirm(L10n l, TextTheme t) => [
+  List<Widget> _confirm(L10n l, TextTheme t) {
+    final general = _turns.isNotEmpty && _turns.last.general;
+    return [
         const SizedBox(height: space4),
-        NoticeCard(tone: NoticeTone.quiet, heading: l.askBoostHeading, body: l.askBoostConfirm),
+        NoticeCard(tone: NoticeTone.quiet, heading: l.askBoostHeading, body: general ? l.askGeneralConfirm : l.askBoostConfirm),
         const SizedBox(height: space3),
-        Text(l.askWillSend, style: t.titleSmall),
+        Text(general ? l.askWillSendGeneral : l.askWillSend, style: t.titleSmall),
         const SizedBox(height: space2),
         TextField(
           controller: _outgoing,
@@ -532,10 +567,50 @@ class _AskScreenState extends State<AskScreen> {
           decoration: const InputDecoration(border: OutlineInputBorder()),
         ),
         const SizedBox(height: space2),
-        PrivacyRow(text: l.askCloudPrivacy),
+        PrivacyRow(text: general ? l.askGeneralPrivacy : l.askCloudPrivacy),
         const SizedBox(height: space3),
         FilledButton.icon(onPressed: _send, icon: const Icon(Icons.cloud_outlined), label: Text(l.askSend)),
         const SizedBox(height: space2),
-        OutlinedButton(onPressed: _skipCloud, child: Text(l.askReadSourcesInstead)),
+        OutlinedButton(onPressed: _skipCloud, child: Text(general ? l.askGeneralSkip : l.askReadSourcesInstead)),
       ];
+  }
+}
+
+/// One full-width starter in the empty chat: an icon and a question she can tap to send.
+class _StarterRow extends StatelessWidget {
+  const _StarterRow({required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final t = Theme.of(context).textTheme;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: p.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusMd),
+          side: BorderSide(color: p.border),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(radiusMd),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: minTapTarget),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(space3, space2, space3, space2),
+              child: Row(children: [
+                Icon(icon, size: iconSizeInline, color: p.primary),
+                const SizedBox(width: space3),
+                Expanded(child: Text(label, style: t.bodyMedium)),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

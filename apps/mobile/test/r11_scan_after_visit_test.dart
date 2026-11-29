@@ -76,6 +76,12 @@ class _Bridge implements AssistantBridge {
 }
 
 class _Device implements DocumentSource {
+  @override
+  Future<List<PickedDocument>> pickFiles() async => [?await pickFile()];
+
+  @override
+  Future<List<PickedDocument>> pickFromGalleryMany() async => [?await pickFromGallery()];
+
   List<Uint8List> pages = const [];
 
   @override

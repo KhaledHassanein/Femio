@@ -137,10 +137,15 @@ class _TipsCardState extends State<TipsCard> {
             ],
           ),
           const SizedBox(height: space2),
+          // UI/UX audit 2026-11-29: one TalkBack stop per tip, its links read with it.
           for (final tip in shown) ...[
+            Semantics(
+              container: true,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(tipText(l, tip.id) ?? '', style: t.bodyMedium),
             Wrap(
               spacing: space4,
+              runSpacing: space2,
               children: [
                 _Link(
                   text: l.tipsSource(tip.publisher),
@@ -151,6 +156,8 @@ class _TipsCardState extends State<TipsCard> {
                   onTap: () => showTipWhySheet(context, tip, _context!, cloudOrdered: _cloudOrdered),
                 ),
               ],
+            ),
+              ]),
             ),
             const SizedBox(height: space2),
           ],
@@ -164,7 +171,7 @@ class _TipsCardState extends State<TipsCard> {
   }
 }
 
-/// A small underlined link under a tip.
+/// A small underlined link under a tip: a button with a 48 dp tap area (audit 2026-11-29).
 class _Link extends StatelessWidget {
   const _Link({required this.text, required this.onTap});
   final String text;
@@ -173,13 +180,20 @@ class _Link extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: space1h),
-        child: Text(
-          text,
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(color: p.primary, decoration: TextDecoration.underline),
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: minTapTarget),
+          child: Align(
+            widthFactor: 1,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(color: p.primary, decoration: TextDecoration.underline),
+            ),
+          ),
         ),
       ),
     );

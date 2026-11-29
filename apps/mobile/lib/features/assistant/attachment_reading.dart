@@ -46,6 +46,17 @@ Future<List<Uint8List>> documentPages(FemioController controller, String documen
   return pages.take(maxScanPages).toList();
 }
 
+/// The pictures of several documents in the order she added them, at most [maxScanPages] in
+/// all, so a message with three photos is read as one report.
+Future<List<Uint8List>> documentsPages(FemioController controller, List<String> documentIds) async {
+  final all = <Uint8List>[];
+  for (final id in documentIds) {
+    if (all.length >= maxScanPages) break;
+    all.addAll(await documentPages(controller, id));
+  }
+  return all.take(maxScanPages).toList();
+}
+
 /// Reads [pages] into a draft dated against [today] (ISO): on the phone with Gemini Nano, or in
 /// the cloud only after she approves it (ADR-089). Never throws; a failure is an empty reading.
 Future<ReportReading> readReportPages(

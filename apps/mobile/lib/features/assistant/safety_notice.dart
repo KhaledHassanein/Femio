@@ -14,6 +14,7 @@ import '../../theme/spacing.dart';
 import '../../widgets/notice_card.dart';
 import '../help/help_now_screen.dart';
 import '../help/red_flags_screen.dart';
+import '../help/red_flags_card.dart';
 
 /// Shows the response to [signal]; renders nothing for [SafetySignal.none].
 class SafetyNotice extends StatelessWidget {
@@ -28,7 +29,7 @@ class SafetyNotice extends StatelessWidget {
     SafetySession.mark(); // no rating request this session (R12.2)
     final l = L10n.of(context);
     void open(Widget screen) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
-    Widget withAction(NoticeCard card, String label, VoidCallback onTap) => Column(
+    Widget withAction(Widget card, String label, VoidCallback onTap) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         card,
@@ -62,7 +63,7 @@ class SafetyNotice extends StatelessWidget {
         () => open(const HelpNowScreen()),
       ),
       SafetySignal.pregnancyWarning => withAction(
-        NoticeCard(tone: NoticeTone.urgent, heading: l.pregRedFlagsHeading, body: l.pregRedFlagsBody),
+        const RedFlagsCard(),
         l.pregRedFlagsMore,
         () => open(RedFlagsScreen(library: library)),
       ),

@@ -3032,7 +3032,7 @@ abstract class L10n {
   /// No description provided for @askIntro.
   ///
   /// In en, this message translates to:
-  /// **'Ask a health question. femio answers only from trusted health sources it carries on your phone, such as CDC, MedlinePlus and the Office on Women\'s Health, and shows where every sentence came from.'**
+  /// **'Ask a health question. femio answers from trusted health sources it carries on your phone, such as CDC, MedlinePlus and the Office on Women\'s Health, and shows where every sentence came from. When they don\'t cover it and AI is on, femio can give a general AI answer, clearly labelled.'**
   String get askIntro;
 
   /// No description provided for @askHint.
@@ -3256,6 +3256,90 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'femio\'s trusted sources don\'t answer this, so femio won\'t guess. Try other words, read the links below, or ask your clinician.'**
   String get askNotCovered;
+
+  /// Ask: label on an AI answer written from general knowledge because the trusted sources do not cover the question (ADR-091).
+  ///
+  /// In en, this message translates to:
+  /// **'AI answer, not from femio\'s trusted sources'**
+  String get askAiAnswerLabel;
+
+  /// Ask: who wrote the general-knowledge answer, on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Written on your phone by Gemini Nano, from general knowledge'**
+  String get askAiAnswerOnPhone;
+
+  /// Ask: who wrote the general-knowledge answer, in the cloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by Google\'s cloud AI (Cloud boost), from general knowledge'**
+  String get askAiAnswerCloud;
+
+  /// Ask: limits line under every general-knowledge AI answer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI can make mistakes. This is not medical advice; talk to your clinician.'**
+  String get askAiAnswerDisclaimer;
+
+  /// Ask: under "Not covered yet" when Cloud boost is off, above the button that turns it on.
+  ///
+  /// In en, this message translates to:
+  /// **'With Cloud boost on, femio\'s AI can give a general answer, clearly labelled as not from femio\'s trusted sources.'**
+  String get askNotCoveredBoost;
+
+  /// Ask: Cloud boost confirmation when the sources do not cover the question.
+  ///
+  /// In en, this message translates to:
+  /// **'femio\'s trusted sources don\'t cover this. With Cloud boost, Google\'s cloud AI can give a general answer, labelled as not from femio\'s sources. Check the question first.'**
+  String get askGeneralConfirm;
+
+  /// Ask: title above the editable question that will be sent alone.
+  ///
+  /// In en, this message translates to:
+  /// **'This is exactly the question that will be sent:'**
+  String get askWillSendGeneral;
+
+  /// Ask: what is sent for a general answer (no sources, nothing from her log).
+  ///
+  /// In en, this message translates to:
+  /// **'Only this question and the language to answer in are sent. Nothing from your log is.'**
+  String get askGeneralPrivacy;
+
+  /// Ask: button that sends nothing for a general answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t send'**
+  String get askGeneralSkip;
+
+  /// Ask: the thinking label while the AI writes an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing an answer…'**
+  String get askWriting;
+
+  /// What the AI can see: name of the general-answer use on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers beyond femio\'s sources'**
+  String get aiUseGeneral;
+
+  /// What the AI can see: name of the general-answer use with Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers beyond femio\'s sources, with Cloud boost'**
+  String get aiUseGeneralCloud;
+
+  /// What the AI can see: what the general-answer use does on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'When femio\'s trusted sources don\'t cover your question, the AI on your phone gives a short general answer, labelled as not from femio\'s sources. Without it, femio says the question isn\'t covered.'**
+  String get aiHelpsGeneral;
+
+  /// What the AI can see: what the general-answer use does with Cloud boost.
+  ///
+  /// In en, this message translates to:
+  /// **'For phones without AI built in: after you approve your question, with anything personal taken out, Google\'s AI gives a short general answer, labelled as not from femio\'s sources.'**
+  String get aiHelpsGeneralCloud;
 
   /// No description provided for @askRegistryVersion.
   ///
@@ -3536,7 +3620,7 @@ abstract class L10n {
   /// No description provided for @assistantHowItWorks.
   ///
   /// In en, this message translates to:
-  /// **'Your log stays on your phone. Your notes and your log are read by femio\'s rules and, where your phone has it, by Gemini Nano on the phone. Safety rules always come first: signs of danger open the help page, and femio never advises on avoiding pregnancy. Ask femio answers only from trusted health sources carried in the app and shows them with every answer. Cloud boost is off unless you agree to it; then only what its screen lists is sent to Google.'**
+  /// **'Your log stays on your phone. Your notes and your log are read by femio\'s built-in checks and, where your phone has it, by Gemini Nano on the phone. Safety rules always come first: signs of danger open the help page, and femio never advises on avoiding pregnancy. Ask femio answers from trusted health sources carried in the app and shows them with every answer; when they don\'t cover a question, any AI answer is labelled. Cloud boost is off unless you agree to it; then only what its screen lists is sent to Google.'**
   String get assistantHowItWorks;
 
   /// No description provided for @assistantCloudNotBuilt.
@@ -3602,7 +3686,7 @@ abstract class L10n {
   /// No description provided for @aiModePhoneSub.
   ///
   /// In en, this message translates to:
-  /// **'Gemini Nano runs inside your phone. Nothing you type or log leaves it. Phones without Gemini Nano use femio\'s rules.'**
+  /// **'Gemini Nano runs inside your phone. Nothing you type or log leaves it. Phones without Gemini Nano still work, without AI.'**
   String get aiModePhoneSub;
 
   /// No description provided for @aiModeCloud.
@@ -3644,7 +3728,7 @@ abstract class L10n {
   /// No description provided for @aiAckWellness.
   ///
   /// In en, this message translates to:
-  /// **'I understand that femio\'s AI gives wellness information from trusted sources, not medical advice, and that I should talk to a clinician about my health.'**
+  /// **'I understand that femio\'s AI gives wellness information from trusted sources or, where labelled, from general AI knowledge; it is not medical advice, it can make mistakes, and I should talk to a clinician about my health.'**
   String get aiAckWellness;
 
   /// No description provided for @aiAckNotice.
@@ -4004,7 +4088,7 @@ abstract class L10n {
   /// No description provided for @boostIntro.
   ///
   /// In en, this message translates to:
-  /// **'Some phones have no on-phone AI. On those phones, Cloud boost lets Google\'s cloud AI summarise trusted sources for a question you approve, put your tips in order, or read a report or your notes into a draft you check. Each is optional and stays off unless you agree below. Everything else in femio works without it.'**
+  /// **'Some phones have no on-phone AI. On those phones, Cloud boost lets Google\'s cloud AI summarise trusted sources for a question you approve (or give a labelled general answer when they don\'t cover it), put your tips in order, or read a report or your notes into a draft you check. Each is optional and stays off unless you agree below. Everything else in femio works without it.'**
   String get boostIntro;
 
   /// No description provided for @boostSendsHeading.
@@ -4094,13 +4178,13 @@ abstract class L10n {
   /// No description provided for @boostAgreeQuestions.
   ///
   /// In en, this message translates to:
-  /// **'I agree that femio may send a general question I approve, one at a time, with the public sources it found and the language to answer in, so Google\'s cloud AI can summarise them. femio removes numbers, e-mail addresses and links first, and I see and can edit the exact text before anything is sent.'**
+  /// **'I agree that femio may send a general question I approve, one at a time, with the public sources it found (if any) and the language to answer in, so Google\'s cloud AI can answer it: from those sources or, when femio\'s sources don\'t cover it, from general knowledge, labelled as such. femio removes numbers, e-mail addresses and links first, and I see and can edit the exact text before anything is sent.'**
   String get boostAgreeQuestions;
 
   /// No description provided for @boostAgreeTips.
   ///
   /// In en, this message translates to:
-  /// **'I agree that femio may send these four broad facts about my health, exactly as shown, so Google\'s cloud AI can put my tips in order. This happens in the background while Cloud boost is on.'**
+  /// **'I agree that femio may send these four general facts about me (my life stage, how regular my cycle is, the kinds of symptoms I log and how often I log), exactly as shown, so Google\'s cloud AI can put my tips in order. This happens in the background while Cloud boost is on.'**
   String get boostAgreeTips;
 
   /// No description provided for @boostPurposeQuestions.
@@ -4112,7 +4196,7 @@ abstract class L10n {
   /// No description provided for @boostPurposeTips.
   ///
   /// In en, this message translates to:
-  /// **'Tips from four broad facts'**
+  /// **'Tips from your life stage and cycle pattern'**
   String get boostPurposeTips;
 
   /// No description provided for @boostWhoHeading.
@@ -5162,7 +5246,7 @@ abstract class L10n {
   /// No description provided for @leaveBoostBody.
   ///
   /// In en, this message translates to:
-  /// **'Only if you agree: a general question you approve, four broad facts, or (on a phone without on-phone AI, if you turn on cloud reading) a report or your words that you approve each time on a preview, goes to Google\'s cloud AI. Google Play also confirms the request comes from the real femio app.'**
+  /// **'Only if you agree: a general question you approve, four general facts (your life stage, cycle pattern, kinds of symptoms and how often you log), or (on a phone without on-phone AI, if you turn on cloud reading) a report or your words that you approve each time on a preview, goes to Google\'s cloud AI. Google Play also confirms the request comes from the real femio app.'**
   String get leaveBoostBody;
 
   /// No description provided for @leaveModelHeading.
@@ -5414,7 +5498,7 @@ abstract class L10n {
   /// No description provided for @assistIntroCloudBody.
   ///
   /// In en, this message translates to:
-  /// **'If the AI on this phone isn\'t ready, you can let a general question you approve, four broad facts, or a report, visit notes or a Say it note you approve go to Google\'s cloud AI. Each stays off unless you turn it on.'**
+  /// **'If the AI on this phone isn\'t ready, you can let a general question you approve, your life stage and cycle pattern, or a report, visit notes or a Say it note you approve go to Google\'s cloud AI. Each stays off unless you turn it on.'**
   String get assistIntroCloudBody;
 
   /// No description provided for @assistIntroCloudAction.
@@ -7814,7 +7898,7 @@ abstract class L10n {
   /// No description provided for @aiChipRules.
   ///
   /// In en, this message translates to:
-  /// **'On this phone · femio\'s rules'**
+  /// **'On this phone · without AI'**
   String get aiChipRules;
 
   /// No description provided for @aiChipOff.
@@ -8225,6 +8309,18 @@ abstract class L10n {
   /// **'femio reads reports, prescriptions and test results, then answers from trusted sources. It does not assess photos of the body.'**
   String get chatAttachWhy;
 
+  /// Attach sheet: how many photos or files she can pick at once; {count} is the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One at a time} other{Up to {count} at a time}}'**
+  String attachUpTo(int count);
+
+  /// Snackbar when she tries to add more files than the limit; {count} is the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{You can add one file at a time.} other{You can add up to {count} files at a time.}}'**
+  String attachFull(int count);
+
   /// Ask chat: her question when she sends a file without typing anything.
   ///
   /// In en, this message translates to:
@@ -8372,19 +8468,19 @@ abstract class L10n {
   /// Settings, Assistant: Gemini Nano status when AICore is still the factory stub. Keep AICore, Gemini Nano, Google Play and Cloud boost in English.
   ///
   /// In en, this message translates to:
-  /// **'This phone supports Gemini Nano, but Google\'s AI service (AICore) needs an update from Google Play first. Until then femio answers from its trusted sources, and Cloud boost can summarise them.'**
+  /// **'This phone supports Gemini Nano, but Android\'s AI service needs an update from Google Play first. Until then femio answers from its trusted sources, and Cloud boost can summarise them.'**
   String get assistantOnDeviceNeedsUpdate;
 
   /// Ask femio: why the answer was not summarised on the phone when AICore needs an update.
   ///
   /// In en, this message translates to:
-  /// **'Gemini Nano needs Google\'s AICore service to be updated on this phone (Settings → Assistant → Update AICore). Until then femio shows the trusted sources word for word.'**
+  /// **'Gemini Nano needs Android\'s AI service to be updated on this phone (Settings → Assistant → Update Android AI service). Until then femio shows the trusted sources word for word.'**
   String get askNanoNeedsUpdate;
 
   /// Settings, Assistant: opens AICore in Google Play.
   ///
   /// In en, this message translates to:
-  /// **'Update AICore'**
+  /// **'Update Android AI service'**
   String get aicoreUpdateButton;
 
   /// Ask femio: the chat box hint before her first question.
@@ -8392,6 +8488,258 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Type your health question'**
   String get chatAskHint;
+
+  /// Spoken after a calendar day's date when it is today.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get calendarDayStateToday;
+
+  /// Spoken for a calendar day she logged as bleeding.
+  ///
+  /// In en, this message translates to:
+  /// **'logged period'**
+  String get calendarDayStatePeriod;
+
+  /// Spoken for a calendar day she logged as spotting.
+  ///
+  /// In en, this message translates to:
+  /// **'logged spotting'**
+  String get calendarDayStateSpotting;
+
+  /// Spoken for a calendar day inside the estimated fertile window.
+  ///
+  /// In en, this message translates to:
+  /// **'fertile window'**
+  String get calendarDayStateFertile;
+
+  /// Spoken for the calendar day of estimated ovulation.
+  ///
+  /// In en, this message translates to:
+  /// **'likely ovulation'**
+  String get calendarDayStateOvulation;
+
+  /// Spoken for a calendar day inside the predicted period range.
+  ///
+  /// In en, this message translates to:
+  /// **'predicted period'**
+  String get calendarDayStatePredicted;
+
+  /// Spoken for a calendar day in a low-confidence predicted range.
+  ///
+  /// In en, this message translates to:
+  /// **'possible period'**
+  String get calendarDayStatePossible;
+
+  /// Spoken for a calendar day with symptoms or a note logged.
+  ///
+  /// In en, this message translates to:
+  /// **'has logged symptoms'**
+  String get calendarDayStateLogged;
+
+  /// Learn filter chip: the default order for her stage.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get learnFilterForYou;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying to conceive'**
+  String get learnFilterTtc;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy'**
+  String get learnFilterPregnancy;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles'**
+  String get learnFilterCycles;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get learnFilterConditions;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'After birth'**
+  String get learnFilterAfterBirth;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Newborn'**
+  String get learnFilterNewborn;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Teens'**
+  String get learnFilterTeens;
+
+  /// Learn filter chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Menopause'**
+  String get learnFilterMenopause;
+
+  /// Screen-reader label for the row of topic chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter guides by topic'**
+  String get learnFiltersLabel;
+
+  /// Tooltip of the x inside the Learn search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get learnSearchClear;
+
+  /// Reading time badge on a guide card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 min read} other{{count} min read}}'**
+  String learnReadMinutes(int count);
+
+  /// Help text and tooltip of the date pill on the Log screen, which opens a calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day to log'**
+  String get logPickDateHelp;
+
+  /// Ask chat: heading above the one-tap starter questions in the empty chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Try asking'**
+  String get askStartersTitle;
+
+  /// Ask chat: a second starter question for the period stage; general wellness, no safety trigger.
+  ///
+  /// In en, this message translates to:
+  /// **'How long does a normal period last?'**
+  String get chatStarterPeriod2;
+
+  /// Ask chat: a third starter question for the period stage.
+  ///
+  /// In en, this message translates to:
+  /// **'What can ease PMS?'**
+  String get chatStarterPeriod3;
+
+  /// Ask chat: a second starter question for trying to conceive.
+  ///
+  /// In en, this message translates to:
+  /// **'How does folic acid help before pregnancy?'**
+  String get chatStarterTtc2;
+
+  /// Ask chat: a third starter question for trying to conceive.
+  ///
+  /// In en, this message translates to:
+  /// **'When should I take a pregnancy test?'**
+  String get chatStarterTtc3;
+
+  /// Ask chat: a second starter question in pregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'What foods should I avoid in pregnancy?'**
+  String get chatStarterPregnant2;
+
+  /// Ask chat: a third starter question in pregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'How much activity is safe in pregnancy?'**
+  String get chatStarterPregnant3;
+
+  /// Ask chat: a second starter question after birth.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I sleep better with a newborn?'**
+  String get chatStarterPostpartum2;
+
+  /// Ask chat: a third starter question after birth.
+  ///
+  /// In en, this message translates to:
+  /// **'When do periods come back after birth?'**
+  String get chatStarterPostpartum3;
+
+  /// Ask chat: a second starter question in menopause.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps with sleep during menopause?'**
+  String get chatStarterMenopause2;
+
+  /// Ask chat: a third starter question in menopause.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I keep my bones strong?'**
+  String get chatStarterMenopause3;
+
+  /// Today: heading above the home grid (health record, charts, medicines, visit summary).
+  ///
+  /// In en, this message translates to:
+  /// **'Your health, in one place'**
+  String get homeSectionTitle;
+
+  /// Today home grid: health record tile when it has entries.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item saved} other{{count} items saved}}'**
+  String homeRecordCount(int count);
+
+  /// Today home grid: health record tile when empty (what it is, what to do).
+  ///
+  /// In en, this message translates to:
+  /// **'Visits, results, medicines and documents, kept on this phone. Add your first one.'**
+  String get homeRecordEmpty;
+
+  /// Today home grid: charts tile when at least one chart can be drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 chart ready} other{{count} charts ready}}'**
+  String homeChartsCount(int count);
+
+  /// Today home grid: charts tile when empty; {count} is how many readings a chart needs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{A chart appears once you have a reading, such as blood pressure, glucose or weight.} other{A chart appears once you have {count} readings of the same thing, such as blood pressure, glucose or weight.}}'**
+  String homeChartsEmpty(int count);
+
+  /// Today home grid: medicines tile when she has medicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 medicine} other{{count} medicines}}'**
+  String homeMedsCount(int count);
+
+  /// Today home grid: medicines tile when empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine to get reminders at the times you choose.'**
+  String get homeMedsEmpty;
+
+  /// Today home grid: visit summary tile; {count} is visits in her record (0 shows what it is).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{One page with your cycles and questions, to take to your clinician.} one{Your summary, ready for your next visit.} other{Your summary, ready for your next visit.}}'**
+  String homeVisitHint(int count);
+
+  /// Pregnancy warning-signs card: the line above the bulleted signs; the first part of pregRedFlagsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Seek care now if you have any of these:'**
+  String get redFlagsLead;
+
+  /// Pregnancy warning-signs card: where to go, under the bullets; the last part of pregRedFlagsBody, verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact your maternity unit or local emergency services. If you cannot reach them, go to the nearest emergency department.'**
+  String get redFlagsWhere;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

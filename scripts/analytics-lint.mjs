@@ -295,9 +295,11 @@ try {
   const cp = readFileSync(CLOUD_PROMPT, "utf8");
   const factories = [...cp.matchAll(/factory CloudPrompt\.(\w+)\(([^,)]+)/g)].map((m) => `${m[1]}(${m[2].trim().split(/\s+/)[0]}`);
   // ADR-089 adds the third: an ApprovedRecord, one item from her record she approved on a preview.
-  const allowed = new Set(["answer(CloudSafeText", "tips(PseudonymisedProfile", "record(ApprovedRecord"]);
-  if (factories.length !== 3 || factories.some((f) => !allowed.has(f))) {
-    fail(CLOUD_PROMPT, `CloudPrompt may be built only from CloudSafeText, PseudonymisedProfile or ApprovedRecord; found ${factories.join(", ") || "none"} (ADR-079, ADR-089)`);
+  // ADR-091 adds a fourth factory but no new type: general(CloudSafeText), the same approved
+  // question, answered beyond the trusted sources.
+  const allowed = new Set(["answer(CloudSafeText", "general(CloudSafeText", "tips(PseudonymisedProfile", "record(ApprovedRecord"]);
+  if (factories.length !== 4 || factories.some((f) => !allowed.has(f))) {
+    fail(CLOUD_PROMPT, `CloudPrompt may be built only from CloudSafeText, PseudonymisedProfile or ApprovedRecord; found ${factories.join(", ") || "none"} (ADR-079, ADR-089, ADR-091)`);
   }
   if (/CloudPrompt\s*\(|const CloudPrompt\.(?!_\()/.test(cp.replace(/const CloudPrompt\._\(/, ""))) {
     fail(CLOUD_PROMPT, "CloudPrompt has a public constructor (ADR-079)");

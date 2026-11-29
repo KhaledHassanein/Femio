@@ -36,8 +36,9 @@ import 'package:cryptography/dart.dart';
 /// AI on this phone recorded in the same receipt. 4 (2026-11-29) says Google logs what is sent
 /// for a limited time and records technical usage details (Gemini API paid terms, read
 /// 2026-11-29), and offers cloud reading when the AI on this phone "isn't ready" rather than
-/// claiming the phone has none.
-const cloudConsentVersion = 4;
+/// claiming the phone has none. 5 (2026-11-29, ADR-091) says a question the trusted sources do
+/// not cover may be sent alone, for a general answer femio labels as not from its sources.
+const cloudConsentVersion = 5;
 
 /// How many receipts are kept; older ones drop off (her record stays small). The first kept
 /// receipt still names the seal of the one before it, so the chain stays checkable.
@@ -58,7 +59,8 @@ abstract final class AiAck {
 
 /// The things Cloud boost may send, each agreed to separately.
 enum CloudPurpose {
-  /// A general question she approves each time, with the public source passages.
+  /// A general question she approves each time, with the public source passages, or alone
+  /// when the sources do not cover it (ADR-091).
   questions,
 
   /// Her four coarse bands, to put her tips in order.

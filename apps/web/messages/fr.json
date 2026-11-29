@@ -1190,7 +1190,7 @@
         "items": [
           {
             "lead": "Pourquoi, et sur quelle base juridique.",
-            "body": "Pour résumer des sources fiables en réponse à votre question, et pour ordonner vos conseils, sur les téléphones qui ne peuvent pas le faire sur le téléphone. Comme les quatre informations et vos questions concernent votre santé, nous ne les utilisons qu’avec votre consentement explicite, donné séparément pour chaque usage sur l’écran Cloud boost. Et, si vous activez la lecture dans le cloud, pour lire un compte rendu, vos mots après un rendez-vous ou une note en un brouillon que vous vérifiez ; chaque élément n’est envoyé qu’après votre accord dans un aperçu."
+            "body": "Pour résumer des sources fiables en réponse à votre question (ou, si elles ne la couvrent pas, donner une réponse générale signalée comme ne venant pas des sources de femio), et pour ordonner vos conseils, sur les téléphones qui ne peuvent pas le faire sur le téléphone. Comme les quatre informations et vos questions concernent votre santé, nous ne les utilisons qu’avec votre consentement explicite, donné séparément pour chaque usage sur l’écran Cloud boost. Et, si vous activez la lecture dans le cloud, pour lire un compte rendu, vos mots après un rendez-vous ou une note en un brouillon que vous vérifiez ; chaque élément n’est envoyé qu’après votre accord dans un aperçu."
           },
           {
             "lead": "Qui les reçoit, et où.",
@@ -1911,7 +1911,7 @@
       "upcomingPeriodsWider": "Chaque période suivante a une fourchette plus large : plus c'est loin, moins c'est sûr.",
       "upcomingPeriodsOnlyNext": "Seules les prochaines règles sont affichées : vos cycles notés varient trop, ou sont encore trop peu nombreux, pour aller plus loin.",
       "askTitle": "Demander à femio",
-      "askIntro": "Posez une question de santé. femio répond uniquement à partir de sources de santé fiables qu’il garde sur votre téléphone, comme les CDC, MedlinePlus et l’Office on Women’s Health, et montre d’où vient chaque phrase.",
+      "askIntro": "Posez une question de santé. femio répond à partir des sources de santé fiables qu’il garde sur votre téléphone, comme les CDC, MedlinePlus et l’Office on Women’s Health, et montre d’où vient chaque phrase. Quand elles ne couvrent pas la question et que l’IA est activée, femio peut donner une réponse générale de l’IA, clairement signalée.",
       "askAction": "Demander",
       "askSearching": "Lecture des sources fiables…",
       "askAnswerOnPhone": "Résumé sur votre téléphone par Gemini Nano, à partir des sources ci-dessous",
@@ -1946,7 +1946,7 @@
       "visitTitle": "Résumé pour la consultation",
       "visitIntro": "Une page à montrer à votre professionnel de santé, faite à partir de votre journal. Elle reste sur votre téléphone, sauf si vous la partagez ou la copiez.",
       "boostTitle": "Cloud boost",
-      "boostIntro": "Certains téléphones n’ont pas d’IA intégrée. Sur ces téléphones, Cloud boost permet à l’IA cloud de Google de résumer des sources fiables pour une question que vous approuvez, d’ordonner vos conseils, ou de lire un compte rendu ou vos notes en un brouillon que vous vérifiez. Chacun est facultatif et reste désactivé tant que vous n’acceptez pas ci-dessous. Tout le reste de femio fonctionne sans.",
+      "boostIntro": "Certains téléphones n’ont pas d’IA intégrée. Sur ces téléphones, Cloud boost permet à l’IA cloud de Google de résumer des sources fiables pour une question que vous approuvez (ou de donner une réponse générale signalée quand elles ne la couvrent pas), d’ordonner vos conseils, ou de lire un compte rendu ou vos notes en un brouillon que vous vérifiez. Chacun est facultatif et reste désactivé tant que vous n’acceptez pas ci-dessous. Tout le reste de femio fonctionne sans.",
       "boostStageLabel": "Étape de vie",
       "boostRegularityLabel": "Régularité du cycle",
       "boostCategoriesLabel": "Types de symptômes notés le mois dernier",

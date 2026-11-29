@@ -20,6 +20,8 @@ import 'package:femio/features/assistant/assistant_pill.dart'
     show AssistantDoor;
 import 'package:femio/features/home/add_sheet.dart';
 import 'package:femio/features/assistant/mic_button.dart';
+import 'package:femio/features/assistant/attach_picker.dart' show AttachButton;
+import 'package:femio/theme/spacing.dart' show minTapTarget;
 import 'package:femio/l10n/app_localizations.dart';
 import 'package:femio/l10n/log_labels.g.dart';
 import 'package:femio/main.dart' show configureFormatting;
@@ -173,7 +175,7 @@ void main() {
     }
 
     testWidgets(
-      'Ask and Log sit side by side at the same size; Visit stays a link',
+      'Ask and Log are stacked full-width rows of the same size; Visit stays a link (UI/UX audit 2026-11-29)',
       (tester) async {
         _size(tester, Brightness.light);
         final c = await _controller(_profile('en'));
@@ -194,8 +196,9 @@ void main() {
               )
               .first,
         );
-        expect(ask.top, log.top);
-        expect(ask.size, log.size, reason: 'equal choices');
+        expect(ask.left, log.left);
+        expect(ask.top, lessThan(log.top), reason: 'stacked, Ask first');
+        expect(ask.width, log.width, reason: 'equal full-width choices');
         expect(find.text(en.addVisit), findsOneWidget);
         expect(
           find.text(en.addSayItPrompt),
@@ -257,18 +260,19 @@ void main() {
     });
   });
 
-  group('every assistant box ends with a paperclip and a mic (owner 2026-11-28)', () {
-    // Build 9: in Ask femio the add-a-report button is a filled button just before the box.
-    testWidgets('Ask femio: Add a report sits beside the box and the mic in it', (tester) async {
+  group('every assistant box has + and a mic beside it (owner 2026-11-28, build 12)', () {
+    // Build 12: one chat box like the familiar apps: the text, then + (attach) and the mic.
+    testWidgets('Ask femio: + and the mic sit in the box row, beside the text', (tester) async {
       _size(tester, Brightness.light);
       final c = await _controller(_profile('en'));
       await tester.pumpWidget(_app('en', Brightness.light, AskScreen(controller: c, registry: _registry, today: _today)));
       await tester.pumpAndSettle();
-      final en = lookupL10n(const Locale('en'));
-      final field = find.byType(TextField).first;
-      expect(find.byTooltip(en.attachReport), findsOneWidget);
-      expect(find.descendant(of: field, matching: find.byTooltip(en.attachReport)), findsNothing);
-      expect(find.descendant(of: field, matching: find.byType(MicButton)), findsOneWidget);
+      final field = tester.getRect(find.byType(TextField).first);
+      final attach = tester.getRect(find.byType(AttachButton).last);
+      final mic = tester.getRect(find.byType(MicButton).last);
+      expect(attach.left, greaterThanOrEqualTo(field.right - 1), reason: '+ comes after the text');
+      expect(mic.left, greaterThanOrEqualTo(attach.right - 1), reason: 'then the mic');
+      expect((mic.center.dy - field.center.dy).abs(), lessThan(minTapTarget));
     });
   });
 

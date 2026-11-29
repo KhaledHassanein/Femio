@@ -14,7 +14,7 @@ import '../../../theme/type_sizes.dart';
 ///
 /// [selected] draws it filled with [tint] and outlined in [ink], with a leading [icon]
 /// (a check when none is given); unselected it is a plain outlined pill. [onTap] runs on
-/// every tap. Its minimum height is 44px, the touch-target floor.
+/// every tap. Its minimum height is 48px, the touch-target floor.
 class LogChip extends StatelessWidget {
   const LogChip({
     super.key,
@@ -45,7 +45,7 @@ class LogChip extends StatelessWidget {
           customBorder: const StadiumBorder(),
           onTap: onTap,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
+            constraints: const BoxConstraints(minHeight: minTapTarget),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: space3h, vertical: space2h),
               child: Row(mainAxisSize: MainAxisSize.min, children: [

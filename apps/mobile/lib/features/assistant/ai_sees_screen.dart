@@ -18,6 +18,8 @@ import '../../theme/spacing.dart';
 String aiUseName(L10n l, AssistantUse use) => switch (use) {
   AssistantUse.askOnPhone => l.askTitle,
   AssistantUse.askInCloud => l.aiUseAskInCloud,
+  AssistantUse.generalOnPhone => l.aiUseGeneral,
+  AssistantUse.generalInCloud => l.aiUseGeneralCloud,
   AssistantUse.sayItToLog => l.sayItButton,
   AssistantUse.tipsOrder => l.aiUseTips,
   AssistantUse.visitQuestions => l.visitQuestionsTitle,
@@ -32,6 +34,8 @@ String aiUseName(L10n l, AssistantUse use) => switch (use) {
 String aiUseHelps(L10n l, AssistantUse use) => switch (use) {
   AssistantUse.askOnPhone => l.aiHelpsAsk,
   AssistantUse.askInCloud => l.aiHelpsAskCloud,
+  AssistantUse.generalOnPhone => l.aiHelpsGeneral,
+  AssistantUse.generalInCloud => l.aiHelpsGeneralCloud,
   AssistantUse.sayItToLog => l.aiHelpsSayIt,
   AssistantUse.tipsOrder => l.aiHelpsTips,
   AssistantUse.visitQuestions => l.aiHelpsVisit,

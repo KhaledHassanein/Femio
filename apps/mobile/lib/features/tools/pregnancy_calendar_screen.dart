@@ -16,9 +16,9 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
 import '../../theme/radii.dart';
 import '../../theme/spacing.dart';
-import '../../widgets/notice_card.dart';
 import '../learn/article_screen.dart';
 import '../onboarding/widgets.dart';
+import '../help/red_flags_card.dart';
 import 'tool_widgets.dart';
 
 /// How far a date can sit from today: past 300 days back or ahead, no pregnancy fits.
@@ -118,7 +118,7 @@ class _PregnancyCalendarScreenState extends State<PregnancyCalendarScreen> {
                 ToolNote(l.toolEstimateNote),
                 ToolNote(l.toolClinicianAdjust),
                 const SizedBox(height: space4),
-                NoticeCard(tone: NoticeTone.urgent, heading: l.pregRedFlagsHeading, body: l.pregRedFlagsBody),
+                const RedFlagsCard(),
               ],
             ],
           );

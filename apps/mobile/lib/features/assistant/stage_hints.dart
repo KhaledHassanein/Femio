@@ -31,6 +31,19 @@ String askHintFor(L10n l, StageBand stage) => switch (stage) {
       StageBand.menopause => l.askHintMenopause,
     };
 
+/// The one-tap starter questions in an empty Ask chat for [stage], most useful first: general
+/// questions, so they can use Cloud boost, that trip no safety rule (stage_hints_test).
+List<String> askStartersFor(L10n l, StageBand stage) => [
+      askStarterFor(l, stage),
+      ...switch (stage) {
+        StageBand.period => [l.chatStarterPeriod2, l.chatStarterPeriod3],
+        StageBand.ttc => [l.chatStarterTtc2, l.chatStarterTtc3],
+        StageBand.pregnant => [l.chatStarterPregnant2, l.chatStarterPregnant3],
+        StageBand.postpartum => [l.chatStarterPostpartum2, l.chatStarterPostpartum3],
+        StageBand.menopause => [l.chatStarterMenopause2, l.chatStarterMenopause3],
+      },
+    ];
+
 /// The Ask femio starter question for [stage]: a general question, so it can use Cloud boost.
 String askStarterFor(L10n l, StageBand stage) => switch (stage) {
       StageBand.period => l.chatStarterPeriod,

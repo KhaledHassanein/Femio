@@ -28,7 +28,9 @@ class TestTimingCard extends StatelessWidget {
     final l = L10n.of(context);
     final p = context.palette;
     final t = Theme.of(context).textTheme;
-    return Container(
+    return Semantics(
+      container: true,
+      child: Container(
       padding: const EdgeInsets.all(space4h),
       decoration: BoxDecoration(
         color: p.surface,
@@ -42,7 +44,7 @@ class TestTimingCard extends StatelessWidget {
             children: [
               Icon(Icons.science_outlined, color: p.primary),
               const SizedBox(width: space2),
-              Text(l.testTimingTitle, style: t.titleMedium),
+              Semantics(header: true, child: Text(l.testTimingTitle, style: t.titleMedium)),
             ],
           ),
           const SizedBox(height: space2),
@@ -54,6 +56,7 @@ class TestTimingCard extends StatelessWidget {
           const SizedBox(height: space1h),
           Text(l.testTimingSource, style: t.bodySmall),
         ],
+      ),
       ),
     );
   }

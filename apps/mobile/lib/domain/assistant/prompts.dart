@@ -127,6 +127,42 @@ CitedAnswer? parseAnswer(String reply, int passageCount) {
   return CitedAnswer(cut, cited);
 }
 
+/// What a model must reply when a question is outside what femio's AI may answer from general
+/// knowledge: a diagnosis, a treatment or medicine, avoiding pregnancy, or not about health.
+const outOfScopeReply = 'OUT_OF_SCOPE';
+
+/// The most words an answer from general knowledge may have.
+const maxGeneralWords = 140;
+
+/// Instruction for a question femio's trusted sources do not cover (ADR-091, owner
+/// 2026-11-29): a short general wellness answer from the model's own knowledge, which femio
+/// shows labelled as not from its sources. Product rule 1 holds exactly as in [answerPrompt].
+String generalPrompt(String question, String languageCode) => '''
+femio's trusted health sources do not cover the question below. Give a short, general wellness answer from widely accepted health knowledge.
+- General education only. Never diagnose, never say what she has, never name a medicine, a dose or a treatment plan, never advise on avoiding pregnancy or on birth control.
+- If the question asks for any of those, or is not about health and wellbeing, reply exactly: $outOfScopeReply
+- Be honest when evidence is limited or mixed. Do not invent studies, numbers or sources.
+- If something could need care soon, say to contact a clinician or emergency services.
+- Answer in ${languageNames[languageCode] ?? 'English'}, in plain words, in at most $maxGeneralWords words. No headings.
+
+Question: """${quoteSafe(question)}"""''';
+
+/// True when [reply] is the model declining a [generalPrompt] question. A refusal is the model
+/// working, so it does not count towards the circuit breaker.
+bool generalRefused(String reply) => reply.contains(outOfScopeReply) || reply.contains(notCoveredReply);
+
+/// Reads a reply to [generalPrompt]. Null when the model declined ([generalRefused]), said
+/// nothing, or wrote something that breaks a product rule ([answerBreaksRules]); she then sees
+/// the "not covered" card. Citation-like numbers and markdown emphasis are removed (there are
+/// no sources to cite), and a long answer is cut.
+String? parseGeneral(String reply) {
+  final text = reply.replaceAll(_citation, '').replaceAll('**', '').replaceAll(RegExp(r'[ \t]{2,}'), ' ').trim();
+  if (text.isEmpty || generalRefused(text) || answerBreaksRules(text)) return null;
+  final words = text.split(RegExp(r'\s+'));
+  final limit = (maxGeneralWords * 1.3).round();
+  return words.length > limit ? '${words.take(limit).join(' ')}…' : text;
+}
+
 /// Instruction for putting reviewed tips in order for her. [facts] are plain English lines;
 /// [candidates] maps tip id to its reviewed English text. Reply: JSON ids only.
 String tipsPrompt(List<String> facts, Map<String, String> candidates, int pick) {

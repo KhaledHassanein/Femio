@@ -92,23 +92,26 @@ void main() {
   });
 
   group('Today', () {
-    testWidgets('the chip and the say-it bar sit under the title, before the forecast', (tester) async {
+    // UI/UX audit 2026-11-29 (owner): the AI chip left Today (it lives in Ask femio and Settings);
+    // her week or cycle card comes first, the say-it bar after it.
+    testWidgets('no AI chip on Today; the forecast comes first, the say-it bar after it', (tester) async {
       await _pump(tester, _profile('en'), _todayFor);
       final l = lookupL10n(const Locale('en'));
-      expect(find.text(l.aiChipRules), findsOneWidget);
-      expect(find.text(l.addSayItPrompt), findsOneWidget);
-      final chip = tester.getTopLeft(find.text(l.aiChipRules)).dy;
+      expect(find.text(l.aiChipRules), findsNothing);
       final hero = tester.getTopLeft(find.text(l.predictionPeriodTitle.toUpperCase()).first).dy;
-      expect(chip, lessThan(hero));
+      await tester.scrollUntilVisible(find.text(l.addSayItPrompt), 300, scrollable: find.byType(Scrollable).first);
+      final bar = tester.getTopLeft(find.text(l.addSayItPrompt)).dy;
+      final heroNow = tester.getTopLeft(find.text(l.predictionPeriodTitle.toUpperCase()).first, warnIfMissed: false).dy;
+      expect(heroNow, lessThan(bar), reason: 'the forecast sits above the say-it bar');
+      expect(hero, greaterThanOrEqualTo(0));
     });
 
-    testWidgets('AI off: the chip says so and the say-it bar goes; Ask still opens (rule 7)', (tester) async {
+    testWidgets('AI off: no chip and no say-it bar; the forecast still shows (rule 7)', (tester) async {
       await _pump(tester, _profile('en', assistantOn: false), _todayFor);
       final l = lookupL10n(const Locale('en'));
-      expect(find.text(l.aiChipOff), findsOneWidget);
-      expect(find.text(l.addSayItPrompt), findsNothing);
-      await tester.scrollUntilVisible(find.text(l.askTitle), 300, scrollable: find.byType(Scrollable).first);
-      expect(find.text(l.askTitle), findsOneWidget);
+      expect(find.text(l.aiChipOff), findsNothing);
+      expect(find.text(l.addSayItPrompt, skipOffstage: false), findsNothing);
+      expect(find.text(l.predictionPeriodTitle.toUpperCase()), findsWidgets);
     });
 
     testWidgets('the say-it bar opens the first-use sheet once', (tester) async {

@@ -1780,7 +1780,7 @@ class L10nEs extends L10n {
 
   @override
   String get askIntro =>
-      'Haz una pregunta de salud. femio responde solo con fuentes de salud fiables que lleva en tu teléfono, como los CDC, MedlinePlus y la Office on Women’s Health, y muestra de dónde viene cada frase.';
+      'Haz una pregunta de salud. femio responde con las fuentes de salud de confianza que lleva en tu teléfono, como los CDC, MedlinePlus y la Office on Women\'s Health, y muestra de dónde viene cada frase. Cuando no la cubren y la IA está activada, femio puede dar una respuesta general de la IA, claramente marcada.';
 
   @override
   String get askHint => 'Por ejemplo: ¿qué ayuda con los cólicos menstruales?';
@@ -1912,6 +1912,59 @@ class L10nEs extends L10n {
   @override
   String get askNotCovered =>
       'Las fuentes fiables de femio no responden a esto, así que femio no adivina. Prueba con otras palabras, lee los enlaces de abajo o pregunta a tu profesional sanitario.';
+
+  @override
+  String get askAiAnswerLabel =>
+      'Respuesta de la IA, no de las fuentes de confianza de femio';
+
+  @override
+  String get askAiAnswerOnPhone =>
+      'Escrita en tu teléfono por Gemini Nano, con conocimiento general';
+
+  @override
+  String get askAiAnswerCloud =>
+      'Escrita por la IA en la nube de Google (Cloud boost), con conocimiento general';
+
+  @override
+  String get askAiAnswerDisclaimer =>
+      'La IA puede equivocarse. Esto no es consejo médico; habla con tu profesional sanitario.';
+
+  @override
+  String get askNotCoveredBoost =>
+      'Con Cloud boost activado, la IA de femio puede dar una respuesta general, marcada claramente como no procedente de las fuentes de confianza de femio.';
+
+  @override
+  String get askGeneralConfirm =>
+      'Las fuentes de confianza de femio no cubren esta pregunta. Con Cloud boost, la IA en la nube de Google puede dar una respuesta general, marcada como no procedente de las fuentes de femio. Revisa antes la pregunta.';
+
+  @override
+  String get askWillSendGeneral =>
+      'Esta es exactamente la pregunta que se enviará:';
+
+  @override
+  String get askGeneralPrivacy =>
+      'Solo se envían esta pregunta y el idioma de la respuesta. Nada de tu registro.';
+
+  @override
+  String get askGeneralSkip => 'No enviar';
+
+  @override
+  String get askWriting => 'Escribiendo la respuesta…';
+
+  @override
+  String get aiUseGeneral => 'Respuestas más allá de las fuentes de femio';
+
+  @override
+  String get aiUseGeneralCloud =>
+      'Respuestas más allá de las fuentes de femio, con Cloud boost';
+
+  @override
+  String get aiHelpsGeneral =>
+      'Cuando las fuentes de confianza de femio no cubren tu pregunta, la IA de tu teléfono da una respuesta general breve, marcada como no procedente de las fuentes de femio. Sin ella, femio te dice que la pregunta no está cubierta.';
+
+  @override
+  String get aiHelpsGeneralCloud =>
+      'Para teléfonos sin IA integrada: después de que apruebes tu pregunta, sin nada personal, la IA de Google da una respuesta general breve, marcada como no procedente de las fuentes de femio.';
 
   @override
   String askRegistryVersion(String version) {
@@ -2097,7 +2150,7 @@ class L10nEs extends L10n {
 
   @override
   String get assistantHowItWorks =>
-      'Tu registro se queda en tu teléfono. Las reglas de femio y, si tu teléfono lo tiene, Gemini Nano en el teléfono leen tus notas y tu registro. Las reglas de seguridad van siempre primero: las señales de peligro abren la página de ayuda, y femio nunca aconseja sobre cómo evitar un embarazo. Pregúntale a femio responde solo con fuentes de salud fiables incluidas en la app y las muestra con cada respuesta. Cloud boost está desactivado salvo que lo aceptes; entonces solo se envía a Google lo que su pantalla enumera.';
+      'Tu registro se queda en tu teléfono. Las comprobaciones integradas de femio y, si tu teléfono lo tiene, Gemini Nano en el teléfono leen tus notas y tu registro. Las reglas de seguridad van siempre primero: las señales de peligro abren la página de ayuda, y femio nunca aconseja sobre cómo evitar un embarazo. Pregúntale a femio responde con fuentes de salud fiables incluidas en la app y las muestra con cada respuesta; cuando no cubren una pregunta, cualquier respuesta de la IA va marcada. Cloud boost está desactivado salvo que lo aceptes; entonces solo se envía a Google lo que su pantalla enumera.';
 
   @override
   String get assistantCloudNotBuilt =>
@@ -2139,7 +2192,7 @@ class L10nEs extends L10n {
 
   @override
   String get aiModePhoneSub =>
-      'Gemini Nano funciona dentro de tu teléfono. Nada de lo que escribes o registras sale de él. Los teléfonos sin Gemini Nano usan las reglas de femio.';
+      'Gemini Nano funciona dentro de tu teléfono. Nada de lo que escribes o registras sale de él. Los teléfonos sin Gemini Nano también funcionan, sin IA.';
 
   @override
   String get aiModeCloud => 'IA en este teléfono, más Cloud boost';
@@ -2164,7 +2217,7 @@ class L10nEs extends L10n {
 
   @override
   String get aiAckWellness =>
-      'Entiendo que la IA de femio da información de bienestar de fuentes fiables, no consejo médico, y que debo hablar de mi salud con un profesional sanitario.';
+      'Entiendo que la IA de femio da información de bienestar de fuentes fiables o, cuando se indica, del conocimiento general de la IA; no es consejo médico, puede equivocarse, y debo hablar de mi salud con un profesional sanitario.';
 
   @override
   String get aiAckNotice => 'He leído el aviso de privacidad de femio.';
@@ -2415,7 +2468,7 @@ class L10nEs extends L10n {
 
   @override
   String get boostIntro =>
-      'Algunos teléfonos no tienen IA integrada. En esos teléfonos, Cloud boost permite que la IA en la nube de Google resuma fuentes fiables para una pregunta que apruebes, ordene tus consejos, o lea un informe o tus notas en un borrador que revisas. Cada uno es opcional y sigue desactivado salvo que aceptes abajo. Todo lo demás de femio funciona sin él.';
+      'Algunos teléfonos no tienen IA integrada. En esos teléfonos, Cloud boost permite que la IA en la nube de Google resuma fuentes fiables para una pregunta que apruebes (o dé una respuesta general marcada cuando no la cubren), ordene tus consejos, o lea un informe o tus notas en un borrador que revisas. Cada uno es opcional y sigue desactivado salvo que aceptes abajo. Todo lo demás de femio funciona sin él.';
 
   @override
   String get boostSendsHeading => 'Qué se puede enviar';
@@ -2503,17 +2556,17 @@ class L10nEs extends L10n {
 
   @override
   String get boostAgreeQuestions =>
-      'Acepto que femio envíe una pregunta general que yo apruebe, una cada vez, con las fuentes públicas que encontró y el idioma de la respuesta, para que la IA en la nube de Google las resuma. femio quita antes los números, las direcciones de correo y los enlaces, y veo y puedo editar el texto exacto antes de que se envíe nada.';
+      'Acepto que femio envíe una pregunta general que yo apruebe, una cada vez, con las fuentes públicas que encontró (si las hay) y el idioma de la respuesta, para que la IA en la nube de Google la responda: con esas fuentes o, cuando las fuentes de femio no la cubren, con conocimiento general, marcado como tal. femio quita antes los números, las direcciones de correo y los enlaces, y veo y puedo editar el texto exacto antes de que se envíe nada.';
 
   @override
   String get boostAgreeTips =>
-      'Acepto que femio envíe estos cuatro datos generales sobre mi salud, tal como se muestran, para que la IA en la nube de Google ordene mis consejos. Esto ocurre en segundo plano mientras Cloud boost está activado.';
+      'Acepto que femio envíe estos cuatro datos generales sobre mí (mi etapa de vida, lo regular que es mi ciclo, los tipos de síntomas que registro y con qué frecuencia registro), tal como se muestran, para que la IA en la nube de Google ordene mis consejos. Esto ocurre en segundo plano mientras Cloud boost está activado.';
 
   @override
   String get boostPurposeQuestions => 'Preguntas generales';
 
   @override
-  String get boostPurposeTips => 'Consejos a partir de cuatro datos generales';
+  String get boostPurposeTips => 'Consejos según tu etapa de vida y tu ciclo';
 
   @override
   String get boostWhoHeading => 'Quién lo recibe y dónde';
@@ -3202,7 +3255,7 @@ class L10nEs extends L10n {
 
   @override
   String get leaveBoostBody =>
-      'Solo si aceptas: una pregunta general que apruebas, cuatro datos generales, o (en un teléfono sin IA integrada, si activas la lectura en la nube) un informe o tus palabras que apruebas cada vez en una vista previa, se envía a la IA en la nube de Google. Google Play también comprueba que la solicitud viene de la app femio auténtica.';
+      'Solo si aceptas: una pregunta general que apruebas, cuatro datos generales (tu etapa de vida, tu ciclo, los tipos de síntomas y con qué frecuencia registras), o (en un teléfono sin IA integrada, si activas la lectura en la nube) un informe o tus palabras que apruebas cada vez en una vista previa, se envía a la IA en la nube de Google. Google Play también comprueba que la solicitud viene de la app femio auténtica.';
 
   @override
   String get leaveModelHeading => 'El modelo de IA del teléfono';
@@ -3353,7 +3406,7 @@ class L10nEs extends L10n {
 
   @override
   String get assistIntroCloudBody =>
-      'Si la IA de este teléfono no está lista, puedes dejar que una pregunta general que apruebes, cuatro datos generales, o un informe, tus palabras después de una consulta o una nota de «Dilo» que apruebes vayan a la IA en la nube de Google. Cada uno sigue desactivado salvo que lo actives.';
+      'Si la IA de este teléfono no está lista, puedes dejar que una pregunta general que apruebes, tu etapa de vida y tu ciclo, o un informe, tus palabras después de una consulta o una nota de «Dilo» que apruebes vayan a la IA en la nube de Google. Cada uno sigue desactivado salvo que lo actives.';
 
   @override
   String get assistIntroCloudAction => 'Elegir Cloud boost';
@@ -4889,7 +4942,7 @@ class L10nEs extends L10n {
   String get aiChipNano => 'Gemini Nano · en este teléfono';
 
   @override
-  String get aiChipRules => 'En este teléfono · reglas de femio';
+  String get aiChipRules => 'En este teléfono · sin IA';
 
   @override
   String get aiChipOff => 'IA desactivada · reglas y guías activas';
@@ -5167,6 +5220,28 @@ class L10nEs extends L10n {
       'femio lee informes, recetas y resultados de análisis, y responde con fuentes de confianza. No evalúa fotos del cuerpo.';
 
   @override
+  String attachUpTo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hasta $count a la vez',
+      one: 'Uno cada vez',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String attachFull(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Puedes añadir hasta $count archivos a la vez.',
+      one: 'Puedes añadir un archivo cada vez.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get chatAboutAttachment => '¿Qué dice esto?';
 
   @override
@@ -5246,15 +5321,201 @@ class L10nEs extends L10n {
 
   @override
   String get assistantOnDeviceNeedsUpdate =>
-      'Este teléfono admite Gemini Nano, pero el servicio de IA de Google (AICore) necesita antes una actualización de Google Play. Mientras tanto, femio responde con sus fuentes fiables y Cloud boost puede resumirlas.';
+      'Este teléfono admite Gemini Nano, pero el servicio de IA de Android necesita antes una actualización de Google Play. Mientras tanto, femio responde con sus fuentes fiables y Cloud boost puede resumirlas.';
 
   @override
   String get askNanoNeedsUpdate =>
-      'Gemini Nano necesita que se actualice el servicio AICore de Google en este teléfono (Ajustes → Asistente → Actualizar AICore). Mientras tanto, femio muestra las fuentes fiables palabra por palabra.';
+      'Gemini Nano necesita que se actualice el servicio de IA de Android en este teléfono (Ajustes → Asistente → Actualizar el servicio de IA). Mientras tanto, femio muestra las fuentes fiables palabra por palabra.';
 
   @override
-  String get aicoreUpdateButton => 'Actualizar AICore';
+  String get aicoreUpdateButton => 'Actualizar el servicio de IA';
 
   @override
   String get chatAskHint => 'Escribe tu pregunta de salud';
+
+  @override
+  String get calendarDayStateToday => 'hoy';
+
+  @override
+  String get calendarDayStatePeriod => 'regla registrada';
+
+  @override
+  String get calendarDayStateSpotting => 'manchado registrado';
+
+  @override
+  String get calendarDayStateFertile => 'ventana fértil';
+
+  @override
+  String get calendarDayStateOvulation => 'ovulación probable';
+
+  @override
+  String get calendarDayStatePredicted => 'regla prevista';
+
+  @override
+  String get calendarDayStatePossible => 'regla posible';
+
+  @override
+  String get calendarDayStateLogged => 'tiene síntomas registrados';
+
+  @override
+  String get learnFilterForYou => 'Para ti';
+
+  @override
+  String get learnFilterTtc => 'Buscar embarazo';
+
+  @override
+  String get learnFilterPregnancy => 'Embarazo';
+
+  @override
+  String get learnFilterCycles => 'Ciclos';
+
+  @override
+  String get learnFilterConditions => 'Afecciones';
+
+  @override
+  String get learnFilterAfterBirth => 'Después del parto';
+
+  @override
+  String get learnFilterNewborn => 'Recién nacido';
+
+  @override
+  String get learnFilterTeens => 'Adolescentes';
+
+  @override
+  String get learnFilterMenopause => 'Menopausia';
+
+  @override
+  String get learnFiltersLabel => 'Filtrar guías por tema';
+
+  @override
+  String get learnSearchClear => 'Borrar búsqueda';
+
+  @override
+  String learnReadMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count min de lectura',
+      one: '1 min de lectura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logPickDateHelp => 'Elige un día para registrar';
+
+  @override
+  String get askStartersTitle => 'Prueba a preguntar';
+
+  @override
+  String get chatStarterPeriod2 => '¿Cuánto dura una regla normal?';
+
+  @override
+  String get chatStarterPeriod3 => '¿Qué alivia el síndrome premenstrual?';
+
+  @override
+  String get chatStarterTtc2 =>
+      '¿Cómo ayuda el ácido fólico antes del embarazo?';
+
+  @override
+  String get chatStarterTtc3 => '¿Cuándo debo hacerme una prueba de embarazo?';
+
+  @override
+  String get chatStarterPregnant2 =>
+      '¿Qué alimentos debo evitar en el embarazo?';
+
+  @override
+  String get chatStarterPregnant3 =>
+      '¿Cuánta actividad física es segura en el embarazo?';
+
+  @override
+  String get chatStarterPostpartum2 =>
+      '¿Cómo puedo dormir mejor con un recién nacido?';
+
+  @override
+  String get chatStarterPostpartum3 =>
+      '¿Cuándo vuelve la regla después del parto?';
+
+  @override
+  String get chatStarterMenopause2 => '¿Qué ayuda a dormir en la menopausia?';
+
+  @override
+  String get chatStarterMenopause3 =>
+      '¿Cómo puedo mantener mis huesos fuertes?';
+
+  @override
+  String get homeSectionTitle => 'Tu salud, en un solo lugar';
+
+  @override
+  String homeRecordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos guardados',
+      one: '1 elemento guardado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeRecordEmpty =>
+      'Visitas, resultados, medicamentos y documentos, guardados en este teléfono. Añade el primero.';
+
+  @override
+  String homeChartsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gráficos listos',
+      one: '1 gráfico listo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeChartsEmpty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Aparece un gráfico cuando tienes $count mediciones de lo mismo, como la tensión, la glucosa o el peso.',
+      one: 'Aparece un gráfico cuando tienes una medición, como la tensión, la glucosa o el peso.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeMedsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medicamentos',
+      one: '1 medicamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeMedsEmpty =>
+      'Añade un medicamento para recibir recordatorios a las horas que elijas.';
+
+  @override
+  String homeVisitHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tu resumen, listo para tu próxima visita.',
+      one: 'Tu resumen, listo para tu próxima visita.',
+      zero: 'Una página con tus ciclos y preguntas, para llevar a tu profesional sanitario.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get redFlagsLead =>
+      'Busca atención ahora si tienes alguno de estos signos:';
+
+  @override
+  String get redFlagsWhere =>
+      'Contacta con tu unidad de maternidad o los servicios de emergencia locales. Si no puedes contactarlos, acude al servicio de urgencias más cercano.';
 }

@@ -7,8 +7,6 @@
 // things; every decision (safety rules, search, what may leave the phone) stays in
 // ask_screen.dart and the gateway.
 
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 
 import '../../domain/assistant/record_draft.dart';
@@ -18,7 +16,10 @@ import '../../theme/radii.dart';
 import '../../theme/spacing.dart';
 import '../../theme/type_sizes.dart';
 import '../record/draft_lines.dart' show draftLineSummary;
+import 'attach_picker.dart';
 import 'mic_button.dart';
+
+export 'attach_picker.dart' show AttachSource, ChatAttachment;
 
 /// One full beat of the thinking dots.
 const _thinkingBeat = Duration(milliseconds: 1200);
@@ -31,18 +32,6 @@ const _thumbSide = 44.0;
 
 /// How many lines "What femio read" shows before "and N more".
 const _readPreviewLines = 6;
-
-/// Where she chose to add a file from.
-enum AttachSource { gallery, camera, file }
-
-/// A picture or file she added, already kept in My documents. [thumbnail] is the photo's bytes
-/// for a picture, null for a PDF.
-class ChatAttachment {
-  const ChatAttachment({required this.documentId, required this.name, this.thumbnail});
-  final String documentId;
-  final String name;
-  final Uint8List? thumbnail;
-}
 
 /// Fades and slides [child] in once, the first time it is built.
 class ChatEnter extends StatelessWidget {
@@ -62,11 +51,11 @@ class ChatEnter extends StatelessWidget {
       );
 }
 
-/// Her message, at the end side, with the file she added above her words.
+/// Her message, at the end side, with the files she added above her words.
 class ChatQuestionBubble extends StatelessWidget {
-  const ChatQuestionBubble({super.key, required this.text, this.attachment});
+  const ChatQuestionBubble({super.key, required this.text, this.attachments = const []});
   final String text;
-  final ChatAttachment? attachment;
+  final List<ChatAttachment> attachments;
 
   @override
   Widget build(BuildContext context) {
@@ -89,8 +78,8 @@ class ChatQuestionBubble extends StatelessWidget {
             ),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            if (attachment != null) ...[
-              AttachmentChip(attachment: attachment!),
+            for (final a in attachments) ...[
+              AttachmentChip(attachment: a),
               const SizedBox(height: space2),
             ],
             Text(text, style: t.bodyLarge?.copyWith(color: p.primarySoftText)),
@@ -262,8 +251,10 @@ class ChatReadCard extends StatelessWidget {
   }
 }
 
-/// The box pinned at the bottom: the waiting file, a photo button, her words with the mic,
-/// and Send. [onAttach] opens the add-a-file sheet; [enabled] greys it out while femio works.
+/// The box pinned at the bottom, laid out like the chat assistants she knows: the files waiting
+/// to be sent, her words, then "+" (add a photo or file) beside the mic inside one rounded box,
+/// and a round Send button. [onAttach] opens the add sheet; [enabled] greys it out while femio
+/// works. The same box serves Ask femio everywhere (owner 2026-11-29).
 class ChatComposer extends StatelessWidget {
   const ChatComposer({
     super.key,
@@ -272,7 +263,7 @@ class ChatComposer extends StatelessWidget {
     required this.enabled,
     required this.onSend,
     required this.onAttach,
-    this.pending,
+    this.pending = const [],
     this.onRemovePending,
   });
 
@@ -281,8 +272,10 @@ class ChatComposer extends StatelessWidget {
   final bool enabled;
   final VoidCallback onSend;
   final VoidCallback onAttach;
-  final ChatAttachment? pending;
-  final VoidCallback? onRemovePending;
+  final List<ChatAttachment> pending;
+
+  /// Removes one waiting file; null hides the close buttons.
+  final void Function(ChatAttachment)? onRemovePending;
 
   @override
   Widget build(BuildContext context) {
@@ -291,90 +284,71 @@ class ChatComposer extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     return Material(
       color: p.surface,
-      elevation: 0,
       child: SafeArea(
         top: false,
-        child: Container(
-          decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
-          padding: const EdgeInsets.fromLTRB(space4, space2, space4, space2),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (pending != null) ...[
-              AttachmentChip(attachment: pending!, onRemove: enabled ? onRemovePending : null),
-              const SizedBox(height: space2),
-            ],
-            Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              // A filled button, not a faint paperclip inside the box, so adding a report is seen.
-              IconButton.filledTonal(
-                tooltip: l.attachReport,
-                onPressed: enabled ? onAttach : null,
-                icon: const Icon(Icons.add_photo_alternate_outlined),
-              ),
-              const SizedBox(width: space2),
-              Expanded(
-                child: TextField(
-                  controller: text,
-                  minLines: 1,
-                  maxLines: 5,
-                  enabled: enabled,
-                  style: t.bodyLarge?.copyWith(color: p.text),
-                  textInputAction: TextInputAction.send,
-                  onSubmitted: (_) => onSend(),
-                  decoration: InputDecoration(
-                    hintText: hint,
-                    filled: true,
-                    fillColor: p.surfaceSunken,
-                    contentPadding: const EdgeInsetsDirectional.fromSTEB(space4, space3, space2, space3),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(radiusLg), borderSide: BorderSide.none),
-                    suffixIcon: MicButton(controller: text, enabled: enabled),
-                  ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(space3, space2, space3, space2),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: p.surfaceSunken,
+                  borderRadius: BorderRadius.circular(radiusLg),
+                  border: Border.all(color: p.border),
                 ),
+                padding: const EdgeInsetsDirectional.fromSTEB(space2, space1, space1, space1),
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (pending.isNotEmpty)
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.only(top: space1, bottom: space1),
+                      child: Row(children: [
+                        for (final a in pending)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: space2),
+                            child: AttachmentChip(
+                              attachment: a,
+                              onRemove: enabled && onRemovePending != null ? () => onRemovePending!(a) : null,
+                            ),
+                          ),
+                      ]),
+                    ),
+                  Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                    Expanded(
+                      child: TextField(
+                        controller: text,
+                        minLines: 1,
+                        maxLines: 6,
+                        enabled: enabled,
+                        style: t.bodyLarge?.copyWith(color: p.text),
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: (_) => onSend(),
+                        decoration: InputDecoration(
+                          hintText: hint,
+                          isDense: true,
+                          border: InputBorder.none,
+                          contentPadding: const EdgeInsetsDirectional.fromSTEB(space2, space3, space1, space3),
+                        ),
+                      ),
+                    ),
+                    AttachButton(onPressed: enabled ? onAttach : null),
+                    MicButton(controller: text, enabled: enabled),
+                  ]),
+                ]),
               ),
-              const SizedBox(width: space2),
-              IconButton.filled(
+            ),
+            const SizedBox(width: space2),
+            Padding(
+              padding: const EdgeInsets.only(bottom: space1),
+              child: IconButton.filled(
                 tooltip: l.chatSend,
                 onPressed: enabled ? onSend : null,
                 icon: const Icon(Icons.arrow_upward_rounded),
               ),
-            ]),
+            ),
           ]),
         ),
       ),
     );
   }
-}
-
-/// Asks where to add a report, prescription or result from; null when she closes the sheet.
-Future<AttachSource?> pickAttachSource(BuildContext context) {
-  final l = L10n.of(context);
-  return showModalBottomSheet<AttachSource>(
-    context: context,
-    showDragHandle: true,
-    builder: (ctx) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(space5, 0, space5, space2),
-          child: Text(l.chatAttachTitle, style: Theme.of(ctx).textTheme.titleMedium),
-        ),
-        ListTile(
-          leading: const Icon(Icons.photo_library_outlined),
-          title: Text(l.chatAttachGallery),
-          onTap: () => Navigator.of(ctx).pop(AttachSource.gallery),
-        ),
-        ListTile(
-          leading: const Icon(Icons.photo_camera_outlined),
-          title: Text(l.recDocsTakePhoto),
-          onTap: () => Navigator.of(ctx).pop(AttachSource.camera),
-        ),
-        ListTile(
-          leading: const Icon(Icons.upload_file_outlined),
-          title: Text(l.recDocsAddFile),
-          onTap: () => Navigator.of(ctx).pop(AttachSource.file),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(space5, space2, space5, space4),
-          child: Text(l.chatAttachWhy, style: Theme.of(ctx).textTheme.bodySmall),
-        ),
-      ]),
-    ),
-  );
 }

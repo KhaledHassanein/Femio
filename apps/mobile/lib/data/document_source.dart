@@ -72,10 +72,27 @@ class PickedDocument {
   final bool tooLarge;
 }
 
+/// The most files she can add to one message or one reading at a time.
+const maxPickedFiles = 5;
+
 /// The phone's own ways in and out for documents.
 abstract class DocumentSource {
   /// Opens the system file picker for a PDF or a photo. Null when she cancels.
   Future<PickedDocument?> pickFile();
+
+  /// Opens the system file picker for up to [maxPickedFiles] PDFs or photos. Empty when she
+  /// cancels. The default asks [pickFile] once (tests and older fakes).
+  Future<List<PickedDocument>> pickFiles() async {
+    final one = await pickFile();
+    return one == null ? const [] : [one];
+  }
+
+  /// Opens Android's photo picker for up to [maxPickedFiles] photos. Empty when she cancels.
+  /// The default asks [pickFromGallery] once.
+  Future<List<PickedDocument>> pickFromGalleryMany() async {
+    final one = await pickFromGallery();
+    return one == null ? const [] : [one];
+  }
 
   /// Opens the system camera. Null when she cancels.
   Future<PickedDocument?> takePhoto();
@@ -96,19 +113,28 @@ abstract class DocumentSource {
 class SystemDocumentSource implements DocumentSource {
   const SystemDocumentSource();
 
+  // file_picker 13 always lets her pick several files; femio
+  // used `.single` and crashed when she did (logcat, Galaxy A16, 2026-11-29). Every pick reads a list.
   @override
   Future<PickedDocument?> pickFile() async {
+    final files = await pickFiles();
+    return files.isEmpty ? null : files.first;
+  }
+
+  @override
+  Future<List<PickedDocument>> pickFiles() async {
     final picked = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: attachmentMimeTypes.keys.toList(),
     );
-    if (picked.isEmpty) return null;
-    final file = picked.single;
-    final length = await file.length();
-    final bytes = length != null && length > maxAttachmentBytes ? null : await file.readAsBytes();
+    final out = <PickedDocument>[];
+    for (final file in picked.take(maxPickedFiles)) {
+      final length = await file.length();
+      final bytes = length != null && length > maxAttachmentBytes ? null : await file.readAsBytes();
+      out.add(bytes == null ? const PickedDocument.tooLarge() : PickedDocument(bytes, file.name));
+    }
     await clearPickerCopies();
-    if (bytes == null) return const PickedDocument.tooLarge();
-    return PickedDocument(bytes, file.name);
+    return out;
   }
 
   @override
@@ -139,6 +165,23 @@ class SystemDocumentSource implements DocumentSource {
     await _deletePhotoCopy(photo.path);
     if (bytes.length > maxAttachmentBytes) return const PickedDocument.tooLarge();
     return PickedDocument(bytes, '', mime: 'image/jpeg');
+  }
+
+  @override
+  Future<List<PickedDocument>> pickFromGalleryMany() async {
+    final photos = await ImagePicker().pickMultiImage(
+      maxWidth: cameraMaxWidth,
+      imageQuality: cameraQuality,
+      limit: maxPickedFiles,
+      requestFullMetadata: false,
+    );
+    final out = <PickedDocument>[];
+    for (final photo in photos.take(maxPickedFiles)) {
+      final bytes = await photo.readAsBytes();
+      await _deletePhotoCopy(photo.path);
+      out.add(bytes.length > maxAttachmentBytes ? const PickedDocument.tooLarge() : PickedDocument(bytes, '', mime: 'image/jpeg'));
+    }
+    return out;
   }
 
   @override

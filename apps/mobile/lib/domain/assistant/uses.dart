@@ -22,6 +22,13 @@ enum AssistantUse {
   /// Ask femio with Cloud boost: the general question she approved, plus public passages.
   askInCloud,
 
+  /// Beyond the sources (ADR-091): a question femio's trusted sources do not cover, answered by
+  /// Gemini Nano from general knowledge and shown labelled as not from femio's sources.
+  generalOnPhone,
+
+  /// Beyond the sources with Cloud boost: the general question she approved, nothing else.
+  generalInCloud,
+
   /// Say it to log: words she typed into log terms she then ticks and saves.
   sayItToLog,
 
@@ -118,6 +125,19 @@ const usePolicies = <AssistantUse, AssistantPolicy>{
     tier: AssistantTier.hybrid,
     write: AssistantWrite.none,
     sees: [AssistantInput.approvedQuestion, AssistantInput.trustedPassages],
+    consent: CloudPurpose.questions,
+  ),
+  // ADR-091 (owner 2026-11-29): when the sources do not cover her question. Same inputs as
+  // Ask without the passages; the answer is labelled and runs the same rule check.
+  AssistantUse.generalOnPhone: AssistantPolicy(
+    tier: AssistantTier.phone,
+    write: AssistantWrite.none,
+    sees: [AssistantInput.herQuestion],
+  ),
+  AssistantUse.generalInCloud: AssistantPolicy(
+    tier: AssistantTier.hybrid,
+    write: AssistantWrite.none,
+    sees: [AssistantInput.approvedQuestion],
     consent: CloudPurpose.questions,
   ),
   AssistantUse.sayItToLog: AssistantPolicy(

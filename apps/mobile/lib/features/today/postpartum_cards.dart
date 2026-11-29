@@ -182,7 +182,7 @@ class _MoodCard extends StatelessWidget {
               label: logLabel(l, term.key),
               selected: log.terms.contains(term.key),
               tint: p.logMoodAlt,
-              ink: p.logMood,
+              ink: p.warningText, // AA contrast on the mood tint (audit 2026-11-29)
               onTap: () => toggle(term.key),
             ),
       ]),

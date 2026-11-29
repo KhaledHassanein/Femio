@@ -83,6 +83,12 @@ class _Bridge implements AssistantBridge {
 /// Her photo library holds one picture.
 class _Device implements DocumentSource {
   @override
+  Future<List<PickedDocument>> pickFiles() async => [?await pickFile()];
+
+  @override
+  Future<List<PickedDocument>> pickFromGalleryMany() async => [?await pickFromGallery()];
+
+  @override
   Future<PickedDocument?> pickFile() async => null;
 
   @override
@@ -213,7 +219,7 @@ void main() {
     await tester.tap(find.byTooltip(l.chatNew));
     await tester.pumpAndSettle();
     expect(find.byType(ChatQuestionBubble, skipOffstage: false), findsNothing);
-    expect(find.text(l.chatUploadButton), findsOneWidget);
+    expect(find.text(l.askStartersTitle), findsOneWidget, reason: 'back to the empty chat with its starters');
   });
 
   for (final (lang, b) in [

@@ -13,8 +13,8 @@ import '../../domain/pregnancy.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
 import '../../theme/spacing.dart';
-import '../../widgets/notice_card.dart';
 import '../onboarding/widgets.dart';
+import '../help/red_flags_card.dart';
 import 'tool_widgets.dart';
 
 /// How far back a starting date can be: past 300 days no pregnancy is still running.
@@ -149,7 +149,7 @@ class _DueDateToolScreenState extends State<DueDateToolScreen> {
             ToolNote(l.toolEstimateNote),
             ToolNote(_way == _Way.scan ? l.toolScanNote : l.toolClinicianAdjust),
             const SizedBox(height: space4),
-            NoticeCard(tone: NoticeTone.urgent, heading: l.pregRedFlagsHeading, body: l.pregRedFlagsBody),
+            const RedFlagsCard(),
           ],
         ],
       ),
