@@ -1,4 +1,4 @@
-# Devpost submission: #BuildHybridAI 2026 (final answers, revised 2026-11-29 for build 8)
+# Devpost submission: #BuildHybridAI 2026 (final answers, revised 2026-11-29 for build 9)
 
 Agent-facing record of what femio's Devpost entry promises. **The build must match this text exactly.**
 Anything not working by the deadline (2026-11-30, 2:00 PM PT) must be cut from the submission text, never faked.
@@ -133,8 +133,8 @@ femio's Android app imports and calls Firebase AI Logic at runtime (Kotlin layer
 No account or login needed. Android 8.0 or later, 64-bit.
 1. **Install.** On the phone, open https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon and download `femio-hackathon.apk`. Allow your browser to install unknown apps when asked, open the file, and if Play Protect warns, tap More details, then Install anyway. Finish the short setup.
 2. **Say it.** On Today, tap the box "Tell femio anything, like “cramps since this morning”" (or **+** → **Log with femio**). Type *yesterday light spotting, today cramps and I could sleep for a week*, tap **Turn into log entries**, check the two days of chips, untick anything wrong, and tap **Save**.
-3. **Ask femio.** On Today, tap **Ask femio**, type *When should a couple see a doctor about getting pregnant?* and tap the send arrow. Check the numbered sources (publisher, link, date). On a Gemini Nano phone the answer says "Summarised on your phone by Gemini Nano"; otherwise it says "Word for word from trusted sources".
-   To try a report, tap the paperclip in the chat and choose a photo, the camera or a PDF of a lab report (synthetic, please). On a Gemini Nano phone femio lists what it read and offers **Check and save to my record**; on other phones it is kept in My documents, or, with cloud reading on, femio shows exactly what will be sent before you tap Send.
+3. **Ask femio.** Tap the **Ask femio** button above the bottom bar (on every tab), type *When should a couple see a doctor about getting pregnant?* and tap the send arrow. Check the numbered sources (publisher, link, date). On a Gemini Nano phone the answer says "Summarised on your phone by Gemini Nano"; otherwise it says "Word for word from trusted sources".
+   The chip at the top shows the AI mode (AI off, AI on this phone, AI + Cloud boost); tap it to change. To try a report, tap **Upload a photo or report** (or the photo button at the start of the chat box) and choose a photo, the camera or a PDF of a lab report (synthetic, please). On a Gemini Nano phone femio lists what it read and offers **Check and save to my record**; on other phones it is kept in My documents, or, with cloud reading on, femio shows exactly what will be sent before you tap Send.
 4. **Safety.** In Ask femio type *heavy bleeding and dizzy*: ACOG's emergency guidance and Help now appear before any AI runs.
 5. **See what the AI did.** Settings → Assistant → "What the AI can see" (each feature and what it receives) and "What the AI did" (every model call).
 6. **AI off.** Settings → Assistant → **AI and Cloud boost** → **No AI** → **Next** → **Next** → **Confirm my choice** → **Confirm** (nothing to tick: withdrawing is one step). Ask femio (step 3) and Log → **Say it in your words** still work, on femio's rules (with the assistant off, the "+" sheet hides its AI shortcuts).
