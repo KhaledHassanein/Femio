@@ -48,7 +48,7 @@ a{color:var(--accent)}
 
 <main>
 <header style="display:flex;flex-direction:column;gap:8px">
-  <span class="eyebrow">femio · 28 November 2026 · build 4 (1.0.0, version code 4)</span>
+  <span class="eyebrow">femio · 29 November 2026 · build 8 (1.0.0, version code 8)</span>
   <h1>femio Launch Guide</h1>
   <p>Everything left before the hackathon deadline (30 Nov, 2:00 PM PT = 1 Dec, midnight Cairo) and the Play production release, in order.</p>
 </header>
@@ -57,17 +57,19 @@ a{color:var(--accent)}
   <div class="verdict">
     <span class="eyebrow">Are we set to go?</span>
     <strong class="big">Yes, from the code side.</strong>
-    <p>Build 2 is built, signed with your upload key and tested: all 1,457 app tests pass, and the website gate passes. What is left is yours to do: console clicks, the GitHub release, the video and the Devpost form.</p>
+    <p>Build 8 is built and signed with your upload key, and Cloud boost works on your phone from Google Play. The demo video v3 is ready. What is left is yours to do: upload the video to YouTube, the GitHub release with the build-8 APK, and the Devpost form (section 4, updated for build 8).</p>
   </div>
   <div class="tw"><table>
     <tr><th>Item</th><th>State</th><th>Where</th></tr>
-    <tr><td>Android app, build 4 (Cloud boost offered without Nano, paperclip + mic in every chat box, pregnancy week button, Nano 4 first)</td><td><span class="pill ok">ready</span></td><td><code>E:\femio-builds\femio-1.0.0-build4.apk</code> and <code>.aab</code>; the APK is on the GitHub release</td></tr>
+    <tr><td>Android app, build 8 (Ask femio is a chat with photo, camera and PDF; cloud reading after a preview; report reading, After a visit, lab charts)</td><td><span class="pill ok">ready</span></td><td><code>E:\femio-builds\femio-1.0.0-build8.apk</code> and <code>.aab</code></td></tr>
+    <tr><td>Demo video v3 (2:34, hybrid AI by 0:30, build-8 features)</td><td><span class="pill ok">ready</span></td><td><code>docs/hackathon/video/femio-demo-v3.mp4</code>; also in Drive "femio latest build screenshots"</td></tr>
     <tr><td>Plain store screenshots, 4 per language × 4 languages</td><td><span class="pill ok">ready</span></td><td><code>docs/store/screenshots/plain/{en,ar,fr,es}/</code></td></tr>
     <tr><td>Website: "Coming soon", new app screens, <code>/demo</code> page</td><td><span class="pill ok">deployed</span></td><td><a href="https://femioapp.com/en/demo">femioapp.com/en/demo</a></td></tr>
     <tr><td>Website demos use no AI, no tokens, no Firebase calls</td><td><span class="pill ok">checked</span></td><td>network audit: only the site's own search index loads</td></tr>
     <tr><td>Store listings EN / AR / FR / ES</td><td><span class="pill ok">ready</span></td><td>section 2 below</td></tr>
     <tr><td>Gemini Nano 4 on a real phone</td><td><span class="pill warn">not verified</span></td><td>remote-device test with me (section 6)</td></tr>
-    <tr><td>Cloud boost from the sideloaded APK with App Check on</td><td><span class="pill warn">not verified</span></td><td>section 3, step C</td></tr>
+    <tr><td>Cloud boost on a real phone installed from Google Play</td><td><span class="pill ok">works</span></td><td>28 Nov: Check Cloud boost answered in 8.8 s, all three purposes on</td></tr>
+    <tr><td>Cloud boost from the sideloaded GitHub APK with App Check on</td><td><span class="pill warn">not verified</span></td><td>section 3, step C</td></tr>
   </table></div>
 </section>
 
@@ -75,12 +77,13 @@ a{color:var(--accent)}
   <span class="eyebrow">1 · Your steps, in order</span>
   <h2>What to do now</h2>
   <ol class="steps">
-    <li><b>Play Console, closed testing:</b> Test and release → Closed testing → your track → Create new release → upload <code>femio-1.0.0-build4.aab</code> (release name <code>4 (1.0.0)</code>; it replaces the earlier build) → Next → Save → Send for review. Keep at least 12 testers opted in for 14 days in a row.</li>
+    <li><b>GitHub APK to build 8 (5 minutes, do this first):</b> the release judges download still holds build 4, which has no chat or report reading. Section 3 B has the two commands.</li>
+    <li><b>Play Console, closed testing:</b> build 8 is the one on your phone from Play. For any later build: Test and release → Closed testing → your track → Create new release → upload the new <code>.aab</code> → Next → Save → Send for review. Keep at least 12 testers opted in for 14 days in a row.</li>
     <li><b>Screenshots:</b> Grow users → Store presence → Main store listing → Phone screenshots: upload the four from <code>plain/en/</code>. Do the same per translation with <code>plain/ar</code>, <code>plain/fr</code>, <code>plain/es</code>.</li>
     <li><b>Translations:</b> on the same page, Manage translations → Add your own translations → Arabic, French (France), Spanish (Spain) and, if you like, Spanish (Latin America). Paste the three boxes per language from section 2.</li>
     <li><b>Firebase App Check for judges:</b> section 3, step C (10 minutes). Also set a billing budget alert in Google Cloud (for example US$10).</li>
     <li><b>GitHub repository and release:</b> section 3 (about 30 minutes).</li>
-    <li><b>Video:</b> 3 minutes or less, English, public on YouTube. Script: <code>docs/hackathon/VIDEO_SCRIPT.md</code>. Paste the link into the Devpost "Video" field.</li>
+    <li><b>Video:</b> upload <code>docs/hackathon/video/femio-demo-v3.mp4</code> (2:34, English) to YouTube as Public, then paste the link into the Devpost "Video" field.</li>
     <li><b>Devpost:</b> paste the answers from section 4, add the thumbnail <code>docs/hackathon/thumbnail.png</code>, and submit before the deadline.</li>
   </ol>
 </section>
@@ -111,12 +114,11 @@ git commit -m "femio app: public export for #BuildHybridAI"
 gh repo create KhaledHassanein/femio-app --public --source . --remote origin --push --description "femio: private women's health app with hybrid AI (Gemini Nano on the phone, opt-in Cloud boost) via Firebase AI Logic" --homepage https://femioapp.com</pre>
   <p>Open <a href="https://github.com/KhaledHassanein/femio-app">github.com/KhaledHassanein/femio-app</a> in a private window: you should see "Apache-2.0 license" on the right, and no <code>assistant.env</code> file.</p>
 
-  <h3>B · The APK release: done (28 Nov)</h3>
-  <p><span class="pill ok">done</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> holds <b>build 4</b> (versionCode 4, signed with your own key). SHA-256 <code>11deac09f80d04fce2c25054ddc70d66bbe22e385cea13c9119d10dcbde76473</code>. Nothing to run. Do not run <code>gh release create</code> again: the release exists.</p>
-  <p>Only if a newer build is made later, replace the file and keep the same link (Devpost needs no change):</p>
-<pre>cp /e/femio-builds/femio-1.0.0-buildN.apk /e/femio-hackathon.apk
+  <h3>B · Swap the APK to build 8 (Git Bash, 5 minutes)</h3>
+  <p><span class="pill warn">to do</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> still holds <b>build 4</b>. The Devpost answers describe build 8, so replace the file. The link stays the same; Devpost needs no change. Do not run <code>gh release create</code>: the release exists.</p>
+<pre>cp /e/femio-builds/femio-1.0.0-build8.apk /e/femio-hackathon.apk
 gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/femio-app --clobber</pre>
-  <p>Then edit the release notes on GitHub and paste the new SHA-256 (<code>sha256sum /e/femio-hackathon.apk</code>).</p>
+  <p>Then edit the release notes on GitHub and replace the SHA-256 with build 8's: <code>bce48ee41c48b91d0a4cc12aec9a28199a7c5686463abb31a9939278b6725652</code></p>
 
   <h3>C · App Check, so judges' copies can use Cloud boost (Firebase console, 10 minutes)</h3>
   <ol>
@@ -140,7 +142,7 @@ gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/fem
 <section>
   <span class="eyebrow">4 · Devpost</span>
   <h2>Updated form answers</h2>
-  <p>New since your last version: build 4 offers Cloud boost on phones without Gemini Nano, adds a paperclip and mic to every chat box and a tappable pregnancy week, and asks for Gemini Nano 4 first; the website demo page is in "Try it out"; the testing steps name the real release link and file. Paste each box into the field with the same name. The video link is still yours to add.</p>
+  <p>New since your last version (29 Nov, build 8): Ask femio is a chat with photo, camera and PDF attachments; cloud reading is the third Cloud boost purpose; her health record (lab charts, medicine month, After a visit) is listed; Cloud boost is confirmed on your real phone; the testing steps match the chat; tests are 1,400+. Paste each box into the field with the same name. Replace the video placeholder with your YouTube link.</p>
   <!--DEVPOST-->
 </section>
 
@@ -164,7 +166,7 @@ gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/fem
 <section>
   <span class="eyebrow">6 · Optional, recommended</span>
   <h2>Last check on a real Nano phone</h2>
-  <p>Android Studio → Device Manager → Firebase / Remote devices → choose a Pixel 9 Pro or newer → Start. Tell me "device connected" and I will install build 4, check that Nano 4 (or the stable fallback) answers, run Ask, Say it, scan and speech, and read the logs. This closes the two "not verified" rows above.</p>
+  <p>Android Studio → Device Manager → Firebase / Remote devices → choose a Pixel 9 Pro or newer → Start. Tell me "device connected" and I will install build 8, check that Nano 4 (or the stable fallback) answers, run Ask, Say it, scan and speech, and read the logs. This closes the Nano row above.</p>
 </section>
 </main>
 
