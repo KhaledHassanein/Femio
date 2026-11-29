@@ -57,7 +57,7 @@ a{color:var(--accent)}
   <div class="verdict">
     <span class="eyebrow">Are we set to go?</span>
     <strong class="big">Yes, from the code side.</strong>
-    <p>Build 9 is built and signed with your upload key, and Cloud boost works on your phone from Google Play (checked on build 8). The demo video v3 is ready. The GitHub release is build 9. What is left is yours to do: upload build 9 to Play closed testing, upload the video to YouTube and fill the Devpost form (section 4).</p>
+    <p>Build 12 is built and signed with your upload key, and Cloud boost works on your phone from Google Play (checked on build 8). The demo video v3 is ready. The GitHub release is build 12. What is left is yours to do: upload build 12 to Play closed testing, upload the video to YouTube and fill the Devpost form (section 4).</p>
   </div>
   <div class="tw"><table>
     <tr><th>Item</th><th>State</th><th>Where</th></tr>
@@ -78,7 +78,7 @@ a{color:var(--accent)}
   <span class="eyebrow">1 · Your steps, in order</span>
   <h2>What to do now</h2>
   <ol class="steps">
-    <li><b>Play Console, closed testing:</b> upload <code>E:\femio-builds\femio-1.0.0-build9.aab</code> (release name 9 (1.0.0)). Build 8 is the one on your phone from Play now. Steps: Test and release → Closed testing → your track → Create new release → upload the new <code>.aab</code> → Next → Save → Send for review. Keep at least 12 testers opted in for 14 days in a row.</li>
+    <li><b>Play Console, closed testing:</b> upload <code>E:\femio-builds\femio-1.0.0-build12.aab</code> (release name 12 (1.0.0)). Build 8 is the one on your phone from Play now. Steps: Test and release → Closed testing → your track → Create new release → upload the new <code>.aab</code> → Next → Save → Send for review. Keep at least 12 testers opted in for 14 days in a row.</li>
     <li><b>Screenshots:</b> Grow users → Store presence → Main store listing → Phone screenshots: upload the four from <code>plain/en/</code>. Do the same per translation with <code>plain/ar</code>, <code>plain/fr</code>, <code>plain/es</code>.</li>
     <li><b>Translations:</b> on the same page, Manage translations → Add your own translations → Arabic, French (France), Spanish (Spain) and, if you like, Spanish (Latin America). Paste the three boxes per language from section 2.</li>
     <li><b>Firebase App Check for judges:</b> section 3, step C (10 minutes). Also set a billing budget alert in Google Cloud (for example US$10).</li>
@@ -236,7 +236,7 @@ gh repo create KhaledHassanein/femio-app --public --source . --remote origin --p
   <p>Open <a href="https://github.com/KhaledHassanein/femio-app">github.com/KhaledHassanein/femio-app</a> in a private window: you should see "Apache-2.0 license" on the right, and no <code>assistant.env</code> file.</p>
 
   <h3>B · The APK release: build 9, done (29 Nov)</h3>
-  <p><span class="pill ok">done</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> holds <b>build 9</b> (versionCode 9, signed with your own key). SHA-256 <code>11abf13204c5087b8046707f875454f17805f3de6a824a4e3e2f3aaef3a2ca89</code>, matching the notes; downloaded back and checked. Same file name, so the Devpost link is unchanged. Nothing to run.</p>
+  <p><span class="pill ok">done</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> holds <b>build 12</b> (versionCode 12, signed with your own key). SHA-256 <code>8eb63a900dc75fa37101c64344756cd74283ee29787391cc4c42027ed15c22b8</code>, matching the notes; downloaded back and checked. Same file name, so the Devpost link is unchanged. Nothing to run.</p>
   <p>Only if a newer build is made later, replace the file and keep the same link (Devpost needs no change):</p>
 <pre>cp /e/femio-builds/femio-1.0.0-buildN.apk /e/femio-hackathon.apk
 gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/femio-app --clobber</pre>
