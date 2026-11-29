@@ -57,11 +57,11 @@ a{color:var(--accent)}
   <div class="verdict">
     <span class="eyebrow">Are we set to go?</span>
     <strong class="big">Yes, from the code side.</strong>
-    <p>Build 8 is built and signed with your upload key, and Cloud boost works on your phone from Google Play. The demo video v3 is ready. What is left is yours to do: upload the video to YouTube, the GitHub release with the build-8 APK, and the Devpost form (section 4, updated for build 8).</p>
+    <p>Build 8 is built and signed with your upload key, and Cloud boost works on your phone from Google Play. The demo video v3 is ready. The GitHub release and public code are build 8. What is left is yours to do: upload the video to YouTube and fill the Devpost form (section 4, updated for build 8).</p>
   </div>
   <div class="tw"><table>
     <tr><th>Item</th><th>State</th><th>Where</th></tr>
-    <tr><td>Android app, build 8 (Ask femio is a chat with photo, camera and PDF; cloud reading after a preview; report reading, After a visit, lab charts)</td><td><span class="pill ok">ready</span></td><td><code>E:\femio-builds\femio-1.0.0-build8.apk</code> and <code>.aab</code></td></tr>
+    <tr><td>Android app, build 8 (Ask femio is a chat with photo, camera and PDF; cloud reading after a preview; report reading, After a visit, lab charts)</td><td><span class="pill ok">ready</span></td><td><code>E:\femio-builds\femio-1.0.0-build8.apk</code> and <code>.aab</code>; the APK is on the GitHub release</td></tr>
     <tr><td>Demo video v3 (2:34, hybrid AI by 0:30, build-8 features)</td><td><span class="pill ok">ready</span></td><td><code>docs/hackathon/video/femio-demo-v3.mp4</code>; also in Drive "femio latest build screenshots"</td></tr>
     <tr><td>Plain store screenshots, 4 per language × 4 languages</td><td><span class="pill ok">ready</span></td><td><code>docs/store/screenshots/plain/{en,ar,fr,es}/</code></td></tr>
     <tr><td>Website: "Coming soon", new app screens, <code>/demo</code> page</td><td><span class="pill ok">deployed</span></td><td><a href="https://femioapp.com/en/demo">femioapp.com/en/demo</a></td></tr>
@@ -77,7 +77,6 @@ a{color:var(--accent)}
   <span class="eyebrow">1 · Your steps, in order</span>
   <h2>What to do now</h2>
   <ol class="steps">
-    <li><b>GitHub APK to build 8 (5 minutes, do this first):</b> the release judges download still holds build 4, which has no chat or report reading. Section 3 B has the two commands.</li>
     <li><b>Play Console, closed testing:</b> build 8 is the one on your phone from Play. For any later build: Test and release → Closed testing → your track → Create new release → upload the new <code>.aab</code> → Next → Save → Send for review. Keep at least 12 testers opted in for 14 days in a row.</li>
     <li><b>Screenshots:</b> Grow users → Store presence → Main store listing → Phone screenshots: upload the four from <code>plain/en/</code>. Do the same per translation with <code>plain/ar</code>, <code>plain/fr</code>, <code>plain/es</code>.</li>
     <li><b>Translations:</b> on the same page, Manage translations → Add your own translations → Arabic, French (France), Spanish (Spain) and, if you like, Spanish (Latin America). Paste the three boxes per language from section 2.</li>
@@ -235,11 +234,12 @@ git commit -m "femio app: public export for #BuildHybridAI"
 gh repo create KhaledHassanein/femio-app --public --source . --remote origin --push --description "femio: private women's health app with hybrid AI (Gemini Nano on the phone, opt-in Cloud boost) via Firebase AI Logic" --homepage https://femioapp.com</pre>
   <p>Open <a href="https://github.com/KhaledHassanein/femio-app">github.com/KhaledHassanein/femio-app</a> in a private window: you should see "Apache-2.0 license" on the right, and no <code>assistant.env</code> file.</p>
 
-  <h3>B · Swap the APK to build 8 (Git Bash, 5 minutes)</h3>
-  <p><span class="pill warn">to do</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> still holds <b>build 4</b>. The Devpost answers describe build 8, so replace the file. The link stays the same; Devpost needs no change. Do not run <code>gh release create</code>: the release exists.</p>
-<pre>cp /e/femio-builds/femio-1.0.0-build8.apk /e/femio-hackathon.apk
+  <h3>B · The APK release: build 8, done (checked 29 Nov)</h3>
+  <p><span class="pill ok">done</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> holds <b>build 8</b> (versionCode 8, signed with your own key). SHA-256 <code>bce48ee41c48b91d0a4cc12aec9a28199a7c5686463abb31a9939278b6725652</code>, matching the notes. The public repository holds the build-8 code. Nothing to run.</p>
+  <p>Only if a newer build is made later, replace the file and keep the same link (Devpost needs no change):</p>
+<pre>cp /e/femio-builds/femio-1.0.0-buildN.apk /e/femio-hackathon.apk
 gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/femio-app --clobber</pre>
-  <p>Then edit the release notes on GitHub and replace the SHA-256 with build 8's: <code>bce48ee41c48b91d0a4cc12aec9a28199a7c5686463abb31a9939278b6725652</code></p>
+  <p>Then edit the release notes on GitHub and paste the new SHA-256 (<code>sha256sum /e/femio-hackathon.apk</code>).</p>
 
   <h3>C · App Check, so judges' copies can use Cloud boost (Firebase console, 10 minutes)</h3>
   <ol>
