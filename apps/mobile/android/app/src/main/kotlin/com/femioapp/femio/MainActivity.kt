@@ -9,6 +9,7 @@
 package com.femioapp.femio
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import com.femioapp.femio.assistant.FemioAssistant
 import com.femioapp.femio.files.FilesChannel
@@ -43,10 +44,20 @@ class MainActivity : FlutterActivity() {
         files?.clearStaleShares()
     }
 
+    /** The installed version as "1.0.0 (9)": the version name, then the version code Play shows. */
+    @Suppress("DEPRECATION")
+    private fun versionLabel(): String {
+        val info = packageManager.getPackageInfo(packageName, 0)
+        val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else info.versionCode.toLong()
+        return "${info.versionName} ($code)"
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         assistant = FemioAssistant(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "femio/share").setMethodCallHandler { call, result ->
+            // Settings → About shows the installed version; it is read here, not from a plugin.
+            if (call.method == "version") return@setMethodCallHandler result.success(versionLabel())
             if (call.method != "text") return@setMethodCallHandler result.notImplemented()
             val text = call.argument<String>("text")
             if (text.isNullOrEmpty()) return@setMethodCallHandler result.error("no_text", null, null)

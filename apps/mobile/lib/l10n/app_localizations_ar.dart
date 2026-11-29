@@ -5254,4 +5254,46 @@ class L10nAr extends L10n {
 
   @override
   String get chatStarterMenopause => 'ما الذي يخفف الهبات الساخنة؟';
+
+  @override
+  String settingsVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get chatUploadButton => 'ارفعي صورة أو تقريرًا';
+
+  @override
+  String get chatLogButton => 'سجّلي ما تشعرين به';
+
+  @override
+  String get chatTryAsking => 'أو جرّبي سؤالًا';
+
+  @override
+  String get aiModeChipOff => 'الذكاء الاصطناعي متوقف';
+
+  @override
+  String get aiModeChipPhone => 'الذكاء الاصطناعي على هاتفك';
+
+  @override
+  String get aiModeChipCloud => 'الذكاء الاصطناعي + Cloud boost';
+
+  @override
+  String get aiModeChipTip =>
+      'اختاري: إيقاف الذكاء الاصطناعي، أو على هاتفك، أو مع Cloud boost';
+
+  @override
+  String get settingsAppearance => 'المظهر';
+
+  @override
+  String get themeSystem => 'تلقائي';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get settingsLicences => 'تراخيص المصادر المفتوحة';
 }

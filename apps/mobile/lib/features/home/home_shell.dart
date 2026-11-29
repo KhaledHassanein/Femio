@@ -12,6 +12,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
 import '../../theme/type_sizes.dart';
 import '../../data/library.dart';
+import '../assistant/assistant_pill.dart';
 import '../calendar/calendar_screen.dart';
 import '../learn/learn_screen.dart';
 import '../log/log_screen.dart';
@@ -67,9 +68,9 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   void _openLog(String date) => setState(() {
-        _logDate = date;
-        _tab = 2;
-      });
+    _logDate = date;
+    _tab = 2;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -78,25 +79,41 @@ class _HomeShellState extends State<HomeShell> {
     final saveFailed = widget.controller.saveFailed;
     final topCard = _update == UpdatePrompt.banner || saveFailed;
     return Scaffold(
-      body: Column(children: [
-        if (topCard)
-          SafeArea(
-            bottom: false,
-            child: Column(children: [
-              if (saveFailed) SaveFailedCard(onRetry: widget.controller.retrySave),
-              if (_update == UpdatePrompt.banner)
-                UpdateCard(onUpdate: _startUpdate, onDismiss: () => setState(() => _update = UpdatePrompt.none)),
-            ]),
+      body: Column(
+        children: [
+          if (topCard)
+            SafeArea(
+              bottom: false,
+              child: Column(
+                children: [
+                  if (saveFailed) SaveFailedCard(onRetry: widget.controller.retrySave),
+                  if (_update == UpdatePrompt.banner)
+                    UpdateCard(onUpdate: _startUpdate, onDismiss: () => setState(() => _update = UpdatePrompt.none)),
+                ],
+              ),
+            ),
+          // The card already sits below the status bar, so the tabs must not pad for it again.
+          Expanded(
+            child: MediaQuery.removePadding(context: context, removeTop: topCard, child: _tabs(today)),
           ),
-        // The card already sits below the status bar, so the tabs must not pad for it again.
-        Expanded(
-          child: MediaQuery.removePadding(
-            context: context,
-            removeTop: topCard,
-            child: _tabs(today),
-          ),
-        ),
-      ]),
+        ],
+      ),
+      // R14.43: Ask femio is one tap away on every tab, with the one AI mark (the sparkle).
+      // Her master switch off hides it, like the assistant doors in the "+" sheet.
+      floatingActionButton: !(widget.controller.profile?.settings.assistantOn ?? true)
+          ? null
+          : FloatingActionButton.extended(
+              heroTag: 'askFemio',
+              onPressed: () => openAssistantDoor(
+                context,
+                AssistantDoor.ask,
+                controller: widget.controller,
+                today: today,
+                library: _library,
+              ),
+              icon: const Icon(Icons.auto_awesome_rounded),
+              label: Text(l.addAsk),
+            ),
       // R8.29: the "+" sits in the middle of the bar (slot [addSlot]); the tabs keep their
       // own indices around it. The assistant's doors live in its sheet (R8.3).
       bottomNavigationBar: NavigationBar(
@@ -124,11 +141,27 @@ class _HomeShellState extends State<HomeShell> {
           });
         },
         destinations: [
-          NavigationDestination(icon: const Icon(Icons.wb_sunny_outlined), selectedIcon: const Icon(Icons.wb_sunny_rounded), label: l.navToday),
-          NavigationDestination(icon: const Icon(Icons.calendar_month_outlined), selectedIcon: const Icon(Icons.calendar_month_rounded), label: l.navCalendar),
+          NavigationDestination(
+            icon: const Icon(Icons.wb_sunny_outlined),
+            selectedIcon: const Icon(Icons.wb_sunny_rounded),
+            label: l.navToday,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.calendar_month_outlined),
+            selectedIcon: const Icon(Icons.calendar_month_rounded),
+            label: l.navCalendar,
+          ),
           NavigationDestination(icon: const _AddButton(), label: l.navAdd, tooltip: l.addSheetTitle),
-          NavigationDestination(icon: const Icon(Icons.edit_note_outlined), selectedIcon: const Icon(Icons.edit_note_rounded), label: l.navLog),
-          NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book_rounded), label: l.navLearn),
+          NavigationDestination(
+            icon: const Icon(Icons.edit_note_outlined),
+            selectedIcon: const Icon(Icons.edit_note_rounded),
+            label: l.navLog,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book_rounded),
+            label: l.navLearn,
+          ),
         ],
       ),
     );
@@ -136,19 +169,19 @@ class _HomeShellState extends State<HomeShell> {
 
   /// The four tabs, kept alive behind the navigation bar.
   Widget _tabs(String today) => IndexedStack(
-        index: _tab,
-        children: [
-          TodayScreen(controller: widget.controller, today: today, onLog: () => _openLog(today), library: _library),
-          CalendarScreen(controller: widget.controller, today: today, onDay: _openLog, library: _library),
-          LogScreen(
-            controller: widget.controller,
-            today: today,
-            date: _logDate,
-            onDateChanged: (d) => setState(() => _logDate = d),
-          ),
-          if (_learnOpened) LearnScreen(library: _library, controller: widget.controller) else const SizedBox.shrink(),
-        ],
-      );
+    index: _tab,
+    children: [
+      TodayScreen(controller: widget.controller, today: today, onLog: () => _openLog(today), library: _library),
+      CalendarScreen(controller: widget.controller, today: today, onDay: _openLog, library: _library),
+      LogScreen(
+        controller: widget.controller,
+        today: today,
+        date: _logDate,
+        onDateChanged: (d) => setState(() => _logDate = d),
+      ),
+      if (_learnOpened) LearnScreen(library: _library, controller: widget.controller) else const SizedBox.shrink(),
+    ],
+  );
 }
 
 /// The bar position of the "+" (R8.29). Tests drive the bar by position, so they skip it.

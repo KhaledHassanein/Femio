@@ -44,6 +44,12 @@ const legacyNotificationConsent = 'before-r12';
 /// The reminder fields are absent in records written before R4.4, and absent means off,
 /// so the schema version stays 2. The same holds for R12.1's appointment reminder and
 /// consent date: absent means off and not yet consented.
+/// The theme choices in Settings → Appearance (build 9), stored as these words.
+const themeSystem = 'system';
+const themeLight = 'light';
+const themeDark = 'dark';
+const themeChoices = [themeSystem, themeLight, themeDark];
+
 class AppSettings {
   const AppSettings({
     this.showHijri = false,
@@ -61,6 +67,7 @@ class AppSettings {
     this.reviewAskedBuild,
     this.assistantOn = true,
     this.assistantIntroSeen = false,
+    this.theme = themeSystem,
   });
 
   /// Show Hijri dates beside Gregorian ones (on by default in Arabic, see
@@ -122,6 +129,10 @@ class AppSettings {
   /// (R8.3). Absent in older records: false, so she sees it once.
   final bool assistantIntroSeen;
 
+  /// Light, dark or the phone's own setting ([themeSystem], [themeLight], [themeDark]).
+  /// Absent in older records, or an unknown value: the phone's setting.
+  final String theme;
+
   /// Whether Cloud boost is on for any purpose.
   bool get cloudBoost => cloud.any;
 
@@ -144,6 +155,7 @@ class AppSettings {
     int? reviewAskedBuild,
     bool? assistantOn,
     bool? assistantIntroSeen,
+    String? theme,
   }) =>
       AppSettings(
         showHijri: showHijri ?? this.showHijri,
@@ -161,6 +173,7 @@ class AppSettings {
         reviewAskedBuild: reviewAskedBuild ?? this.reviewAskedBuild,
         assistantOn: assistantOn ?? this.assistantOn,
         assistantIntroSeen: assistantIntroSeen ?? this.assistantIntroSeen,
+        theme: theme ?? this.theme,
       );
 
   Map<String, Object?> toJson() => {
@@ -179,6 +192,7 @@ class AppSettings {
         'reviewAskedBuild': reviewAskedBuild,
         'assistantOn': assistantOn,
         'assistantIntroSeen': assistantIntroSeen,
+        'theme': theme,
       };
 
   static AppSettings fromJson(Map<String, Object?>? j) {
@@ -207,6 +221,7 @@ class AppSettings {
       reviewAskedBuild: (j?['reviewAskedBuild'] as num?)?.toInt(),
       assistantOn: j?['assistantOn'] as bool? ?? true,
       assistantIntroSeen: j?['assistantIntroSeen'] as bool? ?? false,
+      theme: themeChoices.contains(j?['theme']) ? j!['theme']! as String : themeSystem,
     );
   }
 }

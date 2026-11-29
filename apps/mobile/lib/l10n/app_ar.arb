@@ -1433,5 +1433,18 @@
   "chatStarterTtc": "متى تكون فترة الخصوبة؟",
   "chatStarterPregnant": "ما الذي يخفف حرقة المعدة أثناء الحمل؟",
   "chatStarterPostpartum": "ما الذي يخفف ألم الحلمات أثناء الرضاعة؟",
-  "chatStarterMenopause": "ما الذي يخفف الهبات الساخنة؟"
+  "chatStarterMenopause": "ما الذي يخفف الهبات الساخنة؟",
+  "settingsVersion": "الإصدار {version}",
+  "chatUploadButton": "ارفعي صورة أو تقريرًا",
+  "chatLogButton": "سجّلي ما تشعرين به",
+  "chatTryAsking": "أو جرّبي سؤالًا",
+  "aiModeChipOff": "الذكاء الاصطناعي متوقف",
+  "aiModeChipPhone": "الذكاء الاصطناعي على هاتفك",
+  "aiModeChipCloud": "الذكاء الاصطناعي + Cloud boost",
+  "aiModeChipTip": "اختاري: إيقاف الذكاء الاصطناعي، أو على هاتفك، أو مع Cloud boost",
+  "settingsAppearance": "المظهر",
+  "themeSystem": "تلقائي",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "settingsLicences": "تراخيص المصادر المفتوحة"
 }

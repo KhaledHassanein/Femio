@@ -5191,4 +5191,46 @@ class L10nEs extends L10n {
 
   @override
   String get chatStarterMenopause => '¿Qué alivia los sofocos?';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Versión $version';
+  }
+
+  @override
+  String get chatUploadButton => 'Subir una foto o un informe';
+
+  @override
+  String get chatLogButton => 'Anotar cómo me siento';
+
+  @override
+  String get chatTryAsking => 'O prueba una pregunta';
+
+  @override
+  String get aiModeChipOff => 'IA desactivada';
+
+  @override
+  String get aiModeChipPhone => 'IA en este teléfono';
+
+  @override
+  String get aiModeChipCloud => 'IA + Cloud boost';
+
+  @override
+  String get aiModeChipTip =>
+      'Elegir: IA desactivada, en este teléfono o con Cloud boost';
+
+  @override
+  String get settingsAppearance => 'Apariencia';
+
+  @override
+  String get themeSystem => 'Automático';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get settingsLicences => 'Licencias de código abierto';
 }

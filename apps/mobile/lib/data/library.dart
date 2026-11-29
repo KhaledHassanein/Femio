@@ -5,8 +5,15 @@
 // writes `assets/content/<locale>.json` from the same source the website reads, so
 // both show the same words. Loading is lazy and cached: nothing is parsed until she
 // opens Learn, and nothing is parsed twice.
+//
+// Build 9: the files are about 3 MB each and an Arabic reader needs two (hers and the
+// English fallback). Parsing them on the UI thread froze the app for seconds ("app not
+// responding"), and several screens asking at once parsed them several times. Now the
+// parse runs on a background isolate and every caller shares one pending load.
 
 import 'dart:convert';
+import 'dart:io' show Platform;
+import 'dart:isolate';
 
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -96,10 +103,21 @@ class Library {
   final Future<String> Function(String path) _load;
   final Map<String, List<Article>> _cache = {};
 
+  /// Loads in progress, shared so screens asking at the same time parse the files once.
+  final Map<String, Future<List<Article>>> _pending = {};
+
   /// Every guide for [locale]: translated ones in her language, the rest in English
   /// (marked by [Article.locale]), ordered wedge first, then by title.
   Future<List<Article>> articles(String locale) async {
-    if (_cache.containsKey(locale)) return _cache[locale]!;
+    final done = _cache[locale];
+    if (done != null) return done;
+    // Each caller awaits in its own async call, so its future belongs to its own zone.
+    final list = await (_pending[locale] ??= _build(locale));
+    _pending.remove(locale);
+    return _cache[locale] = list;
+  }
+
+  Future<List<Article>> _build(String locale) async {
     final own = await _read(locale);
     final english = locale == 'en' ? own : await _read('en');
     final bySlug = <String, Article>{for (final a in english) a.slug: a};
@@ -113,18 +131,27 @@ class Library {
         if (ia != ib) return (ia == -1 ? wedgeSlugs.length : ia).compareTo(ib == -1 ? wedgeSlugs.length : ib);
         return a.title.compareTo(b.title);
       });
-    _cache[locale] = list;
     return list;
   }
 
   Future<List<Article>> _read(String locale) async {
     try {
       final text = await _load('assets/content/$locale.json');
-      final raw = jsonDecode(text) as List;
-      return [for (final j in raw) Article.fromJson(Map<String, Object?>.from(j as Map), locale)];
+      return _offMain ? await Isolate.run(() => parseArticles(text, locale)) : parseArticles(text, locale);
     } catch (_) {
       // A missing or empty file is "no translations", never a crash.
       return const [];
     }
   }
+}
+
+/// Widget tests drive fake time, which a background isolate would escape; the app parses
+/// off the UI thread.
+final bool _offMain = !Platform.environment.containsKey('FLUTTER_TEST');
+
+/// Parses one content file ([text], the JSON list the build script writes) into guides
+/// tagged with [locale]. Top-level so a background isolate can run it; throws on bad JSON.
+List<Article> parseArticles(String text, String locale) {
+  final raw = jsonDecode(text) as List;
+  return [for (final j in raw) Article.fromJson(Map<String, Object?>.from(j as Map), locale)];
 }

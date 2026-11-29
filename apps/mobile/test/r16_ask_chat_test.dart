@@ -213,7 +213,7 @@ void main() {
     await tester.tap(find.byTooltip(l.chatNew));
     await tester.pumpAndSettle();
     expect(find.byType(ChatQuestionBubble, skipOffstage: false), findsNothing);
-    expect(find.text(l.chatStarterAttach), findsOneWidget);
+    expect(find.text(l.chatUploadButton), findsOneWidget);
   });
 
   for (final (lang, b) in [

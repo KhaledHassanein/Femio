@@ -595,6 +595,12 @@ class _FemioAppState extends State<FemioApp> with WidgetsBindingObserver {
           debugShowCheckedModeBanner: false,
           theme: FemioTheme.light(),
           darkTheme: FemioTheme.dark(),
+          // Build 9: her choice in Settings → Appearance; the phone's setting by default.
+          themeMode: switch (controller.profile?.settings.theme) {
+            themeLight => ThemeMode.light,
+            themeDark => ThemeMode.dark,
+            _ => ThemeMode.system,
+          },
           locale: controller.locale(device),
           supportedLocales: [for (final c in supportedLanguages) Locale(c)],
           localizationsDelegates: const [

@@ -8272,6 +8272,84 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'What helps with hot flushes?'**
   String get chatStarterMenopause;
+
+  /// Settings, About: the installed app version, e.g. 1.0.0 (9).
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// Ask chat, empty state: the main button that adds a photo, camera shot or PDF of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a photo or report'**
+  String get chatUploadButton;
+
+  /// Ask chat, empty state: opens Say it, where she describes her day in her own words.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how I feel'**
+  String get chatLogButton;
+
+  /// Ask chat, empty state: the label above a suggested question.
+  ///
+  /// In en, this message translates to:
+  /// **'Or try a question'**
+  String get chatTryAsking;
+
+  /// AI mode chip: the AI is off; femio uses its rules and guides only.
+  ///
+  /// In en, this message translates to:
+  /// **'AI off'**
+  String get aiModeChipOff;
+
+  /// AI mode chip: the AI runs on this phone only.
+  ///
+  /// In en, this message translates to:
+  /// **'AI on this phone'**
+  String get aiModeChipPhone;
+
+  /// AI mode chip: Cloud boost is on. Keep 'Cloud boost' in English (feature name).
+  ///
+  /// In en, this message translates to:
+  /// **'AI + Cloud boost'**
+  String get aiModeChipCloud;
+
+  /// AI mode chip: tooltip and screen-reader hint; tapping opens the AI choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose: AI off, on this phone, or with Cloud boost'**
+  String get aiModeChipTip;
+
+  /// Settings: the section for light or dark mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Settings, Appearance: follow the phone's light or dark mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone setting'**
+  String get themeSystem;
+
+  /// Settings, Appearance: always light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Settings, Appearance: always dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// Settings, About: opens the list of open-source licences used by the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get settingsLicences;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

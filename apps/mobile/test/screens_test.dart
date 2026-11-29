@@ -318,8 +318,10 @@ void main() {
         await tester.tap(find.byIcon(Icons.settings_outlined));
         await tester.pumpAndSettle();
         await _shoot(tester, '${lang}_${b.name}_13_settings');
-        // Hijri, the reminder switches and the lock: the list is lazy, so count what is on screen.
-        expect(find.byType(SwitchListTile), findsAtLeastNWidgets(2));
+        // Build 9: Appearance (light / dark / phone) is near the top; below it Hijri, the
+        // reminder switches and the lock. The list is lazy, so count what is on screen.
+        expect(find.byType(SegmentedButton<String>), findsOneWidget);
+        expect(find.byType(SwitchListTile), findsAtLeastNWidgets(1));
         // Setting a PIN locks the next launch; the lock screen opens the record again.
         // PBKDF2 yields to the event loop, which testWidgets' fake clock never advances,
         // so the key derivation runs under runAsync (real time).
@@ -425,7 +427,7 @@ void main() {
         Future<void> openAsk() async {
           await tester.tap(find.text(l.navAdd));
           await tester.pumpAndSettle();
-          await tester.tap(find.text(l.addAsk));
+          await tester.tap(find.text(l.addAsk).last);
           await tester.pumpAndSettle();
         }
 

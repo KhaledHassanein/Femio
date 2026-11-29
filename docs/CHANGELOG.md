@@ -3,6 +3,11 @@ All notable changes to Femio V2.
 
 ## [Unreleased]
 ### Changed
+- **Ask femio on every tab.** A labelled "Ask femio" button sits above the bar on Today, Calendar, Log and Learn. Before your first question, Ask femio shows two clear buttons, "Upload a photo or report" and "Log how I feel", and the chat box has a photo button at its start. Build 9 (1.0.0).
+- **Choose how femio uses AI in one tap.** A chip at the top of Ask femio and in Settings shows "AI off", "AI on this phone" or "AI + Cloud boost"; tap it to change.
+- **No more freezing when guides load.** Learn and Ask femio read the guides in the background, once.
+- **Settings → About shows the app version** and the open-source licences.
+- **Light or dark, your choice.** Settings → Appearance: Automatic (follows your phone), Light or Dark.
 - **Ask femio is now a chat.** Every question and answer stays on screen, the box stays at the bottom, and you can add a photo from your gallery, take one, or add a file and ask about it. femio keeps it in My documents, reads it on your phone (or in the cloud only after you see and approve exactly what is sent), lists what it read so you can check and save it, and answers from trusted sources. New chat starts over. Build 8 (1.0.0).
 - **Ask femio no longer looks frozen.** It shows that it is searching straight away, and the search runs in the background. You can change your question and ask again without starting over, and a one-word question can use Cloud boost. Build 6 (1.0.0).
 - **Settings is on every tab**, next to Help now.

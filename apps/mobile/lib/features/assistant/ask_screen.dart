@@ -44,17 +44,22 @@ import '../../theme/spacing.dart';
 import '../../widgets/notice_card.dart';
 import '../record/scan_report.dart';
 import 'ai_choices_wizard.dart' show AiMode, openAiChoicesWizard;
+import 'ai_mode_chip.dart';
 import 'answer_card.dart';
 import 'ask_chat_widgets.dart';
 import 'ask_turn.dart';
 import 'assistant_scope.dart';
 import 'attachment_reading.dart';
+import 'say_it_sheet.dart';
 import 'stage_hints.dart';
 
 enum _Stage { asking, confirming, working }
 
 /// Long enough for the thinking dots to paint before the synchronous search starts.
 const _paintPause = Duration(milliseconds: 50);
+
+/// Height of the AI mode row under the Ask title: a chip plus its bottom gap.
+const askModeBarHeight = 56.0;
 
 /// How long the thread takes to scroll to the newest message.
 const _scrollDuration = Duration(milliseconds: 300);
@@ -81,6 +86,10 @@ Future<RegistryAnswer> _registryOffMain(String q, SourceRegistry registry, Strin
     _searchOffMain(() => searchRegistry(q, registry, goal: goal, lang: lang));
 
 Future<List<GuideHit>> _guidesOffMain(String q, List<GuideText> texts) => _searchOffMain(() => searchGuides(q, texts));
+
+/// The plain text of the guides per language, kept for the app run (see `_related`).
+final _guideTexts = <String, List<GuideText>>{};
+final _guideTextsFrom = <String, List<Article>>{};
 
 /// Wraps [s] in a left-to-right isolate (U+2066 … U+2069) so Arabic text around it does not
 /// reorder its digits and dots.
@@ -334,7 +343,11 @@ class _AskScreenState extends State<AskScreen> {
     try {
       final articles = await library.articles(lang);
       _articles = {for (final a in articles) a.slug: a};
-      final texts = [for (final a in articles) guideTextOf(a)];
+      // Walking 100 guide trees is slow; do it once per language and list (build 9).
+      final texts = _guideTexts[lang] != null && identical(_guideTextsFrom[lang], articles)
+          ? _guideTexts[lang]!
+          : (_guideTexts[lang] = [for (final a in articles) guideTextOf(a)]);
+      _guideTextsFrom[lang] = articles;
       return await _guidesOffMain(q, texts);
     } on Object {
       return const [];
@@ -408,6 +421,14 @@ class _AskScreenState extends State<AskScreen> {
           if (_turns.isNotEmpty && _canAsk)
             IconButton(tooltip: l.chatNew, onPressed: _newChat, icon: const Icon(Icons.add_comment_outlined)),
         ],
+        // Build 9: how femio uses AI, changeable here, not only in Settings.
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(askModeBarHeight),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(space4, 0, space4, space2),
+            child: Align(alignment: AlignmentDirectional.centerStart, child: AiModeChip(controller: widget.controller)),
+          ),
+        ),
       ),
       body: SafeArea(
         bottom: false,
@@ -454,12 +475,28 @@ class _AskScreenState extends State<AskScreen> {
     );
   }
 
-  /// Before her first question: what Ask femio does and two ways to start.
+  /// Before her first question: what Ask femio does, two clear buttons (upload a report,
+  /// log how she feels) and one suggested question that asks itself when tapped.
   List<Widget> _emptyState(L10n l, TextTheme t) => [
         Text(l.askIntro, style: t.bodyMedium),
-        const SizedBox(height: space4),
-        Wrap(spacing: space2, runSpacing: space2, children: [
-          ActionChip(
+        const SizedBox(height: space5),
+        FilledButton.tonalIcon(
+          onPressed: _canAsk ? _attach : null,
+          icon: const Icon(Icons.add_photo_alternate_outlined),
+          label: Text(l.chatUploadButton),
+        ),
+        const SizedBox(height: space2),
+        OutlinedButton.icon(
+          onPressed: _canAsk ? () => showSayItSheet(context, controller: widget.controller, date: _today()) : null,
+          icon: const Icon(Icons.edit_note_rounded),
+          label: Text(l.chatLogButton),
+        ),
+        const SizedBox(height: space6),
+        Text(l.chatTryAsking, style: t.titleSmall),
+        const SizedBox(height: space2),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ActionChip(
             avatar: const Icon(Icons.chat_bubble_outline_rounded),
             label: Text(askStarterFor(l, hintStage(_profile))),
             onPressed: () {
@@ -467,12 +504,7 @@ class _AskScreenState extends State<AskScreen> {
               _ask();
             },
           ),
-          ActionChip(
-            avatar: const Icon(Icons.attach_file_rounded),
-            label: Text(l.chatStarterAttach),
-            onPressed: _attach,
-          ),
-        ]),
+        ),
       ];
 
   /// The Cloud boost step: exactly what will be sent, editable, with Send or read the sources.

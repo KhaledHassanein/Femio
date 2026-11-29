@@ -255,7 +255,7 @@ class ChatReadCard extends StatelessWidget {
   }
 }
 
-/// The box pinned at the bottom: the waiting file, her words with the paperclip and the mic,
+/// The box pinned at the bottom: the waiting file, a photo button, her words with the mic,
 /// and Send. [onAttach] opens the add-a-file sheet; [enabled] greys it out while femio works.
 class ChatComposer extends StatelessWidget {
   const ChatComposer({
@@ -296,6 +296,13 @@ class ChatComposer extends StatelessWidget {
               const SizedBox(height: space2),
             ],
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              // A filled button, not a faint paperclip inside the box, so adding a report is seen.
+              IconButton.filledTonal(
+                tooltip: l.attachReport,
+                onPressed: enabled ? onAttach : null,
+                icon: const Icon(Icons.add_photo_alternate_outlined),
+              ),
+              const SizedBox(width: space2),
               Expanded(
                 child: TextField(
                   controller: text,
@@ -311,14 +318,7 @@ class ChatComposer extends StatelessWidget {
                     fillColor: p.surfaceSunken,
                     contentPadding: const EdgeInsetsDirectional.fromSTEB(space4, space3, space2, space3),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(radiusLg), borderSide: BorderSide.none),
-                    suffixIcon: Row(mainAxisSize: MainAxisSize.min, children: [
-                      IconButton(
-                        tooltip: l.attachReport,
-                        onPressed: enabled ? onAttach : null,
-                        icon: Icon(Icons.attach_file_rounded, color: p.textMuted),
-                      ),
-                      MicButton(controller: text, enabled: enabled),
-                    ]),
+                    suffixIcon: MicButton(controller: text, enabled: enabled),
                   ),
                 ),
               ),

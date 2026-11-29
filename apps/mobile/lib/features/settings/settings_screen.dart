@@ -9,8 +9,11 @@ import 'package:flutter/material.dart';
 
 import '../../app.dart';
 import '../onboarding/onboarding_flow.dart';
+import '../assistant/ai_mode_chip.dart';
 import '../assistant/assistant_settings_screen.dart';
 import '../../data/app_lock.dart';
+import '../../data/app_version.dart';
+import '../../data/profile.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
 import '../../theme/spacing.dart';
@@ -53,6 +56,11 @@ class SettingsScreen extends StatelessWidget {
             subtitle: Text(l.assistantSettingsSub, style: t.bodySmall?.copyWith(color: p.textMuted)),
             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AssistantSettingsScreen(controller: controller))),
           ),
+          // Build 9: the AI mode, changeable in one tap.
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(space4, 0, space4, space2),
+            child: Align(alignment: AlignmentDirectional.centerStart, child: AiModeChip(controller: controller)),
+          ),
           // R14.10: change her stage or correct an answer; everything she logged stays.
           if (profile != null) ...[
           _Section(title: l.settingsStageTitle),
@@ -64,6 +72,22 @@ class SettingsScreen extends StatelessWidget {
               builder: (_) => OnboardingFlow(controller: controller, editing: true),
             )),
           ),
+          ],
+          if (settings != null) ...[
+            _Section(title: l.settingsAppearance),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: space4, vertical: space2),
+              child: SegmentedButton<String>(
+                segments: [
+                  ButtonSegment(value: themeSystem, icon: const Icon(Icons.brightness_auto_outlined), label: Text(l.themeSystem)),
+                  ButtonSegment(value: themeLight, icon: const Icon(Icons.light_mode_outlined), label: Text(l.themeLight)),
+                  ButtonSegment(value: themeDark, icon: const Icon(Icons.dark_mode_outlined), label: Text(l.themeDark)),
+                ],
+                selected: {settings.theme},
+                showSelectedIcon: false,
+                onSelectionChanged: (v) => controller.setSettings(settings.copyWith(theme: v.first)),
+              ),
+            ),
           ],
           _Section(title: l.settingsLanguage),
           RadioGroup<String>(
@@ -143,6 +167,12 @@ class SettingsScreen extends StatelessWidget {
           _Section(title: l.aboutSection),
           // R6.9 spike: visible in debug and profile builds only; a release build renders nothing.
           const BillingProbeTile(),
+          const _VersionLine(),
+          ListTile(
+            leading: const Icon(Icons.article_outlined),
+            title: Text(l.settingsLicences),
+            onTap: () => showLicensePage(context: context, applicationName: 'femio'),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: space4),
             child: Text(l.wellnessDisclaimer, style: t.bodySmall?.copyWith(color: p.textMuted)),
@@ -239,5 +269,28 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(space4, space4, space4, space1),
         child: Text(title, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: context.palette.textMuted)),
+      );
+}
+
+/// "Version 1.0.0 (9)" at the top of About; nothing when the version cannot be read.
+class _VersionLine extends StatelessWidget {
+  const _VersionLine();
+
+  /// Asked once per app run: the installed version does not change while it runs.
+  static final Future<String?> _version = readAppVersion();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<String?>(
+        future: _version,
+        builder: (context, snap) {
+          final v = snap.data;
+          if (v == null || v.isEmpty) return const SizedBox.shrink();
+          final l = L10n.of(context);
+          // Latin digits and brackets: isolate them so Arabic text around them does not reorder them.
+          return ListTile(
+            leading: const Icon(Icons.info_outline_rounded),
+            title: Text(l.settingsVersion('\u2066$v\u2069')),
+          );
+        },
       );
 }

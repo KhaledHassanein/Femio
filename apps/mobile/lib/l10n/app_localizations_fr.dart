@@ -5225,4 +5225,46 @@ class L10nFr extends L10n {
   @override
   String get chatStarterMenopause =>
       'Qu’est-ce qui soulage les bouffées de chaleur ?';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get chatUploadButton => 'Ajouter une photo ou un rapport';
+
+  @override
+  String get chatLogButton => 'Noter comment je me sens';
+
+  @override
+  String get chatTryAsking => 'Ou essayez une question';
+
+  @override
+  String get aiModeChipOff => 'IA désactivée';
+
+  @override
+  String get aiModeChipPhone => 'IA sur ce téléphone';
+
+  @override
+  String get aiModeChipCloud => 'IA + Cloud boost';
+
+  @override
+  String get aiModeChipTip =>
+      'Choisir : IA désactivée, sur ce téléphone ou avec Cloud boost';
+
+  @override
+  String get settingsAppearance => 'Apparence';
+
+  @override
+  String get themeSystem => 'Automatique';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get settingsLicences => 'Licences open source';
 }

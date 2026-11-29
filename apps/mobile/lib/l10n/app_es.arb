@@ -1433,5 +1433,18 @@
   "chatStarterTtc": "¿Cuándo es la ventana fértil?",
   "chatStarterPregnant": "¿Qué alivia la acidez en el embarazo?",
   "chatStarterPostpartum": "¿Qué alivia los pezones doloridos al dar el pecho?",
-  "chatStarterMenopause": "¿Qué alivia los sofocos?"
+  "chatStarterMenopause": "¿Qué alivia los sofocos?",
+  "settingsVersion": "Versión {version}",
+  "chatUploadButton": "Subir una foto o un informe",
+  "chatLogButton": "Anotar cómo me siento",
+  "chatTryAsking": "O prueba una pregunta",
+  "aiModeChipOff": "IA desactivada",
+  "aiModeChipPhone": "IA en este teléfono",
+  "aiModeChipCloud": "IA + Cloud boost",
+  "aiModeChipTip": "Elegir: IA desactivada, en este teléfono o con Cloud boost",
+  "settingsAppearance": "Apariencia",
+  "themeSystem": "Automático",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "settingsLicences": "Licencias de código abierto"
 }

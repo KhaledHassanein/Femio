@@ -5159,4 +5159,46 @@ class L10nEn extends L10n {
 
   @override
   String get chatStarterMenopause => 'What helps with hot flushes?';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get chatUploadButton => 'Upload a photo or report';
+
+  @override
+  String get chatLogButton => 'Log how I feel';
+
+  @override
+  String get chatTryAsking => 'Or try a question';
+
+  @override
+  String get aiModeChipOff => 'AI off';
+
+  @override
+  String get aiModeChipPhone => 'AI on this phone';
+
+  @override
+  String get aiModeChipCloud => 'AI + Cloud boost';
+
+  @override
+  String get aiModeChipTip =>
+      'Choose: AI off, on this phone, or with Cloud boost';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'Phone setting';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsLicences => 'Open-source licences';
 }

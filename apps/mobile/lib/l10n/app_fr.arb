@@ -1433,5 +1433,18 @@
   "chatStarterTtc": "Quand se situe la période fertile ?",
   "chatStarterPregnant": "Qu’est-ce qui soulage les brûlures d’estomac pendant la grossesse ?",
   "chatStarterPostpartum": "Qu’est-ce qui soulage les mamelons douloureux pendant l’allaitement ?",
-  "chatStarterMenopause": "Qu’est-ce qui soulage les bouffées de chaleur ?"
+  "chatStarterMenopause": "Qu’est-ce qui soulage les bouffées de chaleur ?",
+  "settingsVersion": "Version {version}",
+  "chatUploadButton": "Ajouter une photo ou un rapport",
+  "chatLogButton": "Noter comment je me sens",
+  "chatTryAsking": "Ou essayez une question",
+  "aiModeChipOff": "IA désactivée",
+  "aiModeChipPhone": "IA sur ce téléphone",
+  "aiModeChipCloud": "IA + Cloud boost",
+  "aiModeChipTip": "Choisir : IA désactivée, sur ce téléphone ou avec Cloud boost",
+  "settingsAppearance": "Apparence",
+  "themeSystem": "Automatique",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "settingsLicences": "Licences open source"
 }

@@ -258,14 +258,16 @@ void main() {
   });
 
   group('every assistant box ends with a paperclip and a mic (owner 2026-11-28)', () {
-    testWidgets('Ask femio: Add a report and the mic sit in the text box', (tester) async {
+    // Build 9: in Ask femio the add-a-report button is a filled button just before the box.
+    testWidgets('Ask femio: Add a report sits beside the box and the mic in it', (tester) async {
       _size(tester, Brightness.light);
       final c = await _controller(_profile('en'));
       await tester.pumpWidget(_app('en', Brightness.light, AskScreen(controller: c, registry: _registry, today: _today)));
       await tester.pumpAndSettle();
       final en = lookupL10n(const Locale('en'));
       final field = find.byType(TextField).first;
-      expect(find.descendant(of: field, matching: find.byTooltip(en.attachReport)), findsOneWidget);
+      expect(find.byTooltip(en.attachReport), findsOneWidget);
+      expect(find.descendant(of: field, matching: find.byTooltip(en.attachReport)), findsNothing);
       expect(find.descendant(of: field, matching: find.byType(MicButton)), findsOneWidget);
     });
   });
