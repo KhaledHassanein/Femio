@@ -48,7 +48,7 @@ a{color:var(--accent)}
 
 <main>
 <header style="display:flex;flex-direction:column;gap:8px">
-  <span class="eyebrow">femio · 29 November 2026 · build 9 (1.0.0, version code 9)</span>
+  <span class="eyebrow">femio · 29 November 2026 · build 12 (1.0.0, version code 12)</span>
   <h1>femio Launch Guide</h1>
   <p>Everything left before the hackathon deadline (30 Nov, 2:00 PM PT = 1 Dec, midnight Cairo) and the Play production release, in order.</p>
 </header>
@@ -57,12 +57,12 @@ a{color:var(--accent)}
   <div class="verdict">
     <span class="eyebrow">Are we set to go?</span>
     <strong class="big">Yes, from the code side.</strong>
-    <p>Build 9 is built and signed with your upload key, and Cloud boost works on your phone from Google Play (checked on build 8). The demo video v3 is ready. The GitHub release is build 9. What is left is yours to do: upload build 9 to Play closed testing, upload the video to YouTube and fill the Devpost form (section 4).</p>
+    <p>Build 12 is built and signed with your upload key, and Cloud boost works on your phone from Google Play (checked on build 8). The demo video v3 is ready. The GitHub release is build 12. What is left is yours to do: upload build 12 to Play closed testing, upload the video to YouTube and fill the Devpost form (section 4).</p>
   </div>
   <div class="tw"><table>
     <tr><th>Item</th><th>State</th><th>Where</th></tr>
-    <tr><td>Android app, build 9 (Ask femio button on every tab; upload and log buttons in the chat; AI mode chip: off, on this phone, Cloud boost; light/dark theme; version in About; no freeze when guides load)</td><td><span class="pill ok">ready</span></td><td><code>E:\femio-builds\femio-1.0.0-build9.apk</code> and <code>.aab</code>; the APK is on the GitHub release</td></tr>
-    <tr><td>Build 9 on a real phone</td><td><span class="pill warn">not verified</span></td><td>install from Play closed testing once Google approves it</td></tr>
+    <tr><td>Android app, build 12 (labelled AI answers when the trusted sources don't cover a question; several photos or files at once with the + beside the mic; Today opens with an overview of her record; accessibility pass; no freeze after setup)</td><td><span class="pill ok">ready</span></td><td><code>E:\femio-builds\femio-1.0.0-build12.apk</code> and <code>.aab</code>; the APK is on the GitHub release</td></tr>
+    <tr><td>Build 12 on a real phone</td><td><span class="pill warn">not verified</span></td><td>install from Play closed testing once Google approves it</td></tr>
     <tr><td>Demo video v3 (2:34, hybrid AI by 0:30, build-8 features)</td><td><span class="pill ok">ready</span></td><td><code>docs/hackathon/video/femio-demo-v3.mp4</code>; also in Drive "femio latest build screenshots"</td></tr>
     <tr><td>Plain store screenshots, 4 per language × 4 languages</td><td><span class="pill ok">ready</span></td><td><code>docs/store/screenshots/plain/{en,ar,fr,es}/</code></td></tr>
     <tr><td>Website: "Coming soon", new app screens, <code>/demo</code> page</td><td><span class="pill ok">deployed</span></td><td><a href="https://femioapp.com/en/demo">femioapp.com/en/demo</a></td></tr>
@@ -78,7 +78,8 @@ a{color:var(--accent)}
   <span class="eyebrow">1 · Your steps, in order</span>
   <h2>What to do now</h2>
   <ol class="steps">
-    <li><b>Play Console, closed testing:</b> upload <code>E:\femio-builds\femio-1.0.0-build9.aab</code> (release name 9 (1.0.0)). Build 8 is the one on your phone from Play now. Steps: Test and release → Closed testing → your track → Create new release → upload the new <code>.aab</code> → Next → Save → Send for review. Keep at least 12 testers opted in for 14 days in a row.</li>
+    <li><b>Let the judges install from Google Play (5 minutes).</b> The hackathon group <code>hybridai-hackathon@googlegroups.com</code> already lets anyone join. In Play Console: Test and release → Testing → Closed testing → your track → <b>Testers</b> tab → <b>Google Groups</b> → add <code>hybridai-hackathon@googlegroups.com</code> → Save. On the same tab, check that the countries include "all countries" or at least the judges' (US and wherever they are). Judges then join the group, open <a href="https://play.google.com/apps/testing/com.femioapp.femio">https://play.google.com/apps/testing/com.femioapp.femio</a>, tap <b>Become a tester</b> and install from Play. They get whatever build the track has approved, so upload build 12 below as soon as you can (Google's review can take from hours to a few days). A Play copy passes App Check, so Cloud boost works for them. The Devpost testing steps already say this.</li>
+    <li><b>Play Console, closed testing:</b> upload <code>E:\femio-builds\femio-1.0.0-build12.aab</code> (release name 12 (1.0.0)). Build 8 is the one on your phone from Play now. Steps: Test and release → Closed testing → your track → Create new release → upload the new <code>.aab</code> → Next → Save → Send for review. Keep at least 12 testers opted in for 14 days in a row.</li>
     <li><b>Screenshots:</b> Grow users → Store presence → Main store listing → Phone screenshots: upload the four from <code>plain/en/</code>. Do the same per translation with <code>plain/ar</code>, <code>plain/fr</code>, <code>plain/es</code>.</li>
     <li><b>Translations:</b> on the same page, Manage translations → Add your own translations → Arabic, French (France), Spanish (Spain) and, if you like, Spanish (Latin America). Paste the three boxes per language from section 2.</li>
     <li><b>Firebase App Check for judges:</b> section 3, step C (10 minutes). Also set a billing budget alert in Google Cloud (for example US$10).</li>
@@ -114,8 +115,8 @@ git commit -m "femio app: public export for #BuildHybridAI"
 gh repo create KhaledHassanein/femio-app --public --source . --remote origin --push --description "femio: private women's health app with hybrid AI (Gemini Nano on the phone, opt-in Cloud boost) via Firebase AI Logic" --homepage https://femioapp.com</pre>
   <p>Open <a href="https://github.com/KhaledHassanein/femio-app">github.com/KhaledHassanein/femio-app</a> in a private window: you should see "Apache-2.0 license" on the right, and no <code>assistant.env</code> file.</p>
 
-  <h3>B · The APK release: build 9, done (29 Nov)</h3>
-  <p><span class="pill ok">done</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> holds <b>build 9</b> (versionCode 9, signed with your own key). SHA-256 <code>11abf13204c5087b8046707f875454f17805f3de6a824a4e3e2f3aaef3a2ca89</code>, matching the notes; downloaded back and checked. Same file name, so the Devpost link is unchanged. Nothing to run.</p>
+  <h3>B · The APK release: build 12, done (29 Nov)</h3>
+  <p><span class="pill ok">done</span> The release <a href="https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon">v1.0.0-hackathon</a> holds <b>build 12</b> (versionCode 12, signed with your own key). SHA-256 <code>8eb63a900dc75fa37101c64344756cd74283ee29787391cc4c42027ed15c22b8</code>, matching the notes; downloaded back and checked. Same file name, so the Devpost link is unchanged. Nothing to run.</p>
   <p>Only if a newer build is made later, replace the file and keep the same link (Devpost needs no change):</p>
 <pre>cp /e/femio-builds/femio-1.0.0-buildN.apk /e/femio-hackathon.apk
 gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/femio-app --clobber</pre>
@@ -134,7 +135,7 @@ gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/fem
     <li><b>The release page</b> shows your APK plus two automatic "Source code" downloads. GitHub counts downloads per file.</li>
     <li><b>On a judge's phone:</b> Chrome warns "file might be harmful" (they tap Download anyway). Android asks to allow installs from Chrome. Play Protect may say "unknown app" or offer a scan (they tap More details → Install anyway). This is normal for every app shared outside Play.</li>
     <li><b>"App not installed":</b> a copy from your Play closed test is signed by Google's key, the GitHub copy by yours, so Android refuses to mix them. The fix is to uninstall the first one.</li>
-    <li><b>Gemini Nano</b> works only on phones with Android AICore (recent Pixels, some Galaxy and other flagships). On the first use the model downloads in the background. On other phones every feature still works on femio's rules.</li>
+    <li><b>Gemini Nano</b> works only on phones with Android AICore (recent Pixels, some Galaxy and other flagships). On the first use the model downloads in the background. On other phones every feature still works without AI.</li>
     <li><b>Cost:</b> only Cloud boost calls cost money (Gemini paid tier). Judge traffic is small, and the budget alert covers you.</li>
     <li><b>After the deadline</b>, changes you push are not judged. Leave the release as it is until results come out.</li>
   </ul>
@@ -143,7 +144,7 @@ gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/fem
 <section>
   <span class="eyebrow">4 · Devpost</span>
   <h2>Updated form answers</h2>
-  <p>New since your last version (29 Nov, build 9): Ask femio is on every tab with an upload button, and a chip chooses AI off, on this phone or Cloud boost. Earlier in build 8: Ask femio is a chat with photo, camera and PDF attachments; cloud reading is the third Cloud boost purpose; her health record (lab charts, medicine month, After a visit) is listed; Cloud boost is confirmed on your real phone; the testing steps match the chat; tests are 1,400+. Paste each box into the field with the same name. Replace the video placeholder with your YouTube link.</p>
+  <p>New since your last version (29 Nov, build 12): when the trusted sources don't cover a question, Gemini Nano or Cloud boost may give a short answer labelled "AI answer, not from femio's trusted sources"; several attachments at once with the + beside the mic; Today opens with an overview of her record; accessibility pass; tests are 1,500+; the testing steps follow the new screens; the APK link is live. <b>Changed boxes:</b> About the project, Try it out, What existed vs what you built, Main technology requirement, Testing instructions. Build 9: Ask femio is on every tab, and a chip chooses AI off, on this phone or Cloud boost. Earlier in build 8: Ask femio is a chat with photo, camera and PDF attachments; cloud reading is the third Cloud boost purpose; her health record (lab charts, medicine month, After a visit) is listed; Cloud boost is confirmed on your real phone; the testing steps match the chat. Paste each box into the field with the same name. Replace the video placeholder with your YouTube link.</p>
   <!--DEVPOST-->
 </section>
 
@@ -167,7 +168,7 @@ gh release upload v1.0.0-hackathon /e/femio-hackathon.apk -R KhaledHassanein/fem
 <section>
   <span class="eyebrow">6 · Optional, recommended</span>
   <h2>Last check on a real Nano phone</h2>
-  <p>Android Studio → Device Manager → Firebase / Remote devices → choose a Pixel 9 Pro or newer → Start. Tell me "device connected" and I will install build 9, check that Nano 4 (or the stable fallback) answers, run Ask, Say it, scan and speech, and read the logs. This closes the Nano row above.</p>
+  <p>Android Studio → Device Manager → Firebase / Remote devices → choose a Pixel 9 Pro or newer → Start. Tell me "device connected" and I will install build 12, check that Nano 4 (or the stable fallback) answers, run Ask, Say it, scan and speech, and read the logs. This closes the Nano row above.</p>
 </section>
 </main>
 

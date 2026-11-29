@@ -22,7 +22,7 @@ several attachments at once through the + beside the mic; Today as a home with a
 accessibility pass; the AI chip left Today (still in Ask femio and Settings); "femio's rules" became "without AI"
 in the app, so the text follows; tests 1,500+. The GitHub release serves build 12 (SHA-256 8eb63a90…22b8).
 
-Still open before submitting: the video link (owner, `RELEASE_STEPS.md`). The APK link is live.
+Still open before submitting: the video link (owner, `RELEASE_STEPS.md`); add the group hybridai-hackathon@googlegroups.com as testers of the Play closed test, and upload build 12 there (owner, Play Console). The APK link is live.
 Real phone (owner, 28 Nov, femio installed from Google Play): Check Cloud boost passed, Google's cloud AI answered in
 8.8 s, all three purposes on; owner ruling 29 Nov: Cloud boost is solved. Not verified on a real phone: Gemini Nano
 (the owner's phone has none) and photo reading through the build-8 chat, so the text claims neither as tested.
@@ -123,7 +123,7 @@ Google Play release, iOS with Apple Foundation Models through Firebase AI Logic,
 Firebase AI Logic, Gemini Nano, Gemini API, Firebase App Check, Play Integrity, Flutter, Dart, Kotlin, Android, Next.js, TypeScript, Tailwind CSS, next-intl, Vercel
 
 ## Other fields
-- Try it out: https://femioapp.com · https://femioapp.com/en/demo (scripted demos of the app's screens; no AI runs on the website) · https://github.com/KhaledHassanein/femio-app · APK: https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon (build 12)
+- Try it out: https://femioapp.com · https://femioapp.com/en/demo (scripted demos of the app's screens; no AI runs on the website) · https://github.com/KhaledHassanein/femio-app · Google Play closed test: join https://groups.google.com/g/hybridai-hackathon, then https://play.google.com/apps/testing/com.femioapp.femio · APK: https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon (build 12)
 - Video: <YouTube, public, English: upload `docs/hackathon/video/femio-demo-v3.mp4` (2:34)>
 - Submitter: Individual · Egypt · KM Digital Labs · start date 07-21-26 · Existing · Platform: Android
 
@@ -137,7 +137,7 @@ femio's Android app imports and calls Firebase AI Logic at runtime (Kotlin layer
 
 ## Testing instructions
 No account or login needed. Android 8.0 or later, 64-bit.
-1. **Install.** On the phone, open https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon and download `femio-hackathon.apk`. Allow your browser to install unknown apps when asked, open the file, and if Play Protect warns, tap More details, then Install anyway. Finish the short setup.
+1. **Install, from Google Play (easiest).** With the Google account you use on the phone, join the group https://groups.google.com/g/hybridai-hackathon (tap **Join group**), then open https://play.google.com/apps/testing/com.femioapp.femio, tap **Become a tester**, and install femio from the Google Play link on that page. This copy passes App Check, so Cloud boost works. **Or sideload the APK:** on the phone, open https://github.com/KhaledHassanein/femio-app/releases/tag/v1.0.0-hackathon and download `femio-hackathon.apk`. Allow your browser to install unknown apps when asked, open the file, and if Play Protect warns, tap More details, then Install anyway. Use one or the other: the two copies are signed differently, so uninstall one before installing the other. Finish the short setup.
 2. **Say it.** On Today, scroll a little below the forecast card and tap the box "Tell femio anything, like “cramps since this morning”" (or **+** → **Log with femio**). Type *yesterday light spotting, today cramps and I could sleep for a week*, tap **Turn into log entries**, check the two days of chips, untick anything wrong, and tap **Save**.
 3. **Ask femio.** Tap the **Ask femio** button above the bottom bar (on every tab), type *When should a couple see a doctor about getting pregnant?* and tap the send arrow. Check the numbered sources (publisher, link, date). On a Gemini Nano phone the answer says "Summarised on your phone by Gemini Nano"; otherwise it says "Word for word from trusted sources".
    The chip at the top shows the AI mode (AI off, AI on this phone, AI + Cloud boost); tap it to change. To try a report, tap **Ask about a report or result** (or the **+** beside the mic) and choose **Take a photo**, **Photo library** or **Add a file** (up to 5 at a time; synthetic reports, please). On a Gemini Nano phone femio lists what it read and offers **Check and save to my record**; on other phones it is kept in My documents, or, with cloud reading on, femio shows exactly what will be sent before you tap Send. If the sources don't cover a question, a Gemini Nano phone (or Cloud boost, after you approve the exact question) may add a short answer labelled **AI answer, not from femio's trusted sources**.
