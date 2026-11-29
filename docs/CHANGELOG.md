@@ -3,6 +3,7 @@ All notable changes to Femio V2.
 
 ## [Unreleased]
 ### Changed
+- **No freeze after setup.** Loading femio's trusted sources now happens in the background; on some phones it froze the app after the first questions and at the next start.
 - **No more "femio isn't responding".** Text boxes no longer wait on Android's clipboard check, which froze some phones. Build 10 (1.0.0).
 - **Ask femio answers faster.** It searches only your language, gets ready when the app opens, and no longer waits up to 20 seconds to learn whether Gemini Nano is there.
 - **Clearer Gemini Nano status.** If your phone supports Gemini Nano but Google's AICore service needs an update, Settings → Assistant says so and opens it in Google Play.

@@ -83,12 +83,27 @@ int findPhrase(List<String> haystack, List<String> phrase) {
 /// Arabic glues the article and some prepositions to the word (الصداع, بالصداع, والصداع), and
 /// English adds plurals; a phrase word matches when the text word is the same word with one
 /// of those attachments.
+///
+/// Allocation-free: it runs for every word pair when the registry is tagged with topics, and
+/// building a string per comparison cost seconds on a slow phone (ANR, 2026-11-29).
 bool _wordMatches(String word, String phraseWord) {
   if (word == phraseWord) return true;
-  const arabicPrefixes = ['ال', 'وال', 'بال', 'لل', 'فال', 'و', 'ب', 'ف', 'ل'];
-  for (final p in arabicPrefixes) {
-    if (word.startsWith(p) && word.substring(p.length) == phraseWord) return true;
+  final extra = word.length - phraseWord.length;
+  if (extra < 1 || extra > _longestAttachment) return false;
+  if (word.endsWith(phraseWord)) {
+    for (final p in _arabicPrefixes) {
+      if (p.length == extra && word.startsWith(p)) return true;
+    }
   }
-  if (word == '${phraseWord}s' || word == '${phraseWord}es') return true;
+  if (word.startsWith(phraseWord)) {
+    if (extra == 1 && word.endsWith('s')) return true;
+    if (extra == 2 && word.endsWith('es')) return true;
+  }
   return false;
 }
+
+/// The article and prepositions Arabic glues to the front of a word.
+const _arabicPrefixes = ['ال', 'وال', 'بال', 'لل', 'فال', 'و', 'ب', 'ف', 'ل'];
+
+/// The longest attachment [_wordMatches] accepts (a three-letter Arabic prefix).
+const _longestAttachment = 3;
