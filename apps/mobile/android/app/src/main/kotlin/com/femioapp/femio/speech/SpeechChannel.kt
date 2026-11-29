@@ -213,7 +213,11 @@ class SpeechChannel(private val activity: Activity, messenger: BinaryMessenger) 
 
     private fun openAppSettings() {
         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", activity.packageName, null))
-        activity.startActivity(intent)
+        try {
+            activity.startActivity(intent)
+        } catch (_: Exception) {
+            // A phone without that settings page: nothing to open, and nothing to crash.
+        }
     }
 
     fun dispose() {

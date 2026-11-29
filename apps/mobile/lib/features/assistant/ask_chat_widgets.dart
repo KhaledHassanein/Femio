@@ -129,7 +129,14 @@ class AttachmentChip extends StatelessWidget {
             dimension: _thumbSide,
             child: thumb == null
                 ? ColoredBox(color: p.surfaceSunken, child: Icon(Icons.picture_as_pdf_outlined, color: p.primary))
-                : Image.memory(thumb, fit: BoxFit.cover, gaplessPlayback: true),
+                : Image.memory(
+                    thumb,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                    // Decoded at thumbnail size: a 12 MP photo decoded in full for a 48 px chip
+                    // spiked memory and stuttered the chat (audit 3d).
+                    cacheWidth: (_thumbSide * MediaQuery.devicePixelRatioOf(context)).round(),
+                  ),
           ),
         ),
         const SizedBox(width: space2),

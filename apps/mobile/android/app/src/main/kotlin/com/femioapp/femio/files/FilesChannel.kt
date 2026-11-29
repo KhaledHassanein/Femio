@@ -11,11 +11,13 @@
 
 package com.femioapp.femio.files
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
@@ -32,7 +34,8 @@ class FilesChannel(private val context: Context, messenger: BinaryMessenger, pri
     private val main = Handler(Looper.getMainLooper())
 
     init {
-        clearShared()
+        // Emptying the folders touches the disk: done on the worker, never the main thread.
+        worker.execute { clearShared() }
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "pdfPages" -> {
@@ -61,7 +64,22 @@ class FilesChannel(private val context: Context, messenger: BinaryMessenger, pri
                     if (bytes == null || name.isNullOrBlank() || mime.isNullOrBlank()) {
                         result.error("bad_args", "bytes, name and mime are required", null)
                     } else {
-                        result.success(share(bytes, name, mime))
+                        // Writing a large PDF or photo on the main thread froze the screen
+                        // (audit 2): the copy is written on the worker, the share sheet opens on main.
+                        worker.execute {
+                            val uri = try {
+                                writeShareCopy(bytes, name)
+                            } catch (e: Exception) {
+                                null
+                            }
+                            main.post {
+                                if (uri == null) {
+                                    result.error("unwritable", "the copy could not be written", null)
+                                } else {
+                                    result.success(openShareSheet(uri, mime))
+                                }
+                            }
+                        }
                     }
                 }
                 else -> result.notImplemented()
@@ -98,21 +116,30 @@ class FilesChannel(private val context: Context, messenger: BinaryMessenger, pri
         }
     }
 
-    /** Writes a plain copy to the private share folder and opens the system share sheet. */
-    private fun share(bytes: ByteArray, name: String, mime: String): Boolean {
+    /** Writes a plain copy to the private share folder and returns its content address.
+     *  Runs on the worker thread. */
+    private fun writeShareCopy(bytes: ByteArray, name: String): Uri {
         clearStaleShares()
         val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }
         val safe = name.replace(Regex("[^\\p{L}\\p{N} ._-]"), "_").take(MAX_NAME).ifBlank { "document" }
         val file = File(dir, safe)
         file.writeBytes(bytes)
-        val uri = FileProvider.getUriForFile(context, context.packageName + AUTHORITY_SUFFIX, file)
+        return FileProvider.getUriForFile(context, context.packageName + AUTHORITY_SUFFIX, file)
+    }
+
+    /** Opens the system share sheet for [uri]; false when the phone has nothing to share with. */
+    private fun openShareSheet(uri: Uri, mime: String): Boolean {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = mime
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
-        return true
+        return try {
+            startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        }
     }
 
     /** Empties the share folder: a copy she sent lives only until the app next starts. */

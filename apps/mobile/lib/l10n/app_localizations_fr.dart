@@ -1199,6 +1199,16 @@ class L10nFr extends L10n {
       'Je comprends que cela efface définitivement mes données de ce téléphone. femio n\'en garde aucune copie, elles ne pourront donc pas être récupérées.';
 
   @override
+  String get recordUnavailableTitle => 'Vos données sont en sécurité';
+
+  @override
+  String get recordUnavailableBody =>
+      'Ce téléphone n\'a pas ouvert sa clé sécurisée à l\'instant. Rien n\'a été modifié ni supprimé. Réessayez dans un moment ; redémarrer le téléphone aide aussi.';
+
+  @override
+  String get recordUnavailableRetry => 'Réessayer';
+
+  @override
   String get corruptTitle => 'Vos données n\'ont pas pu être ouvertes';
 
   @override
@@ -1619,6 +1629,10 @@ class L10nFr extends L10n {
       'Cela se passe sur votre téléphone. femio n\'envoie vos mots nulle part.';
 
   @override
+  String get sayItCloudNoDraft =>
+      'Vous avez approuvé l\'envoi de cette note à l\'IA cloud de Google, mais aucun brouillon n\'est revenu. Rien n\'est enregistré avant que vous appuyiez sur Enregistrer.';
+
+  @override
   String get assistantModelNote =>
       'Gemini Nano, l’IA de votre téléphone, a aidé.';
 
@@ -1897,7 +1911,7 @@ class L10nFr extends L10n {
 
   @override
   String get askBoostConfirm =>
-      'Ce téléphone n’a pas d’IA intégrée. Avec Cloud boost, l’IA cloud de Google peut résumer ces sources publiques pour vous. Vérifiez d’abord la question.';
+      'L’IA de ce téléphone n’est pas prête. Avec Cloud boost, l’IA cloud de Google peut résumer ces sources publiques pour vous. Vérifiez d’abord la question.';
 
   @override
   String get askReadSourcesInstead => 'Lire plutôt les sources';
@@ -2090,10 +2104,6 @@ class L10nFr extends L10n {
   String get assistantCloudTitle => 'Cloud boost';
 
   @override
-  String get assistantCloudOn =>
-      'Activé. Utilisé pour les questions générales sur les téléphones sans IA intégrée.';
-
-  @override
   String get assistantCloudOff => 'Désactivé. Tout se fait sur ce téléphone.';
 
   @override
@@ -2223,7 +2233,7 @@ class L10nFr extends L10n {
 
   @override
   String get aiRecordIntro =>
-      'Chaque fois que vous modifiez l\'IA ou Cloud boost de femio, femio garde ici un reçu : ce que vous avez choisi, les phrases cochées, quand, ainsi que la version et la langue du texte lu. Les reçus restent sur ce téléphone et voyagent dans votre sauvegarde chiffrée. Chacun est scellé par un code qui change si le reçu est modifié.';
+      'Chaque fois que vous modifiez l\'IA ou Cloud boost de femio, femio garde ici un reçu : ce que vous avez choisi, les phrases cochées, quand, ainsi que la version et la langue du texte lu. Les reçus restent sur ce téléphone et voyagent dans votre sauvegarde chiffrée. Chacun porte un code de contrôle qui révèle une modification accidentelle.';
 
   @override
   String get aiRecordIntact =>
@@ -2333,14 +2343,14 @@ class L10nFr extends L10n {
 
   @override
   String get boostAgreeRecords =>
-      'J’accepte que, ce téléphone n’ayant pas d’IA intégrée, femio envoie un compte rendu, mes mots après un rendez-vous ou une note « Dites-le » à l’IA cloud de Google pour en faire un brouillon que je vérifie. femio me montre exactement ce qui sera envoyé à chaque fois et ne l’envoie que lorsque j’appuie sur Envoyer.';
+      'J’accepte que, quand l’IA de ce téléphone n’est pas prête, femio envoie un compte rendu, mes mots après un rendez-vous ou une note « Dites-le » à l’IA cloud de Google pour en faire un brouillon que je vérifie. femio me montre exactement ce qui sera envoyé à chaque fois et ne l’envoie que lorsque j’appuie sur Envoyer.';
 
   @override
   String get cloudReadTitle => 'Envoyer ceci à l’IA cloud de Google ?';
 
   @override
   String get cloudReadWhy =>
-      'Ce téléphone n’a pas d’IA intégrée. L’IA cloud de Google le lit et femio vous montre un brouillon à vérifier. Rien n’est ajouté à votre dossier avant que vous l’enregistriez.';
+      'L’IA de ce téléphone n’est pas prête. L’IA cloud de Google le lit et femio vous montre un brouillon à vérifier. Rien n’est ajouté à votre dossier avant que vous l’enregistriez.';
 
   @override
   String cloudReadPages(int count) {
@@ -2358,7 +2368,7 @@ class L10nFr extends L10n {
 
   @override
   String get cloudReadWho =>
-      'Envoyé via Firebase AI Logic (API Gemini Developer, offre payante). Google le conserve jusqu’à 55 jours pour détecter les abus et ne l’utilise pas pour améliorer ses produits. femio n’a pas de serveur et n’en garde rien.';
+      'Envoyé via Firebase AI Logic (API Gemini Developer payante de Google). Selon les conditions payantes de Google, ce qui est envoyé ne sert pas à améliorer ses produits ; Google l’enregistre pendant une durée limitée pour détecter les abus et enregistre des détails techniques d’utilisation pour faire fonctionner le service. femio n’a pas de serveur et n’en garde rien.';
 
   @override
   String get cloudReadSend => 'Envoyer';
@@ -2371,7 +2381,7 @@ class L10nFr extends L10n {
 
   @override
   String get cloudReadOfferBody =>
-      'Ce téléphone n’a pas d’IA intégrée (Gemini Nano). Activez la lecture dans le cloud dans Cloud boost et l’IA cloud de Google pourra le lire pour vous. Vous verrez exactement ce qui serait envoyé à chaque fois, et rien ne part avant que vous appuyiez sur Envoyer.';
+      'L’IA de ce téléphone (Gemini Nano) n’est pas prête. Activez la lecture dans le cloud dans Cloud boost et l’IA cloud de Google pourra le lire pour vous. Vous verrez exactement ce qui serait envoyé à chaque fois, et rien ne part avant que vous appuyiez sur Envoyer.';
 
   @override
   String get cloudReadTurnOn => 'Activer la lecture dans le cloud';
@@ -2533,7 +2543,7 @@ class L10nFr extends L10n {
 
   @override
   String get boostKept =>
-      'femio n’a pas de serveur et n’en garde rien. Selon les conditions payantes utilisées par femio, Google ne s’en sert pas pour améliorer ses produits. Google les conserve jusqu’à 55 jours pour détecter les abus, et des personnes chez Google peuvent examiner un contenu que ses systèmes signalent comme abusif.';
+      'femio n’a pas de serveur et n’en garde rien. femio utilise l’API Gemini payante de Google ; selon les conditions de Google pour l’usage payant, Google ne se sert pas de ce qui est envoyé pour améliorer ses produits. Google l’enregistre pendant une durée limitée, uniquement pour détecter et prévenir les abus et pour ses obligations légales, et des personnes chez Google peuvent examiner un contenu que ses systèmes signalent comme abusif. Pour faire fonctionner le service, Google enregistre aussi des détails techniques d’utilisation, comme la taille de la demande, les erreurs et des identifiants de l’appareil ou de l’application.';
 
   @override
   String get boostAlsoSeen =>
@@ -3215,7 +3225,7 @@ class L10nFr extends L10n {
 
   @override
   String get leaveModelBody =>
-      'Si vous touchez Télécharger, le service d\'IA d\'Android (AICore, géré par Google) télécharge Gemini Nano et le tient à jour. Chaque fois que l\'IA du téléphone fonctionne, le logiciel d\'IA de Google peut envoyer à Google des informations techniques d\'utilisation, comme un identifiant de cette installation, des détails sur l\'appareil et l\'application, les erreurs, la vitesse et la taille d\'une demande. Elles ne contiennent pas vos mots, et femio n\'y ajoute aucune de vos données. Si vous touchez Télécharger sous « Traduire pour l\'IA de ce téléphone », ML Kit de Google télécharge un fichier de langue d\'environ 30 Mo ; la traduction se fait ensuite sur le téléphone, et la paire de langues peut figurer dans ces informations d\'utilisation. La dictée, la traduction et la lecture de vos documents se font toutes sur le téléphone : aucun son, texte ou document n\'est envoyé.';
+      'Si vous touchez Télécharger, le service d\'IA d\'Android (AICore, géré par Google) télécharge Gemini Nano et le tient à jour. Chaque fois que l\'IA du téléphone fonctionne, le logiciel d\'IA de Google peut envoyer à Google des informations techniques d\'utilisation, comme un identifiant de cette installation, des détails sur l\'appareil et l\'application, les erreurs, la vitesse et la taille d\'une demande. Elles ne contiennent pas vos mots, et femio n\'y ajoute aucune de vos données. Si vous touchez Télécharger sous « Traduire pour l\'IA de ce téléphone », ML Kit de Google télécharge un fichier de langue d\'environ 30 Mo ; la traduction se fait ensuite sur le téléphone, et la paire de langues peut figurer dans ces informations d\'utilisation. La dictée et la traduction se font sur le téléphone : aucun son ni texte n\'est envoyé. Si vous téléchargez une langue de dictée hors ligne, Android la récupère auprès de Google. La lecture de vos documents se fait aussi sur le téléphone, sauf si vous activez la lecture dans le cloud et approuvez l\'envoi d\'une page ou de vos mots (voir Cloud boost). Les bibliothèques Firebase et ML Kit de Google intégrées à femio peuvent aussi envoyer à Google leurs propres rapports techniques, comme les erreurs et des comptages d\'utilisation, jamais vos données. Vérifier Cloud boost envoie une phrase fixe et un jeton de vérification de l\'application, rien sur vous.';
 
   @override
   String get leavePlayHeading => 'Google Play';
@@ -3274,6 +3284,9 @@ class L10nFr extends L10n {
 
   @override
   String get aiUseAskInCloud => 'Demander à femio avec Cloud boost';
+
+  @override
+  String get aiUseCloudCheck => 'Vérification de Cloud boost';
 
   @override
   String get aiUseTips => 'Conseils pour vous';
@@ -3358,7 +3371,7 @@ class L10nFr extends L10n {
 
   @override
   String get assistIntroCloudBody =>
-      'Si ce téléphone ne peut pas faire fonctionner l\'IA lui-même, vous pouvez laisser une question générale que vous approuvez, ou quatre informations générales, partir vers l\'IA cloud de Google. Désactivé tant que vous ne l\'activez pas.';
+      'Si l\'IA de ce téléphone n\'est pas prête, vous pouvez laisser une question générale que vous approuvez, quatre informations générales, ou un compte rendu, vos mots après un rendez-vous ou une note « Dites-le » que vous approuvez, partir vers l\'IA cloud de Google. Chacun reste désactivé tant que vous ne l\'activez pas.';
 
   @override
   String get assistIntroCloudAction => 'Choisir Cloud boost';
@@ -3757,7 +3770,7 @@ class L10nFr extends L10n {
 
   @override
   String get aiLedgerIntro =>
-      'Chaque utilisation d\'un modèle par femio apparaît ici, de la plus récente à la plus ancienne. Pour Cloud boost, le texte exact envoyé est gardé comme reçu. Cette liste reste sur ce téléphone : elle n\'est pas dans votre sauvegarde, et « Tout supprimer » l\'efface.';
+      'Chaque utilisation d\'un modèle par femio apparaît ici, de la plus récente à la plus ancienne. Pour Cloud boost, le texte exact envoyé est gardé comme reçu ; une image de page est mentionnée, pas copiée. Cette liste reste sur ce téléphone : elle n\'est pas dans votre sauvegarde, et « Tout supprimer » l\'efface.';
 
   @override
   String get aiLedgerEmpty => 'femio n\'a encore utilisé aucun modèle.';
@@ -4038,7 +4051,7 @@ class L10nFr extends L10n {
 
   @override
   String get scanReading =>
-      'L\'IA de ce téléphone lit votre document. Cela peut prendre jusqu\'à une minute.';
+      'Lecture de votre document. Cela peut prendre jusqu\'à une minute.';
 
   @override
   String get scanIntro =>
@@ -4175,7 +4188,7 @@ class L10nFr extends L10n {
   String get afterVisitRead => 'Préparer un brouillon';
 
   @override
-  String get afterVisitReading => 'Lecture sur ce téléphone…';
+  String get afterVisitReading => 'Lecture…';
 
   @override
   String get afterVisitCheck =>
@@ -4276,7 +4289,7 @@ class L10nFr extends L10n {
 
   @override
   String get addResultHint =>
-      'Prenez une photo ou choisissez un fichier : analyses, imagerie, comptes rendus. Tout reste sur ce téléphone.';
+      'Prenez une photo ou choisissez un fichier : analyses, imagerie, comptes rendus. Tout reste sur ce téléphone, sauf si vous le partagez ou approuvez la lecture dans le cloud.';
 
   @override
   String get addBrowseGuides => 'Parcourir les guides';
@@ -4421,7 +4434,7 @@ class L10nFr extends L10n {
 
   @override
   String get recDocPrivate =>
-      'Les documents et photos que vous ajoutez restent sur votre téléphone, chiffrés comme le reste de votre dossier, et ne voyagent que dans le fichier de sauvegarde que vous enregistrez.';
+      'Les documents et photos que vous ajoutez restent sur votre téléphone, chiffrés comme le reste de votre dossier. Ils ne le quittent que dans le fichier de sauvegarde que vous enregistrez, quand vous en partagez un, ou quand vous approuvez l\'envoi d\'une page à l\'IA cloud de Google pour la lire.';
 
   @override
   String get backupTooLarge =>
@@ -5238,9 +5251,6 @@ class L10nFr extends L10n {
   String get chatLogButton => 'Noter comment je me sens';
 
   @override
-  String get chatTryAsking => 'Ou essayez une question';
-
-  @override
   String get aiModeChipOff => 'IA désactivée';
 
   @override
@@ -5267,4 +5277,18 @@ class L10nFr extends L10n {
 
   @override
   String get settingsLicences => 'Licences open source';
+
+  @override
+  String get assistantOnDeviceNeedsUpdate =>
+      'Ce téléphone prend en charge Gemini Nano, mais le service d\'IA de Google (AICore) doit d\'abord être mis à jour depuis Google Play. En attendant, femio répond à partir de ses sources fiables, et Cloud boost peut les résumer.';
+
+  @override
+  String get askNanoNeedsUpdate =>
+      'Gemini Nano nécessite une mise à jour du service AICore de Google sur ce téléphone (Réglages → Assistant → Mettre à jour AICore). En attendant, femio affiche les sources fiables mot pour mot.';
+
+  @override
+  String get aicoreUpdateButton => 'Mettre à jour AICore';
+
+  @override
+  String get chatAskHint => 'Écrivez votre question de santé';
 }

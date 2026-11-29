@@ -28,6 +28,7 @@ import 'domain/medicines.dart';
 import 'data/notification_port.dart';
 import 'data/reminder_scheduler.dart';
 import 'data/safety_session.dart';
+import 'data/share_channel.dart' show bootClockMillis;
 import 'data/store.dart';
 import 'features/assistant/assistant_scope.dart';
 import 'features/home/home_shell.dart';
@@ -40,6 +41,7 @@ import 'domain/notification_kinds.dart';
 import 'domain/home_widget.dart';
 import 'domain/reminders.dart';
 import 'features/settings/corrupt_record_screen.dart';
+import 'features/settings/record_unavailable_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'theme/femio_theme.dart';
 
@@ -48,7 +50,7 @@ import 'theme/femio_theme.dart';
 const supportedLanguages = ['ar', 'en', 'fr', 'es'];
 
 /// What the controller knows about the record on disk.
-enum RecordState { loading, ready, corrupt }
+enum RecordState { loading, ready, corrupt, unavailable }
 
 /// Holds her record, the chosen language and the lock state. One object, listened
 /// to by the app, because v1 has a handful of screens and a state library would be weight.
@@ -137,6 +139,10 @@ class FemioController extends ChangeNotifier {
   String? _locale;
   DateTime? _backgroundedAt;
 
+  /// The boot clock when she left ([bootClockMillis]); the wall clock alone could be moved back
+  /// by hand to dodge the lock (audit 4c).
+  Future<int?>? _backgroundedBoot;
+
   /// The language she picked, else the phone's if Femio speaks it, else English.
   Locale locale(Locale? device) {
     final code = profile?.locale ?? _locale ?? device?.languageCode;
@@ -160,6 +166,9 @@ class FemioController extends ChangeNotifier {
         profile = null;
         this.quarantinedPath = quarantinedPath;
         state = RecordState.corrupt;
+      case Unavailable():
+        profile = null;
+        state = RecordState.unavailable;
     }
     aiLedger = await _ledgerStore.load();
     await _syncReminders(force: true);
@@ -493,14 +502,35 @@ class FemioController extends ChangeNotifier {
     if (!lockEnabled) return;
     if (lifecycle == AppLifecycleState.paused || lifecycle == AppLifecycleState.hidden) {
       _backgroundedAt ??= DateTime.now();
+      _backgroundedBoot ??= bootClockMillis();
     } else if (lifecycle == AppLifecycleState.resumed) {
       final away = _backgroundedAt;
+      final bootAway = _backgroundedBoot;
       _backgroundedAt = null;
-      if (away != null && DateTime.now().difference(away) >= relockAfter && !locked) {
-        locked = true;
-        notifyListeners();
+      _backgroundedBoot = null;
+      if (away == null || locked) return;
+      final wallGone = DateTime.now().difference(away);
+      // Either clock is enough to lock: the wall clock answers at once, a wall clock moved
+      // backwards locks too, and the boot clock catches a time moved by hand.
+      if (wallGone >= relockAfter || wallGone.isNegative) {
+        _relock();
+        return;
       }
+      if (bootAway != null) unawaited(_relockByBootClock(bootAway));
     }
+  }
+
+  void _relock() {
+    if (locked) return;
+    locked = true;
+    notifyListeners();
+  }
+
+  /// Locks when the boot clock says she was away [relockAfter] or longer.
+  Future<void> _relockByBootClock(Future<int?> bootAway) async {
+    final left = await bootAway;
+    final now = await bootClockMillis();
+    if (left != null && now != null && now - left >= relockAfter.inMilliseconds) _relock();
   }
 
   // ---- backup -------------------------------------------------------------------
@@ -583,6 +613,11 @@ class _FemioAppState extends State<FemioApp> with WidgetsBindingObserver {
     return true;
   }
 
+  // Built once: rebuilding both themes on every saved log made each tap redraw the whole app
+  // with new theme objects (audit 3b). The same objects let Flutter skip unchanged theme work.
+  static final ThemeData _light = FemioTheme.light();
+  static final ThemeData _dark = FemioTheme.dark();
+
   @override
   Widget build(BuildContext context) {
     final controller = widget.controller;
@@ -593,8 +628,8 @@ class _FemioAppState extends State<FemioApp> with WidgetsBindingObserver {
         return MaterialApp(
           title: 'femio',
           debugShowCheckedModeBanner: false,
-          theme: FemioTheme.light(),
-          darkTheme: FemioTheme.dark(),
+          theme: _light,
+          darkTheme: _dark,
           // Build 9: her choice in Settings → Appearance; the phone's setting by default.
           themeMode: switch (controller.profile?.settings.theme) {
             themeLight => ThemeMode.light,
@@ -638,6 +673,7 @@ class _FemioAppState extends State<FemioApp> with WidgetsBindingObserver {
           home: switch (controller) {
             FemioController(state: RecordState.loading) => const SizedBox.shrink(),
             FemioController(state: RecordState.corrupt) => CorruptRecordScreen(controller: controller),
+            FemioController(state: RecordState.unavailable) => RecordUnavailableScreen(controller: controller),
             FemioController(profile: null) => OnboardingFlow(controller: controller, today: widget.today),
             _ => HomeShell(controller: controller, today: widget.today),
           },

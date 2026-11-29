@@ -21,46 +21,70 @@ import '../../theme/spacing.dart';
 /// Asks for a passphrase (twice when [confirm]); null when she cancels. A new passphrase
 /// ([confirm]) needs [minNewPassphraseLength] characters; opening an existing file accepts
 /// the older, shorter floor so backups made before ADR-083 still open.
-Future<String?> askPassphrase(BuildContext context, {required String title, required bool confirm}) async {
-  final l = L10n.of(context);
-  final minLength = confirm ? minNewPassphraseLength : minPassphraseLength;
-  final first = TextEditingController();
-  final second = TextEditingController();
-  String? error;
-  return showDialog<String>(
-    context: context,
-    builder: (context) => StatefulBuilder(
-      builder: (context, setState) => AlertDialog(
-        title: Text(title),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l.backupPassphraseHint, style: Theme.of(context).textTheme.bodySmall),
-            TextField(controller: first, obscureText: true, autofocus: true, decoration: InputDecoration(labelText: l.backupPassphrase)),
-            if (confirm) TextField(controller: second, obscureText: true, decoration: InputDecoration(labelText: l.backupPassphraseAgain)),
-            if (error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(null), child: Text(l.back)),
-          FilledButton(
-            onPressed: () {
-              if (first.text.length < minLength) {
-                setState(() => error = l.backupPassphraseShort(minLength));
-                return;
-              }
-              if (confirm && first.text != second.text) {
-                setState(() => error = l.backupPassphraseMismatch);
-                return;
-              }
-              Navigator.of(context).pop(first.text);
-            },
-            child: Text(l.continueLabel),
-          ),
+Future<String?> askPassphrase(BuildContext context, {required String title, required bool confirm}) =>
+    showDialog<String>(context: context, builder: (_) => _PassphraseDialog(title: title, confirm: confirm));
+
+/// The passphrase dialog. A widget of its own so its two text fields are disposed when the
+/// dialog closes (audit 3a: they used to live on after every prompt).
+class _PassphraseDialog extends StatefulWidget {
+  const _PassphraseDialog({required this.title, required this.confirm});
+  final String title;
+  final bool confirm;
+
+  @override
+  State<_PassphraseDialog> createState() => _PassphraseDialogState();
+}
+
+class _PassphraseDialogState extends State<_PassphraseDialog> {
+  final _first = TextEditingController();
+  final _second = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _first.dispose();
+    _second.dispose();
+    super.dispose();
+  }
+
+  void _submit(L10n l) {
+    final minLength = widget.confirm ? minNewPassphraseLength : minPassphraseLength;
+    if (_first.text.length < minLength) {
+      setState(() => _error = l.backupPassphraseShort(minLength));
+      return;
+    }
+    if (widget.confirm && _first.text != _second.text) {
+      setState(() => _error = l.backupPassphraseMismatch);
+      return;
+    }
+    Navigator.of(context).pop(_first.text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(l.backupPassphraseHint, style: Theme.of(context).textTheme.bodySmall),
+          TextField(controller: _first, obscureText: true, autofocus: true, decoration: InputDecoration(labelText: l.backupPassphrase)),
+          if (widget.confirm)
+            TextField(controller: _second, obscureText: true, decoration: InputDecoration(labelText: l.backupPassphraseAgain)),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: space2),
+              child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ),
         ],
       ),
-    ),
-  );
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(null), child: Text(l.back)),
+        FilledButton(onPressed: () => _submit(l), child: Text(l.continueLabel)),
+      ],
+    );
+  }
 }
 
 /// Runs [work] (the passphrase key derivation and the sealing) behind a small modal

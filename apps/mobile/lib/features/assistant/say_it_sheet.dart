@@ -77,6 +77,10 @@ class _SayItSheetState extends State<SayItSheet> {
   /// Google's cloud AI read the note (ADR-089).
   bool _cloud = false;
 
+  /// True once she approved a cloud reading of this note, answered or not: her words may have
+  /// left the phone, so the footer must never say they did not (audit, build 10).
+  bool _sentToCloud = false;
+
   /// The day parts of the last note, as the rules split it: what cloud reading would send.
   List<({String date, String text})> _parts = const [];
 
@@ -152,7 +156,10 @@ class _SayItSheetState extends State<SayItSheet> {
     final consent = widget.controller.profile?.settings.cloud;
     if (approved == null || consent == null || !mounted) return;
     final gateway = AssistantScope.gatewayOf(context);
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _sentToCloud = true;
+    });
     var added = false;
     var answered = false;
     for (var i = 0; i < parts.length; i++) {
@@ -300,6 +307,8 @@ class _SayItSheetState extends State<SayItSheet> {
                   child: Text(
                     _cloud
                         ? l.cloudReadDone
+                        : _sentToCloud
+                        ? l.sayItCloudNoDraft
                         : _usedModel
                         ? '${l.assistantPrivateNote} ${l.assistantModelNote}'
                         : _ranModel

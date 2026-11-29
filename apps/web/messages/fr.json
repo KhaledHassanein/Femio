@@ -1198,7 +1198,7 @@
           },
           {
             "lead": "Combien de temps elles sont conservées.",
-            "body": "femio n’a pas de serveur et n’en conserve rien. Selon les conditions payantes que nous utilisons, Google ne s’en sert pas pour améliorer ses produits. Google les conserve jusqu’à 55 jours pour détecter les abus, et des personnes chez Google peuvent examiner le contenu que ses systèmes signalent comme abusif. Nous laissons désactivée la journalisation facultative des requêtes de Google."
+            "body": "femio n’a pas de serveur et n’en conserve rien. Selon les conditions payantes que nous utilisons, Google ne s’en sert pas pour améliorer ses produits. Google les enregistre pendant une durée limitée, uniquement pour détecter et prévenir les abus et pour ses obligations légales, et des personnes chez Google peuvent examiner le contenu que ses systèmes signalent comme abusif. Pour faire fonctionner le service, Google enregistre aussi des détails techniques d’utilisation, comme la taille de la demande, les erreurs et des identifiants de l’appareil ou de l’application. Nous laissons désactivée la journalisation facultative des requêtes de Google."
           },
           {
             "lead": "Votre trace de consentement.",
@@ -1206,7 +1206,7 @@
           },
           {
             "lead": "Le désactiver.",
-            "body": "D’un seul geste, sur l’écran Cloud boost ou dans Réglages, Assistant. Plus rien de nouveau n’est alors envoyé. Rien de ce qui a été envoyé ne porte votre nom ni un compte, donc ni nous ni Google ne pouvons retrouver vos demandes passées pour les supprimer ; Google les supprime sous 55 jours."
+            "body": "D’un seul geste, sur l’écran Cloud boost ou dans Réglages, Assistant. Plus rien de nouveau n’est alors envoyé. Rien de ce qui a été envoyé ne porte votre nom ni un compte, donc ni nous ni Google ne pouvons retrouver vos demandes passées pour les supprimer ; Google les supprime après une durée limitée."
           }
         ]
       },
@@ -1315,7 +1315,7 @@
       },
       {
         "heading": "Qui les reçoit",
-        "body": "Cloud boost : Google LLC, via Firebase AI Logic (Gemini Developer API, offre payante), en tant que notre sous-traitant, seulement après votre consentement et seulement pour les usages que vous avez cochés. Contact de Google pour la confidentialité : policies.google.com/privacy. Aucune société affiliée ne les reçoit. Nous ne les vendons pas, et nous ne les partageons ni avec des annonceurs, ni avec des courtiers en données, ni avec des sociétés d’analyse. Les demandes envoyées à Google ne portent ni nom ni compte, donc une demande de suppression ne peut pas leur être associée ; Google les supprime sous 55 jours. Par ailleurs, chaque fois que l’application utilise le logiciel d’IA de Google, même sans Cloud boost, ce logiciel peut envoyer à Google des données techniques d’utilisation (détails de l’appareil et de l’application, un identifiant de cette installation, erreurs et durées) ; femio n’y ajoute aucune de vos données de santé. Quand vous partagez ou exportez vous-même un fichier, comme un document, votre résumé de consultation, un tableur de vos saisies ou un signalement sur une réponse de l’IA, il va vers l’application ou l’endroit que vous choisissez ; femio ne l’envoie pas."
+        "body": "Cloud boost : Google LLC, via Firebase AI Logic (Gemini Developer API, offre payante), en tant que notre sous-traitant, seulement après votre consentement et seulement pour les usages que vous avez cochés. Contact de Google pour la confidentialité : policies.google.com/privacy. Aucune société affiliée ne les reçoit. Nous ne les vendons pas, et nous ne les partageons ni avec des annonceurs, ni avec des courtiers en données, ni avec des sociétés d’analyse. Les demandes envoyées à Google ne portent ni nom ni compte, donc une demande de suppression ne peut pas leur être associée ; Google les supprime après une durée limitée. Par ailleurs, chaque fois que l’application utilise le logiciel d’IA de Google, même sans Cloud boost, ce logiciel peut envoyer à Google des données techniques d’utilisation (détails de l’appareil et de l’application, un identifiant de cette installation, erreurs et durées) ; femio n’y ajoute aucune de vos données de santé. Quand vous partagez ou exportez vous-même un fichier, comme un document, votre résumé de consultation, un tableur de vos saisies ou un signalement sur une réponse de l’IA, il va vers l’application ou l’endroit que vous choisissez ; femio ne l’envoie pas."
       },
       {
         "heading": "Votre consentement",

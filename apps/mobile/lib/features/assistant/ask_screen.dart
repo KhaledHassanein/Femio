@@ -25,9 +25,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app.dart';
-import '../../data/assistant_channel.dart' show AssistantStatus, OnDeviceModel;
+import '../../data/assistant_channel.dart' show AssistantStatus, MethodChannelAssistant, OnDeviceModel;
 import '../../data/assistant_gateway.dart';
-import '../../data/guide_text.dart';
 import '../../data/library.dart';
 import '../../data/profile.dart';
 import '../../data/record_documents.dart';
@@ -51,7 +50,6 @@ import 'ask_turn.dart';
 import 'assistant_scope.dart';
 import 'attachment_reading.dart';
 import 'say_it_sheet.dart';
-import 'stage_hints.dart';
 
 enum _Stage { asking, confirming, working }
 
@@ -87,9 +85,16 @@ Future<RegistryAnswer> _registryOffMain(String q, SourceRegistry registry, Strin
 
 Future<List<GuideHit>> _guidesOffMain(String q, List<GuideText> texts) => _searchOffMain(() => searchGuides(q, texts));
 
-/// The plain text of the guides per language, kept for the app run (see `_related`).
-final _guideTexts = <String, List<GuideText>>{};
-final _guideTextsFrom = <String, List<Article>>{};
+/// Build 10 (owner: "never over 2 seconds"): the most the related guides may add to an answer;
+/// past it the answer shows without them.
+const _guidesBudget = Duration(milliseconds: 900);
+
+/// The most the on-phone translation of a question may take before the search goes on without it.
+const _translateBudget = Duration(milliseconds: 800);
+
+/// Writes one timing line to the log ("femio-perf ask ..."): stage names and milliseconds only,
+/// never her words, so a slow phone can be measured.
+void _perf(String line) => debugPrint('femio-perf ask $line');
 
 /// Wraps [s] in a left-to-right isolate (U+2066 … U+2069) so Arabic text around it does not
 /// reorder its digits and dots.
@@ -213,11 +218,15 @@ class _AskScreenState extends State<AskScreen> {
       }
       setState(() => _thinking = l.askSearching);
     }
-    turn.guides = await _related(search, lang);
+    // One pass: the trusted sources and the related guides are searched at the same time.
+    final clock = Stopwatch()..start();
     final registry = widget.registry ?? await loadTrustedRegistry();
     _registryVersion = registry.version;
     final goal = profile?.goal.name;
-    var found = await _registryOffMain(search, registry, goal, lang);
+    final both = await (_registryOffMain(search, registry, goal, lang), _related(search, lang)).wait;
+    var found = both.$1;
+    turn.guides = both.$2;
+    _perf('search ${clock.elapsedMilliseconds}ms'); 
     if (found.notCovered && previous != null && previous.signal == SafetySignal.none) {
       // A follow-up ("and in pregnancy?") is read with the question before it.
       final joined = await _registryOffMain('${previous.question} $search', registry, goal, lang);
@@ -225,22 +234,27 @@ class _AskScreenState extends State<AskScreen> {
     }
     if (found.notCovered) {
       // The passages are in English: her words, translated on the phone, may find them.
-      final english = await gateway.questionInEnglish(search, lang);
+      final english = await gateway.questionInEnglish(search, lang).timeout(_translateBudget, onTimeout: () => null);
       if (english != null) found = await _registryOffMain(english, registry, goal, lang);
     }
     turn.found = found;
     if (found.notCovered) return _finish(turn);
     final status = await gateway.status();
+    _perf('ready ${clock.elapsedMilliseconds}ms');
     if (status.canRunPrivate) {
       // Her own words may be read here: ONLY_ON_DEVICE, nothing leaves the phone.
       final parsed = (await gateway.answerOnPhone(search, found.passages, lang)).value;
       turn
         ..summary = parsed
-        ..origin = parsed == null ? AnswerOrigin.verbatim : AnswerOrigin.onPhone;
+        ..origin = parsed == null ? AnswerOrigin.verbatim : AnswerOrigin.onPhone
+        ..nano4 = parsed != null && MethodChannelAssistant.lastOnDeviceModel == 'preview';
       return _finish(turn);
     }
     final boost = profile?.settings.cloud.allows(CloudPurpose.questions) ?? false;
-    final safe = toCloudSafe(search);
+    // Only her own typed words may go to Cloud boost. The test and medicine names read from an
+    // attached report help the search on this phone but never join the cloud question, which
+    // promises "nothing from your log" (audit, build 10).
+    final safe = toCloudSafe(attachment == null ? search : typed);
     final paused = gateway.cloudPaused;
     if (!mounted) return;
     if (boost && status.canRunHybrid && safe != null && paused == null) {
@@ -302,7 +316,8 @@ class _AskScreenState extends State<AskScreen> {
     final parsed = result.value;
     turn
       ..summary = parsed
-      ..origin = parsed == null ? AnswerOrigin.verbatim : (result.ranOn == RanOn.cloud ? AnswerOrigin.cloud : AnswerOrigin.onPhone);
+      ..origin = parsed == null ? AnswerOrigin.verbatim : (result.ranOn == RanOn.cloud ? AnswerOrigin.cloud : AnswerOrigin.onPhone)
+      ..nano4 = parsed != null && result.ranOn != RanOn.cloud && MethodChannelAssistant.lastOnDeviceModel == 'preview';
     if (parsed == null) {
       final why = gateway.lastCloudFailure;
       turn.note = why == null || why == 'other' || why == 'empty' ? l.askModelFellBack : l.askCloudUnavailable(l.cloudCheckFailed(why));
@@ -319,6 +334,7 @@ class _AskScreenState extends State<AskScreen> {
     if (!aiOn) return l.askAiOffNote;
     return switch (status.onDevice) {
       OnDeviceModel.downloadable || OnDeviceModel.downloading => l.askNanoNotReady,
+      OnDeviceModel.needsUpdate => l.askNanoNeedsUpdate,
       _ => l.askNoAiHere,
     };
   }
@@ -337,18 +353,16 @@ class _AskScreenState extends State<AskScreen> {
     await _ask();
   }
 
+  /// The guides related to [q] in her language. Parsing and plain text are ready from app
+  /// start (HomeShell warms the library); past [_guidesBudget] the answer goes on without them.
   Future<List<GuideHit>> _related(String q, String lang) async {
     final library = widget.library;
     if (library == null) return const [];
     try {
       final articles = await library.articles(lang);
       _articles = {for (final a in articles) a.slug: a};
-      // Walking 100 guide trees is slow; do it once per language and list (build 9).
-      final texts = _guideTexts[lang] != null && identical(_guideTextsFrom[lang], articles)
-          ? _guideTexts[lang]!
-          : (_guideTexts[lang] = [for (final a in articles) guideTextOf(a)]);
-      _guideTextsFrom[lang] = articles;
-      return await _guidesOffMain(q, texts);
+      final texts = await library.guideTexts(lang);
+      return await _guidesOffMain(q, texts).timeout(_guidesBudget, onTimeout: () => const []);
     } on Object {
       return const [];
     }
@@ -356,6 +370,16 @@ class _AskScreenState extends State<AskScreen> {
 
   /// Adds a report, prescription or result from her gallery, camera or files. It is kept in My
   /// documents on the phone and waits in the box until she sends her question.
+  /// Removes the picked file before she sends it. Picking had already saved it to My
+  /// documents, so "Remove" deletes that copy too: she removed it, so it is not kept
+  /// (audit, build 10).
+  Future<void> _removePending() async {
+    final pending = _pending;
+    if (pending == null) return;
+    setState(() => _pending = null);
+    await widget.controller.documents.delete(pending.documentId);
+  }
+
   Future<void> _attach() async {
     final l = L10n.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -464,19 +488,20 @@ class _AskScreenState extends State<AskScreen> {
         padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: ChatComposer(
           text: _question,
-          hint: _turns.isEmpty ? askHintFor(l, hintStage(_profile)) : l.chatFollowUpHint,
+          hint: _turns.isEmpty ? l.chatAskHint : l.chatFollowUpHint,
           enabled: _canAsk,
           onSend: _ask,
           onAttach: _attach,
           pending: _pending,
-          onRemovePending: () => setState(() => _pending = null),
+          onRemovePending: _removePending,
         ),
       ),
     );
   }
 
-  /// Before her first question: what Ask femio does, two clear buttons (upload a report,
-  /// log how she feels) and one suggested question that asks itself when tapped.
+  /// Before her first question: what Ask femio does and two clear buttons (upload a report,
+  /// log how she feels). No sample question: femio is a working product, not a demo (owner
+  /// 2026-11-29).
   List<Widget> _emptyState(L10n l, TextTheme t) => [
         Text(l.askIntro, style: t.bodyMedium),
         const SizedBox(height: space5),
@@ -490,20 +515,6 @@ class _AskScreenState extends State<AskScreen> {
           onPressed: _canAsk ? () => showSayItSheet(context, controller: widget.controller, date: _today()) : null,
           icon: const Icon(Icons.edit_note_rounded),
           label: Text(l.chatLogButton),
-        ),
-        const SizedBox(height: space6),
-        Text(l.chatTryAsking, style: t.titleSmall),
-        const SizedBox(height: space2),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: ActionChip(
-            avatar: const Icon(Icons.chat_bubble_outline_rounded),
-            label: Text(askStarterFor(l, hintStage(_profile))),
-            onPressed: () {
-              _question.text = askStarterFor(l, hintStage(_profile));
-              _ask();
-            },
-          ),
         ),
       ];
 

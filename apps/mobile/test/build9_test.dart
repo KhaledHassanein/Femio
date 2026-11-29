@@ -31,9 +31,17 @@ void main() {
       });
       final both = await Future.wait([library.articles('ar'), library.articles('ar'), library.articles('ar')]);
       expect(both.every((l) => l.length == 1), isTrue);
-      expect(reads, ['assets/content/ar.json', 'assets/content/en.json'], reason: 'hers and the English fallback, once each');
+      // Build 10: her language only; English is read only when her file is missing or empty.
+      expect(reads, ['assets/content/ar.json'], reason: 'one read for three callers');
       await library.articles('ar');
-      expect(reads.length, 2, reason: 'a later call is served from the cache');
+      expect(reads.length, 1, reason: 'a later call is served from the cache');
+    });
+
+    test('English is used only when her language has no file', () async {
+      final library = Library(load: (path) async => path.endsWith('en.json') ? one : throw StateError('missing'));
+      final list = await library.articles('ar');
+      expect(list.single.locale, 'en');
+      expect((await library.guideTexts('ar')).single.slug, 'a', reason: 'the plain text comes with the guides');
     });
 
     test('parseArticles reads the build script\'s list', () {

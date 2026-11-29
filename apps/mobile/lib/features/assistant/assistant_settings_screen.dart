@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 
 import '../../app.dart';
 import '../../data/assistant_channel.dart';
+import '../../data/share_channel.dart';
 import '../../domain/assistant/cloud_consent.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
@@ -121,18 +122,18 @@ class _AssistantSettingsScreenState extends State<AssistantSettingsScreen> {
                       l.assistantOnDeviceDownloadable,
                     OnDeviceModel.downloading => l.assistantOnDeviceDownloading,
                     OnDeviceModel.unavailable => l.assistantOnDeviceUnavailable,
+                    OnDeviceModel.needsUpdate => l.assistantOnDeviceNeedsUpdate,
                   }),
-                  trailing: onDevice == OnDeviceModel.downloadable
-                      ? FilledButton(
-                          onPressed: _download,
-                          child: Text(l.assistantDownload),
-                        )
-                      : null,
+                  trailing: switch (onDevice) {
+                    OnDeviceModel.downloadable => FilledButton(onPressed: _download, child: Text(l.assistantDownload)),
+                    OnDeviceModel.needsUpdate => FilledButton(onPressed: openAicoreInPlay, child: Text(l.aicoreUpdateButton)),
+                    _ => null,
+                  },
                 ),
                 // Owner 2026-11-28: a phone without Gemini Nano is offered Cloud boost here, one tap
-                // from the AI choices, unless it is already on.
-                if (onDevice == OnDeviceModel.unavailable &&
-                    !(widget.controller.profile?.settings.cloud.allows(CloudPurpose.questions) ?? false))
+                // from the AI choices, unless any Cloud boost use is already on (audit, build 10).
+                if ((onDevice == OnDeviceModel.unavailable || onDevice == OnDeviceModel.needsUpdate) &&
+                    !CloudPurpose.values.any((p) => widget.controller.profile?.settings.cloud.allows(p) ?? false))
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: OutlinedButton.icon(

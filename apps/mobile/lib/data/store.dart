@@ -39,6 +39,13 @@ class Corrupt extends LoadOutcome {
   final String quarantinedPath;
 }
 
+/// The record file exists but the phone would not hand over its key, or the file could not
+/// be read, right now (a Keystore or storage hiccup). Nothing was moved or changed; trying
+/// again later usually works (audit 4b, build 10).
+class Unavailable extends LoadOutcome {
+  const Unavailable();
+}
+
 /// Where her record lives. An interface so the app, the tests and a future sync
 /// implementation share the same contract.
 abstract class FemioStore {
@@ -90,6 +97,26 @@ class EncryptedFileStore implements FemioStore {
 
   Future<List<int>> _key() => recordKey(_vault);
 
+  /// How many times [load] asks the vault for the key before calling it unavailable.
+  static const keyReadAttempts = 3;
+
+  /// The pause between those attempts.
+  static const keyRetryPause = Duration(milliseconds: 300);
+
+  /// The stored key without creating one: null when there is none. Throws when the vault
+  /// keeps failing, after [keyReadAttempts] tries.
+  Future<List<int>?> _storedKey() async {
+    for (var attempt = 1; ; attempt++) {
+      try {
+        final stored = await _vault.read(recordKeyName);
+        return stored == null ? null : base64Decode(stored);
+      } on Object {
+        if (attempt >= keyReadAttempts) rethrow;
+        await Future<void>.delayed(keyRetryPause);
+      }
+    }
+  }
+
   @override
   Future<LoadOutcome> load() async {
     final file = await _file();
@@ -98,8 +125,21 @@ class EncryptedFileStore implements FemioStore {
       if (migrated != null) return Loaded(migrated);
       return const Empty();
     }
+    // A key or file that cannot be read RIGHT NOW is not a damaged record: she must never be
+    // told to start over because the Keystore hiccupped. Only a file that was read and does
+    // not open with the stored key is set aside.
+    final List<int>? key;
+    final List<int> bytes;
     try {
-      final clear = await envelope.open(await _key(), await file.readAsBytes());
+      key = await _storedKey();
+      bytes = await file.readAsBytes();
+    } on Object {
+      return const Unavailable();
+    }
+    try {
+      // No stored key at all: the file was sealed under a key this phone no longer has.
+      if (key == null) throw const FormatException('no record key on this phone');
+      final clear = await envelope.open(key, bytes);
       final json = jsonDecode(utf8.decode(clear)) as Map<String, Object?>;
       return Loaded(Profile.fromJson(migrateRecord(json)));
     } catch (_) {

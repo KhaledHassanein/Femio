@@ -125,6 +125,21 @@ void main() {
       expect(outcome, isA<Corrupt>());
     });
 
+    test('a Keystore that fails to answer leaves her record untouched (audit 4b)', () async {
+      await EncryptedFileStore(vault: vault, directory: dir).save(_sample());
+      final file = File('${dir.path}/$recordFileName');
+      final failing = _FlakyVault(vault, failures: 99);
+      expect(await EncryptedFileStore(vault: failing, directory: dir).load(), isA<Unavailable>());
+      expect(await file.exists(), isTrue, reason: 'never renamed aside');
+      expect(failing.reads, EncryptedFileStore.keyReadAttempts, reason: 'asked a few times, then gave up');
+      expect(await EncryptedFileStore(vault: vault, directory: dir).load(), isA<Loaded>(), reason: 'a later try opens it');
+    });
+
+    test('a Keystore hiccup that clears on a retry still opens the record', () async {
+      await EncryptedFileStore(vault: vault, directory: dir).save(_sample());
+      expect(await EncryptedFileStore(vault: _FlakyVault(vault, failures: 1), directory: dir).load(), isA<Loaded>());
+    });
+
     test('serialises saves: the last call wins and nothing interleaves', () async {
       final store = EncryptedFileStore(vault: vault, directory: dir);
       final futures = [for (var i = 0; i < 5; i += 1) store.save(_sample().copyWith(periodStarts: ['2026-01-0${i + 1}']))];
@@ -178,4 +193,25 @@ void main() {
       expect(profile.toJson()['v'], schemaVersion);
     });
   });
+}
+
+/// Throws on the first [failures] reads, then answers from [inner].
+class _FlakyVault implements KeyVault {
+  _FlakyVault(this.inner, {required this.failures});
+  final KeyVault inner;
+  int failures;
+  int reads = 0;
+
+  @override
+  Future<String?> read(String key) async {
+    reads++;
+    if (failures-- > 0) throw StateError('keystore busy');
+    return inner.read(key);
+  }
+
+  @override
+  Future<void> write(String key, String value) => inner.write(key, value);
+
+  @override
+  Future<void> delete(String key) => inner.delete(key);
 }

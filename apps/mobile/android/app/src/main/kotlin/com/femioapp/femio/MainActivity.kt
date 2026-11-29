@@ -9,6 +9,7 @@
 package com.femioapp.femio
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import com.femioapp.femio.assistant.FemioAssistant
@@ -29,6 +30,7 @@ class MainActivity : FlutterActivity() {
     private var secure: SecureScreenChannel? = null
     private var speech: SpeechChannel? = null
     private var translate: TranslateChannel? = null
+    private var share: MethodChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Before the first frame: with a PIN set, not even the launch picture may be captured
@@ -44,6 +46,20 @@ class MainActivity : FlutterActivity() {
         files?.clearStaleShares()
     }
 
+    /** Opens AICore's page in Google Play (the web page if Play is missing); false if neither opens. */
+    private fun openAicoreStore(): Boolean {
+        val id = com.femioapp.femio.assistant.AICORE_PACKAGE
+        for (uri in listOf("market://details?id=$id", "https://play.google.com/store/apps/details?id=$id")) {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
+                return true
+            } catch (_: Exception) {
+                // try the next address
+            }
+        }
+        return false
+    }
+
     /** The installed version as "1.0.0 (9)": the version name, then the version code Play shows. */
     @Suppress("DEPRECATION")
     private fun versionLabel(): String {
@@ -55,9 +71,14 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         assistant = FemioAssistant(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "femio/share").setMethodCallHandler { call, result ->
+        share = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "femio/share")
+        share?.setMethodCallHandler { call, result ->
             // Settings → About shows the installed version; it is read here, not from a plugin.
             if (call.method == "version") return@setMethodCallHandler result.success(versionLabel())
+            // Build 10: the auto-lock's clock, which counts deep sleep and ignores a changed time.
+            if (call.method == "bootClock") return@setMethodCallHandler result.success(android.os.SystemClock.elapsedRealtime())
+            // Build 10: AICore's Play page, so a phone with the stub can get Gemini Nano.
+            if (call.method == "aicoreStore") return@setMethodCallHandler result.success(openAicoreStore())
             if (call.method != "text") return@setMethodCallHandler result.notImplemented()
             val text = call.argument<String>("text")
             if (text.isNullOrEmpty()) return@setMethodCallHandler result.error("no_text", null, null)
@@ -67,8 +88,13 @@ class MainActivity : FlutterActivity() {
                 call.argument<String>("subject")?.let { putExtra(Intent.EXTRA_SUBJECT, it) }
                 call.argument<String>("to")?.let { putExtra(Intent.EXTRA_EMAIL, arrayOf(it)) }
             }
-            startActivity(Intent.createChooser(send, null))
-            result.success(true)
+            val opened = try {
+                startActivity(Intent.createChooser(send, null))
+                true
+            } catch (_: Exception) {
+                false
+            }
+            result.success(opened)
         }
         widget = HomeWidgetChannel(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         files = FilesChannel(applicationContext, flutterEngine.dartExecutor.binaryMessenger) { startActivity(it) }
@@ -86,6 +112,8 @@ class MainActivity : FlutterActivity() {
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         assistant?.dispose()
         assistant = null
+        share?.setMethodCallHandler(null)
+        share = null
         widget?.dispose()
         widget = null
         files?.dispose()

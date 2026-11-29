@@ -42,6 +42,7 @@ const ALLOWED = {
     "recKindDocument", "recKindNote", "recFormKind", "logNoteSection", "csvColumnDate",
     "recDocsCount", // R11.2: "document(s)" is the French word too
     "draftFieldDose", // ADR-087: "Dose" is the French word too
+    "settingsVersion", // build 9: "Version {version}" is the French wording too
   ],
   es: ["logIrritable", "weightUnitKg", "weightUnitLb", "enterPin", "helpNowCountry_kuwait", "recDocSizeMb", "recDocSizeKb"], // R11.2: MB and KB are the Spanish units too
 };

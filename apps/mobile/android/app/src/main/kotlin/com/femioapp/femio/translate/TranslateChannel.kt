@@ -22,6 +22,7 @@ import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
@@ -71,9 +72,11 @@ class TranslateChannel(messenger: BinaryMessenger) {
         }
     }
 
-    /** Stops answering calls; called when the Flutter engine goes away. */
+    /** Stops answering calls and cancels downloads still running; called when the Flutter
+     *  engine goes away. */
     fun dispose() {
         channel.setMethodCallHandler(null)
+        scope.cancel()
     }
 
     private fun model(lang: String) = TranslateRemoteModel.Builder(lang).build()

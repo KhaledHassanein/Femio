@@ -107,6 +107,8 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- Build 10: read AICore's version, to tell "needs an update" from "no Gemini Nano". -->
+        <package android:name="com.google.android.aicore"/>
         <!-- Lets the on-device speech recognizer service be found (Android 11+ package visibility). -->
         <intent>
             <action android:name="android.speech.RecognitionService"/>

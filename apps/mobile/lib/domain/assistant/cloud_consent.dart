@@ -33,8 +33,11 @@ import 'package:cryptography/dart.dart';
 /// what the code does: numbers, e-mail addresses and links are removed, and she sees and edits
 /// the exact text before anything is sent. 3 (2026-11-27) is the one AI wizard: the same
 /// facts, plus the statements she ticks (wellness not diagnosis, privacy notice read) and the
-/// AI on this phone recorded in the same receipt.
-const cloudConsentVersion = 3;
+/// AI on this phone recorded in the same receipt. 4 (2026-11-29) says Google logs what is sent
+/// for a limited time and records technical usage details (Gemini API paid terms, read
+/// 2026-11-29), and offers cloud reading when the AI on this phone "isn't ready" rather than
+/// claiming the phone has none.
+const cloudConsentVersion = 4;
 
 /// How many receipts are kept; older ones drop off (her record stays small). The first kept
 /// receipt still names the seal of the one before it, so the chain stays checkable.

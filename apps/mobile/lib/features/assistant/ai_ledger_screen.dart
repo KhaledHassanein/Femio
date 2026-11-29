@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../app.dart';
+import '../../data/assistant_channel.dart' show cloudCheckPrompt;
 import '../../domain/assistant/ai_ledger.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
@@ -106,7 +107,7 @@ class _EntryCard extends StatelessWidget {
                 children: [
                   Icon(entry.cloud ? Icons.cloud_outlined : Icons.smartphone_rounded, color: p.primary),
                   const SizedBox(width: space2),
-                  Expanded(child: Text(aiUseName(l, entry.use), style: t.titleSmall)),
+                  Expanded(child: Text(entry.sent == cloudCheckPrompt ? l.aiUseCloudCheck : aiUseName(l, entry.use), style: t.titleSmall)),
                 ],
               ),
               const SizedBox(height: space1h),

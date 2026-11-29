@@ -25,6 +25,17 @@ import { join } from "node:path";
 
 const ROOTS = ["apps/web/src/components/charts", "apps/web/src/lib/charts"];
 
+/** The app's Flutter charts (audit 2026-11-29: the guard scanned no app file at all). Their
+ *  colours must come from the palette (`context.palette`), never a literal. */
+const DART_FILES = [
+  "apps/mobile/lib/widgets/readings_chart.dart",
+  "apps/mobile/lib/widgets/bbt_chart.dart",
+  "apps/mobile/lib/features/record/charts_screen.dart",
+];
+
+/** A Dart colour literal: `Color(0x…)`, `Color.fromARGB(…)` or a named `Colors.` swatch. */
+const DART_LITERAL = /\bColor\(0x|\bColor\.from(?:ARGB|RGBO)\(|\bColors\.(?!transparent\b)\w+/g;
+
 /** Hex, rgb()/rgba(), hsl()/hsla(), and named colours used as a paint value. */
 const LITERAL = /#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/gi;
 const NAMED_PAINT =
@@ -72,6 +83,24 @@ for (const root of ROOTS) {
   }
 }
 
+let dartScanned = 0;
+for (const file of DART_FILES) {
+  let src;
+  try {
+    src = readFileSync(file, "utf8");
+  } catch {
+    problems.push({ file, line: 0, found: "missing", text: "listed chart file not found; update DART_FILES" });
+    continue;
+  }
+  dartScanned += 1;
+  src.split(/\r?\n/).forEach((line, i) => {
+    if (/^\s*(\/\/|\*)/.test(line)) return;
+    DART_LITERAL.lastIndex = 0;
+    const hit = DART_LITERAL.exec(line);
+    if (hit) problems.push({ file, line: i + 1, found: hit[0], text: line.trim() });
+  });
+}
+
 if (problems.length > 0) {
   console.error(`✗ Chart-colour guard: ${problems.length} colour literal(s) in chart code.\n`);
   for (const p of problems) {
@@ -86,5 +115,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-const scanned = ROOTS.flatMap((r) => walk(r)).length;
+const scanned = ROOTS.flatMap((r) => walk(r)).length + dartScanned;
 console.log(`✓ Chart-colour guard: ${scanned} chart file(s) scanned, every colour comes from a token.`);

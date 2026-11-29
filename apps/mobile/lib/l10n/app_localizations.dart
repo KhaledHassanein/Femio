@@ -2057,6 +2057,24 @@ abstract class L10n {
   /// **'I understand that this erases my records from this phone for good. femio keeps no copy anywhere, so they cannot be recovered.'**
   String get deleteConfirmAck;
 
+  /// No description provided for @recordUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are safe'**
+  String get recordUnavailableTitle;
+
+  /// Shown when the Android Keystore did not return the record key at start; the record file was left untouched.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone did not open its secure key just now. Nothing was changed or deleted. Try again in a moment; restarting the phone also helps.'**
+  String get recordUnavailableBody;
+
+  /// No description provided for @recordUnavailableRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get recordUnavailableRetry;
+
   /// No description provided for @corruptTitle.
   ///
   /// In en, this message translates to:
@@ -2783,6 +2801,12 @@ abstract class L10n {
   /// **'This runs on your phone. femio does not send your words anywhere.'**
   String get assistantPrivateNote;
 
+  /// Say it footer after she approved a cloud reading that returned no draft: her words may have been sent.
+  ///
+  /// In en, this message translates to:
+  /// **'You approved sending this note to Google\'s cloud AI, but no draft came back. Nothing is saved until you tap Save.'**
+  String get sayItCloudNoDraft;
+
   /// No description provided for @assistantModelNote.
   ///
   /// In en, this message translates to:
@@ -3212,7 +3236,7 @@ abstract class L10n {
   /// No description provided for @askBoostConfirm.
   ///
   /// In en, this message translates to:
-  /// **'This phone has no on-phone AI. With Cloud boost, Google\'s cloud AI can summarise these public sources for you. Check the question first.'**
+  /// **'The AI on this phone isn\'t ready to use. With Cloud boost, Google\'s cloud AI can summarise these public sources for you. Check the question first.'**
   String get askBoostConfirm;
 
   /// No description provided for @askReadSourcesInstead.
@@ -3503,12 +3527,6 @@ abstract class L10n {
   /// **'Cloud boost'**
   String get assistantCloudTitle;
 
-  /// No description provided for @assistantCloudOn.
-  ///
-  /// In en, this message translates to:
-  /// **'On. Used for general questions on phones without built-in AI.'**
-  String get assistantCloudOn;
-
   /// No description provided for @assistantCloudOff.
   ///
   /// In en, this message translates to:
@@ -3716,7 +3734,7 @@ abstract class L10n {
   /// No description provided for @aiRecordIntro.
   ///
   /// In en, this message translates to:
-  /// **'Each time you change femio\'s AI or Cloud boost, femio keeps a receipt here: what you chose, the statements you ticked, when, and the version and language of the text you read. Receipts stay on this phone and travel inside your encrypted backup. Each one is sealed with a code that changes if the receipt is edited.'**
+  /// **'Each time you change femio\'s AI or Cloud boost, femio keeps a receipt here: what you chose, the statements you ticked, when, and the version and language of the text you read. Receipts stay on this phone and travel inside your encrypted backup. Each one carries a check code, so a change made by accident shows.'**
   String get aiRecordIntro;
 
   /// No description provided for @aiRecordIntact.
@@ -3848,7 +3866,7 @@ abstract class L10n {
   /// Consent box for the cloud reading purpose (ADR-089).
   ///
   /// In en, this message translates to:
-  /// **'I agree that, because this phone has no on-phone AI, femio may send a report, my words after a visit or a Say it note to Google\'s cloud AI to turn into a draft I check. femio shows me exactly what will be sent each time and sends it only when I tap Send.'**
+  /// **'I agree that, when the AI on this phone isn\'t ready, femio may send a report, my words after a visit or a Say it note to Google\'s cloud AI to turn into a draft I check. femio shows me exactly what will be sent each time and sends it only when I tap Send.'**
   String get boostAgreeRecords;
 
   /// Title of the preview sheet before a report or her words go to the cloud.
@@ -3860,7 +3878,7 @@ abstract class L10n {
   /// Preview sheet: why the cloud is used and that she checks a draft.
   ///
   /// In en, this message translates to:
-  /// **'This phone has no on-phone AI. Google\'s cloud AI reads it and femio shows you a draft to check. Nothing is added to your record until you save it.'**
+  /// **'The AI on this phone isn\'t ready to use. Google\'s cloud AI reads it and femio shows you a draft to check. Nothing is added to your record until you save it.'**
   String get cloudReadWhy;
 
   /// Preview sheet: what is sent for a report.
@@ -3878,7 +3896,7 @@ abstract class L10n {
   /// Preview sheet: who receives it and how long it is kept.
   ///
   /// In en, this message translates to:
-  /// **'Sent through Firebase AI Logic (Gemini Developer API, paid tier). Google keeps it for up to 55 days to detect misuse and does not use it to improve its products. femio has no server and keeps none of it.'**
+  /// **'Sent through Firebase AI Logic (Google\'s paid Gemini Developer API). Google\'s paid terms say it does not use what is sent to improve its products; Google logs it for a limited time to detect misuse and records technical usage details to run the service. femio has no server and keeps none of it.'**
   String get cloudReadWho;
 
   /// Preview sheet: send button.
@@ -3902,7 +3920,7 @@ abstract class L10n {
   /// Dialog body offering to turn on cloud reading.
   ///
   /// In en, this message translates to:
-  /// **'This phone has no on-phone AI (Gemini Nano). Turn on cloud reading in Cloud boost and Google\'s cloud AI can read it for you. You\'ll see exactly what would be sent each time, and nothing goes until you tap Send.'**
+  /// **'The AI on this phone (Gemini Nano) isn\'t ready to use. Turn on cloud reading in Cloud boost and Google\'s cloud AI can read it for you. You\'ll see exactly what would be sent each time, and nothing goes until you tap Send.'**
   String get cloudReadOfferBody;
 
   /// Button that opens the AI wizard at Cloud boost.
@@ -4118,7 +4136,7 @@ abstract class L10n {
   /// No description provided for @boostKept.
   ///
   /// In en, this message translates to:
-  /// **'femio has no server and keeps none of it. Under the paid terms femio uses, Google does not use it to improve its products. Google keeps it for up to 55 days to detect misuse, and people at Google may review content that its systems flag as misuse.'**
+  /// **'femio has no server and keeps none of it. femio uses Google\'s paid Gemini API; Google\'s terms for paid use say it does not use what is sent to improve its products. Google logs it for a limited time, only to detect and stop misuse and for legal requirements, and people at Google may review content its systems flag as misuse. To run the service, Google also records technical usage details, such as request size, errors and device or app identifiers.'**
   String get boostKept;
 
   /// No description provided for @boostAlsoSeen.
@@ -5156,7 +5174,7 @@ abstract class L10n {
   /// No description provided for @leaveModelBody.
   ///
   /// In en, this message translates to:
-  /// **'If you tap Download, Android\'s AI service (AICore, run by Google) downloads Gemini Nano and keeps it up to date. Whenever the on-phone AI runs, Google\'s AI software may send Google technical usage information, such as an identifier for this installation, device and app details, errors, speed and the size of a request. It does not include your words, and femio adds none of your records to it. If you tap Download under “Translate for the AI on this phone”, Google’s ML Kit downloads a language file of about 30 MB; translation then runs on the phone, and the pair of languages may be part of that usage data. Speech to text, translation and reading your documents all run on the phone: no audio, text or document is sent.'**
+  /// **'If you tap Download, Android\'s AI service (AICore, run by Google) downloads Gemini Nano and keeps it up to date. Whenever the on-phone AI runs, Google\'s AI software may send Google technical usage information, such as an identifier for this installation, device and app details, errors, speed and the size of a request. It does not include your words, and femio adds none of your records to it. If you tap Download under “Translate for the AI on this phone”, Google’s ML Kit downloads a language file of about 30 MB; translation then runs on the phone, and the pair of languages may be part of that usage data. Speech to text and translation run on the phone: no audio or text is sent. If you download an offline speech language, Android fetches it from Google. Reading your documents runs on the phone too, unless you turn on cloud reading and approve sending a page or your words (see Cloud boost). Google\'s Firebase and ML Kit libraries inside femio may also send Google their own technical reports, such as errors and usage counts, never your records. Checking Cloud boost sends one fixed sentence and an app check token, nothing about you.'**
   String get leaveModelBody;
 
   /// No description provided for @leavePlayHeading.
@@ -5254,6 +5272,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Ask femio with Cloud boost'**
   String get aiUseAskInCloud;
+
+  /// AI ledger name for the manual Cloud boost connection check (sends one fixed sentence).
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud boost check'**
+  String get aiUseCloudCheck;
 
   /// No description provided for @aiUseTips.
   ///
@@ -5390,7 +5414,7 @@ abstract class L10n {
   /// No description provided for @assistIntroCloudBody.
   ///
   /// In en, this message translates to:
-  /// **'If this phone cannot run the AI itself, you can let a general question you approve, or four broad facts, go to Google\'s cloud AI. It stays off unless you turn it on.'**
+  /// **'If the AI on this phone isn\'t ready, you can let a general question you approve, four broad facts, or a report, visit notes or a Say it note you approve go to Google\'s cloud AI. Each stays off unless you turn it on.'**
   String get assistIntroCloudBody;
 
   /// No description provided for @assistIntroCloudAction.
@@ -5942,7 +5966,7 @@ abstract class L10n {
   /// No description provided for @aiLedgerIntro.
   ///
   /// In en, this message translates to:
-  /// **'Each time femio used a model, it is listed here, newest first. For Cloud boost, the exact text that was sent is kept as your receipt. This list stays on this phone: it is not in your backup, and \"Delete everything\" removes it.'**
+  /// **'Each time femio used a model, it is listed here, newest first. For Cloud boost, the exact text that was sent is kept as your receipt; a page picture is noted, not copied. This list stays on this phone: it is not in your backup, and \"Delete everything\" removes it.'**
   String get aiLedgerIntro;
 
   /// No description provided for @aiLedgerEmpty.
@@ -6434,7 +6458,7 @@ abstract class L10n {
   /// Shown while Gemini Nano reads the pages.
   ///
   /// In en, this message translates to:
-  /// **'The AI on this phone is reading your document. This can take up to a minute.'**
+  /// **'Reading your document. This can take up to a minute.'**
   String get scanReading;
 
   /// Above the draft lines.
@@ -6638,7 +6662,7 @@ abstract class L10n {
   /// Button label while Gemini Nano reads her words.
   ///
   /// In en, this message translates to:
-  /// **'Reading on this phone…'**
+  /// **'Reading…'**
   String get afterVisitReading;
 
   /// Above the after-visit draft.
@@ -6806,7 +6830,7 @@ abstract class L10n {
   /// Hint under the result chips in the + sheet.
   ///
   /// In en, this message translates to:
-  /// **'Take a photo or choose a file: lab results, scans, reports. It stays on this phone.'**
+  /// **'Take a photo or choose a file: lab results, scans, reports. It stays on this phone unless you share it or approve cloud reading.'**
   String get addResultHint;
 
   /// + sheet row that opens the Learn tab.
@@ -7040,7 +7064,7 @@ abstract class L10n {
   /// Privacy line under a document and in My documents (ADR-082 §6).
   ///
   /// In en, this message translates to:
-  /// **'Documents and photos you add stay on your phone, sealed like the rest of your record, and travel only inside the backup file you save.'**
+  /// **'Documents and photos you add stay on your phone, sealed like the rest of your record. They leave it only inside the backup file you save, when you share one, or when you approve sending a page to Google\'s cloud AI for reading.'**
   String get recDocPrivate;
 
   /// Snackbar when her documents are over 100 MB together, too much for one backup.
@@ -8234,7 +8258,7 @@ abstract class L10n {
   /// Ask chat: the box's hint after the first answer.
   ///
   /// In en, this message translates to:
-  /// **'Ask a follow-up…'**
+  /// **'Ask another question…'**
   String get chatFollowUpHint;
 
   /// Ask chat: starter chip that opens the add-a-file sheet.
@@ -8291,12 +8315,6 @@ abstract class L10n {
   /// **'Log how I feel'**
   String get chatLogButton;
 
-  /// Ask chat, empty state: the label above a suggested question.
-  ///
-  /// In en, this message translates to:
-  /// **'Or try a question'**
-  String get chatTryAsking;
-
   /// AI mode chip: the AI is off; femio uses its rules and guides only.
   ///
   /// In en, this message translates to:
@@ -8350,6 +8368,30 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Open-source licences'**
   String get settingsLicences;
+
+  /// Settings, Assistant: Gemini Nano status when AICore is still the factory stub. Keep AICore, Gemini Nano, Google Play and Cloud boost in English.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone supports Gemini Nano, but Google\'s AI service (AICore) needs an update from Google Play first. Until then femio answers from its trusted sources, and Cloud boost can summarise them.'**
+  String get assistantOnDeviceNeedsUpdate;
+
+  /// Ask femio: why the answer was not summarised on the phone when AICore needs an update.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini Nano needs Google\'s AICore service to be updated on this phone (Settings → Assistant → Update AICore). Until then femio shows the trusted sources word for word.'**
+  String get askNanoNeedsUpdate;
+
+  /// Settings, Assistant: opens AICore in Google Play.
+  ///
+  /// In en, this message translates to:
+  /// **'Update AICore'**
+  String get aicoreUpdateButton;
+
+  /// Ask femio: the chat box hint before her first question.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your health question'**
+  String get chatAskHint;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

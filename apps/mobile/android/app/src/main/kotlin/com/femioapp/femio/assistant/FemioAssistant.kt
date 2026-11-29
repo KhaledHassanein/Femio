@@ -29,6 +29,7 @@
 
 package com.femioapp.femio.assistant
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -45,9 +46,8 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
-import com.google.firebase.ai.ondevice.DownloadStatus
-import com.google.firebase.ai.ondevice.FirebaseAIOnDevice
-import com.google.firebase.ai.ondevice.OnDeviceModelStatus
+import com.google.firebase.ai.DownloadStatus
+import com.google.firebase.ai.OnDeviceModelStatus
 import com.google.firebase.ai.type.GenerateContentResponse
 import com.google.firebase.ai.type.GenerativeBackend
 import com.google.firebase.ai.type.InvalidAPIKeyException
@@ -67,12 +67,16 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Channel name shared with `lib/data/assistant_channel.dart`. */
 const val ASSISTANT_CHANNEL = "com.femioapp.femio/assistant"
@@ -103,6 +107,16 @@ private const val FIREBASE_APP_NAME = "femio-assistant"
 /** Logcat tag for assistant failures (reason codes only, never her text). */
 private const val LOG_TAG = "femio-ai"
 
+/** How long a status check may wait for AICore. On a phone whose AICore is only the factory
+ *  stub, binding fails after about 22 s (Pixel 10 Pro, 2026-11-29); Ask must not wait that long. */
+private const val STATUS_TIMEOUT_MS = 1_500L
+
+/** How long a status answer is reused; a download clears it at once. */
+private const val STATUS_CACHE_MS = 120_000L
+
+/** Google's on-device AI service, which runs Gemini Nano. */
+const val AICORE_PACKAGE = "com.google.android.aicore"
+
 /** The longest part of an exception message written to logcat. */
 private const val LOG_MESSAGE_LIMIT = 300
 
@@ -122,7 +136,11 @@ const val CLOUD_CHECK_PROMPT = "Reply with the single word OK."
 class FemioAssistant(private val context: Context, messenger: BinaryMessenger) : MethodChannel.MethodCallHandler {
     private val channel = MethodChannel(messenger, ASSISTANT_CHANNEL)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private var app: FirebaseApp? = null
+    @Volatile private var app: FirebaseApp? = null
+
+    /** Guards [firebase]: two status checks at launch both built the app and the second threw
+     *  "FirebaseApp name femio-assistant already exists" (Pixel 10 Pro logcat, 2026-11-29). */
+    private val firebaseLock = Any()
 
     /** Null until tried; false once this phone showed it has no preview (Nano 4) model. */
     @Volatile private var previewWorks: Boolean? = null
@@ -131,9 +149,11 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
         channel.setMethodCallHandler(this)
     }
 
-    /** Stops answering calls; called when the Flutter engine goes away. */
+    /** Stops answering calls and cancels any call still running; called when the Flutter
+     *  engine goes away. */
     fun dispose() {
         channel.setMethodCallHandler(null)
+        scope.cancel()
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -176,26 +196,78 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
     }
 
     /** Whether Firebase is configured, and the state of the on-device model. */
-    private suspend fun status(): Map<String, Any> {
-        val onDevice = try {
-            when (withContext(Dispatchers.IO) { FirebaseAIOnDevice.checkStatus() }) {
-                OnDeviceModelStatus.AVAILABLE -> "available"
-                OnDeviceModelStatus.DOWNLOADABLE -> "downloadable"
-                OnDeviceModelStatus.DOWNLOADING -> "downloading"
+    private suspend fun status(): Map<String, Any> =
+        mapOf("configured" to (firebase() != null), "onDevice" to onDeviceStatus())
+
+    /** The last on-device answer with its time (elapsedRealtime), reused for [STATUS_CACHE_MS]. */
+    @Volatile private var onDeviceCache: Pair<Long, String>? = null
+
+    /** A check still running after its [STATUS_TIMEOUT_MS] budget; its answer fills the cache. */
+    @Volatile private var onDevicePending: Deferred<String>? = null
+
+    /**
+     * "available", "downloadable", "downloading", "needsUpdate" (AICore is the factory stub and
+     * must be updated from Google Play) or "unavailable". Asks AICore about both on-device model
+     * categories, STABLE (Gemini Nano 3 or 2) and PREVIEW (Nano 4), through each model's
+     * OnDeviceExtension (FirebaseAIOnDevice.checkStatus only knew the default category and is
+     * deprecated). Remembers whether PREVIEW is ready, so a call never waits on a model the phone
+     * lacks. Never waits more than [STATUS_TIMEOUT_MS]: a slower check keeps running and its
+     * answer is used next time.
+     */
+    private suspend fun onDeviceStatus(): String {
+        onDeviceCache?.let { (at, s) -> if (SystemClock.elapsedRealtime() - at < STATUS_CACHE_MS) return s }
+        val check = onDevicePending ?: scope.async(Dispatchers.IO) {
+            val stable = categoryStatus(OnDeviceModelOption.STABLE)
+            val preview = categoryStatus(OnDeviceModelOption.PREVIEW)
+            previewWorks = preview == OnDeviceModelStatus.AVAILABLE
+            downloadOption = if (stable == OnDeviceModelStatus.DOWNLOADABLE || preview != OnDeviceModelStatus.DOWNLOADABLE) {
+                OnDeviceModelOption.STABLE
+            } else {
+                OnDeviceModelOption.PREVIEW
+            }
+            val both = listOf(stable, preview)
+            val s = when {
+                OnDeviceModelStatus.AVAILABLE in both -> "available"
+                OnDeviceModelStatus.DOWNLOADING in both -> "downloading"
+                OnDeviceModelStatus.DOWNLOADABLE in both -> "downloadable"
+                aicoreIsStub() -> "needsUpdate"
                 else -> "unavailable"
             }
-        } catch (_: Exception) {
-            "unavailable"
+            onDeviceCache = SystemClock.elapsedRealtime() to s
+            s
+        }.also { job ->
+            onDevicePending = job
+            job.invokeOnCompletion { onDevicePending = null }
         }
-        return mapOf("configured" to (firebase() != null), "onDevice" to onDevice)
+        return withTimeoutOrNull(STATUS_TIMEOUT_MS) { check.await() }
+            ?: if (aicoreIsStub()) "needsUpdate" else "unavailable"
+    }
+
+    /** The category the Download button fetches: STABLE unless only PREVIEW can be downloaded. */
+    @Volatile private var downloadOption: OnDeviceModelOption = OnDeviceModelOption.STABLE
+
+    /** AICore's answer for one model category, or null when it cannot say (no config, stub). */
+    private suspend fun categoryStatus(option: OnDeviceModelOption): OnDeviceModelStatus? = try {
+        model(InferenceMode.ONLY_ON_DEVICE, option = option).onDeviceExtension?.checkStatus()
+    } catch (_: Exception) {
+        null
+    }
+
+    /** True when AICore is only the placeholder a phone ships with (its version name says "stub"). */
+    private fun aicoreIsStub(): Boolean = try {
+        context.packageManager.getPackageInfo(AICORE_PACKAGE, 0).versionName.orEmpty().contains("stub")
+    } catch (_: Exception) {
+        false
     }
 
     /** Downloads Gemini Nano through AICore; true when it is ready to use. */
     private suspend fun download(): Boolean {
         var done = false
-        FirebaseAIOnDevice.download().collect { s ->
+        val extension = model(InferenceMode.ONLY_ON_DEVICE, option = downloadOption).onDeviceExtension ?: return false
+        extension.download().collect { s ->
             if (s is DownloadStatus.DownloadCompleted) done = true
         }
+        onDeviceCache = null // the state changed: ask AICore again next time
         return done
     }
 
@@ -221,7 +293,7 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
     ): Map<String, Any?> {
         val tryPreview = previewWorks != false
         // Only a phone-only call can tell "no preview model" apart from a cloud failure, so only
-        // it retries; a hybrid call without the preview model is answered by the cloud anyway.
+        // it retries.
         if (tryPreview && mode == InferenceMode.ONLY_ON_DEVICE) {
             try {
                 return answer(call(model(mode, tokens, OnDeviceModelOption.PREVIEW)), "preview").also { previewWorks = true }
@@ -233,8 +305,13 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
             }
             return answer(call(model(mode, tokens, OnDeviceModelOption.STABLE)), "stable")
         }
-        val option = if (tryPreview) OnDeviceModelOption.PREVIEW else OnDeviceModelOption.STABLE
-        return answer(call(model(mode, tokens, option)), if (tryPreview) "preview" else "stable")
+        // A hybrid call asks for PREVIEW only when this phone showed it has Nano 4; otherwise
+        // STABLE, so a phone with Nano 3 answers on the phone instead of sending the question to
+        // the cloud (audit, 2026-11-29: PREVIEW-only made PREFER_ON_DEVICE skip Nano 3).
+        if (previewWorks == null) onDeviceStatus()
+        val preview = previewWorks == true
+        val option = if (preview) OnDeviceModelOption.PREVIEW else OnDeviceModelOption.STABLE
+        return answer(call(model(mode, tokens, option)), if (preview) "preview" else "stable")
     }
 
     /** The reply map; "model" names the on-device category only when the phone answered. */
@@ -381,13 +458,20 @@ class FemioAssistant(private val context: Context, messenger: BinaryMessenger) :
         return Firebase.ai(app = firebase, backend = GenerativeBackend.googleAI()).generativeModel(
             modelName = BuildConfig.FEMIO_AI_CLOUD_MODEL,
             generationConfig = generationConfig { maxOutputTokens = maxTokens },
-            onDeviceConfig = OnDeviceConfig(mode = mode, maxOutputTokens = onDeviceTokens, modelOption = option),
+            // Thinking off: Nano 4's thinking tokens would eat the short output budget and break the
+            // strict JSON and citation parsers.
+            onDeviceConfig = OnDeviceConfig(mode = mode, maxOutputTokens = onDeviceTokens, modelOption = option, enableThinking = false),
         )
     }
 
     /** The Firebase app built from assistant.env, or null when the build carries no config. */
     private fun firebase(): FirebaseApp? {
         app?.let { return it }
+        return synchronized(firebaseLock) { app ?: buildFirebase() }
+    }
+
+    /** Builds the Firebase app once; called only under [firebaseLock]. */
+    private fun buildFirebase(): FirebaseApp? {
         if (BuildConfig.FEMIO_FIREBASE_APP_ID.isBlank() || BuildConfig.FEMIO_FIREBASE_API_KEY.isBlank()) return null
         val builder = FirebaseOptions.Builder()
             .setApplicationId(BuildConfig.FEMIO_FIREBASE_APP_ID)
@@ -486,6 +570,12 @@ private fun logFailure(method: String?, reason: String, e: Throwable) {
 fun openInBrowser(context: Context, url: String): Boolean {
     val uri = Uri.parse(url)
     if (uri.scheme != "https") return false
-    context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    return true
+    return try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false // no browser on this phone: the source link simply does not open
+    } catch (_: SecurityException) {
+        false
+    }
 }

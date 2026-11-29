@@ -9,6 +9,7 @@ import 'package:intl/date_symbol_data_local.dart' show initializeDateFormatting;
 import 'package:intl/intl.dart' show DateFormat;
 
 import 'app.dart';
+import 'app_binding.dart';
 import 'data/ai_ledger_store.dart';
 import 'data/assistant_channel.dart';
 import 'data/translate_channel.dart';
@@ -21,7 +22,8 @@ import 'data/store.dart';
 
 /// Starts the app: loads her record from the phone first, then draws the first frame.
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  // Build 10: femio's binding answers the paste check itself (the Android 16 freeze).
+  FemioBinding();
   configureFormatting();
   // Month names for the home-screen widget's text, which is built before the first frame.
   // The data is bundled with intl; nothing is fetched.

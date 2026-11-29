@@ -15,7 +15,9 @@ import '../domain/assistant/cloud_prompt.dart';
 import '../domain/assistant/private_prompt.dart';
 
 /// Where Gemini Nano stands on this phone.
-enum OnDeviceModel { unavailable, downloadable, downloading, available }
+/// Gemini Nano on this phone. [needsUpdate]: the phone supports it, but Google's AICore
+/// service is still the factory stub and must be updated from Google Play (build 10).
+enum OnDeviceModel { unavailable, needsUpdate, downloadable, downloading, available }
 
 /// What the assistant can do on this phone right now.
 class AssistantStatus {

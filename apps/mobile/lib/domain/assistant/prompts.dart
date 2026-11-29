@@ -8,7 +8,13 @@
 import 'dart:convert';
 
 import '../log_vocabulary.g.dart';
+import 'answer_check.dart';
 import 'log_phrases.dart';
+
+/// Her words with every run of two or more double quotes made one, so text she typed or
+/// pasted can never close the triple-quoted block it sits in and pose as an instruction
+/// (audit 4a, prompt injection).
+String quoteSafe(String text) => text.replaceAll(RegExp(r'"{2,}'), '"');
 
 /// Output budget for on-device calls; Google advises staying under 256 tokens.
 const onDeviceMaxOutputTokens = 200;
@@ -33,7 +39,7 @@ Only include what the note clearly says she has. Ignore anything she says she do
 Reply with JSON only, no other text, in this shape:
 {"terms": ["key"], "flow": null, "opk": null}
 
-Note: """$note"""''';
+Note: """${quoteSafe(note)}"""''';
 }
 
 /// What the model suggested for a note, before [mergeDrafts] keeps only known values.
@@ -92,7 +98,7 @@ Answer the health question using ONLY the numbered passages from trusted health 
 Passages:
 $numbered
 
-Question: """$question"""''';
+Question: """${quoteSafe(question)}"""''';
 }
 
 /// A model's answer with the passage numbers it cited (1-based). [translated] is true when
@@ -108,12 +114,14 @@ final _citation = RegExp(r'\[(\d{1,2})\]');
 
 /// Reads a reply to [answerPrompt] over [passageCount] passages. Returns null when the model
 /// said it is not covered, cited nothing, or cited a passage that does not exist: an answer that
-/// cannot show where it came from is not shown.
+/// cannot show where it came from is not shown. Also null when the answer breaks a product
+/// rule ([answerBreaksRules]: a verdict, a dose, birth control); she then sees the sources.
 CitedAnswer? parseAnswer(String reply, int passageCount) {
   final text = reply.trim();
   if (text.isEmpty || text.contains(notCoveredReply)) return null;
   final cited = {for (final m in _citation.allMatches(text)) int.parse(m.group(1)!)};
   if (cited.isEmpty || cited.any((n) => n < 1 || n > passageCount)) return null;
+  if (answerBreaksRules(text)) return null;
   final words = text.split(RegExp(r'\s+'));
   final cut = words.length > maxAnswerWords * 1.3 ? '${words.take((maxAnswerWords * 1.3).round()).join(' ')}…' : text;
   return CitedAnswer(cut, cited);

@@ -9,7 +9,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../data/assistant_channel.dart' show MethodChannelAssistant;
 import '../../domain/assistant/prompts.dart';
 import '../../domain/assistant/source_registry.dart';
 import '../../l10n/app_localizations.dart';
@@ -25,12 +24,15 @@ enum AnswerOrigin { onPhone, cloud, verbatim }
 
 /// The answer and its numbered sources.
 class AnswerCard extends StatelessWidget {
-  const AnswerCard({super.key, required this.answer, required this.summary, required this.origin});
+  const AnswerCard({super.key, required this.answer, required this.summary, required this.origin, this.nano4 = false});
   final RegistryAnswer answer;
 
   /// The model's cited summary; null shows the passages word for word.
   final CitedAnswer? summary;
   final AnswerOrigin origin;
+
+  /// True when Gemini Nano 4 wrote this answer, as recorded with the answer itself.
+  final bool nano4;
 
   @override
   Widget build(BuildContext context) {
@@ -40,8 +42,8 @@ class AnswerCard extends StatelessWidget {
     final english = Localizations.localeOf(context).languageCode != 'en';
     final s = summary;
     final label = switch (origin) {
-      // Name Gemini Nano 4 only when Kotlin reported the preview model answered.
-      AnswerOrigin.onPhone => MethodChannelAssistant.lastOnDeviceModel == 'preview' ? l.askAnswerOnPhoneNano4 : l.askAnswerOnPhone,
+      // Name Gemini Nano 4 only when Kotlin reported the preview model wrote this answer.
+      AnswerOrigin.onPhone => nano4 ? l.askAnswerOnPhoneNano4 : l.askAnswerOnPhone,
       AnswerOrigin.cloud => l.askAnswerCloud,
       AnswerOrigin.verbatim => l.askVerbatimLabel,
     };

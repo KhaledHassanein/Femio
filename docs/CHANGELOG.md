@@ -3,6 +3,15 @@ All notable changes to Femio V2.
 
 ## [Unreleased]
 ### Changed
+- **No more "femio isn't responding".** Text boxes no longer wait on Android's clipboard check, which froze some phones. Build 10 (1.0.0).
+- **Ask femio answers faster.** It searches only your language, gets ready when the app opens, and no longer waits up to 20 seconds to learn whether Gemini Nano is there.
+- **Clearer Gemini Nano status.** If your phone supports Gemini Nano but Google's AICore service needs an update, Settings → Assistant says so and opens it in Google Play.
+- **No sample question in Ask femio**; the box simply says "Type your health question".
+- **Safer AI answers.** An AI answer that tells you what you have, gives a dose or talks about avoiding pregnancy is never shown; you see the trusted sources instead.
+- **Your record is never set aside by a hiccup.** If the phone's secure key does not open at start, femio says your records are safe and lets you try again.
+- **Gemini Nano 3 is used on phones without Nano 4**, instead of sending Cloud boost questions to the cloud.
+- **Privacy wording matches what happens.** Settings → What can leave this phone, the reading screens, My documents and Cloud boost now describe cloud reading, Google's paid-tier terms and every download plainly. Cloud boost asks you to agree again once.
+- **Remove means remove.** Removing a file before you send it in Ask femio also deletes it from My documents.
 - **Ask femio on every tab.** A labelled "Ask femio" button sits above the bar on Today, Calendar, Log and Learn. Before your first question, Ask femio shows two clear buttons, "Upload a photo or report" and "Log how I feel", and the chat box has a photo button at its start. Build 9 (1.0.0).
 - **Choose how femio uses AI in one tap.** A chip at the top of Ask femio and in Settings shows "AI off", "AI on this phone" or "AI + Cloud boost"; tap it to change.
 - **No more freezing when guides load.** Learn and Ask femio read the guides in the background, once.

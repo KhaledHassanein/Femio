@@ -542,6 +542,12 @@
   "deleteConfirmAction": "Delete everything",
   "deleteConfirmCancel": "Keep my records",
   "deleteConfirmAck": "I understand that this erases my records from this phone for good. femio keeps no copy anywhere, so they cannot be recovered.",
+  "recordUnavailableTitle": "Your records are safe",
+  "recordUnavailableBody": "This phone did not open its secure key just now. Nothing was changed or deleted. Try again in a moment; restarting the phone also helps.",
+  "recordUnavailableRetry": "Try again",
+  "@recordUnavailableBody": {
+    "description": "Shown when the Android Keystore did not return the record key at start; the record file was left untouched."
+  },
   "corruptTitle": "Your records could not be opened",
   "corruptBody": "The file on this phone is damaged or was written by a different femio. It has been kept aside, not deleted. Restore a backup file if you have one, or start again.",
   "settingsReminders": "Reminders",
@@ -694,6 +700,10 @@
   "plusProbeProductFound": "Product femio_plus found in Play Console",
   "plusProbeProductMissing": "Product femio_plus not found yet (expected until it is created in Play Console)",
   "assistantPrivateNote": "This runs on your phone. femio does not send your words anywhere.",
+  "sayItCloudNoDraft": "You approved sending this note to Google's cloud AI, but no draft came back. Nothing is saved until you tap Save.",
+  "@sayItCloudNoDraft": {
+    "description": "Say it footer after she approved a cloud reading that returned no draft: her words may have been sent."
+  },
   "assistantModelNote": "Gemini Nano, the AI on your phone, helped with this.",
   "sayItButton": "Say it in your words",
   "sayItTitle": "How are you feeling?",
@@ -862,7 +872,7 @@
     "description": "Ask femio note when she turned the AI off."
   },
   "askBoostHeading": "Cloud boost",
-  "askBoostConfirm": "This phone has no on-phone AI. With Cloud boost, Google's cloud AI can summarise these public sources for you. Check the question first.",
+  "askBoostConfirm": "The AI on this phone isn't ready to use. With Cloud boost, Google's cloud AI can summarise these public sources for you. Check the question first.",
   "askReadSourcesInstead": "Read the sources instead",
   "askNotCoveredHeading": "Not covered yet",
   "askNotCovered": "femio's trusted sources don't answer this, so femio won't guess. Try other words, read the links below, or ask your clinician.",
@@ -965,7 +975,6 @@
   "assistantOnDeviceUnavailable": "Not available on this phone. Ask femio still answers from its trusted sources, and Cloud boost can summarise them for general questions.",
   "assistantDownload": "Download",
   "assistantCloudTitle": "Cloud boost",
-  "assistantCloudOn": "On. Used for general questions on phones without built-in AI.",
   "assistantCloudOff": "Off. Everything is done on this phone.",
   "assistantHowItWorks": "Your log stays on your phone. Your notes and your log are read by femio's rules and, where your phone has it, by Gemini Nano on the phone. Safety rules always come first: signs of danger open the help page, and femio never advises on avoiding pregnancy. Ask femio answers only from trusted health sources carried in the app and shows them with every answer. Cloud boost is off unless you agree to it; then only what its screen lists is sent to Google.",
   "assistantCloudNotBuilt": "Not available in this version of the app.",
@@ -1027,7 +1036,7 @@
   "aiChoiceSaved": "Saved. A dated receipt is in My AI choices.",
   "aiRecordTitle": "My AI choices",
   "aiRecordSub": "Every choice you made, with its date",
-  "aiRecordIntro": "Each time you change femio's AI or Cloud boost, femio keeps a receipt here: what you chose, the statements you ticked, when, and the version and language of the text you read. Receipts stay on this phone and travel inside your encrypted backup. Each one is sealed with a code that changes if the receipt is edited.",
+  "aiRecordIntro": "Each time you change femio's AI or Cloud boost, femio keeps a receipt here: what you chose, the statements you ticked, when, and the version and language of the text you read. Receipts stay on this phone and travel inside your encrypted backup. Each one carries a check code, so a change made by accident shows.",
   "aiRecordIntact": "Seals check out: every receipt matches the seal written with it.",
   "aiRecordBroken": "A receipt does not match its seal: this copy was damaged or edited after it was saved.",
   "aiRecordEmpty": "No choices recorded yet.",
@@ -1115,7 +1124,7 @@
   "@boostPurposeRecords": {
     "description": "Short name of the cloud reading purpose (ADR-089)."
   },
-  "boostAgreeRecords": "I agree that, because this phone has no on-phone AI, femio may send a report, my words after a visit or a Say it note to Google's cloud AI to turn into a draft I check. femio shows me exactly what will be sent each time and sends it only when I tap Send.",
+  "boostAgreeRecords": "I agree that, when the AI on this phone isn't ready, femio may send a report, my words after a visit or a Say it note to Google's cloud AI to turn into a draft I check. femio shows me exactly what will be sent each time and sends it only when I tap Send.",
   "@boostAgreeRecords": {
     "description": "Consent box for the cloud reading purpose (ADR-089)."
   },
@@ -1123,7 +1132,7 @@
   "@cloudReadTitle": {
     "description": "Title of the preview sheet before a report or her words go to the cloud."
   },
-  "cloudReadWhy": "This phone has no on-phone AI. Google's cloud AI reads it and femio shows you a draft to check. Nothing is added to your record until you save it.",
+  "cloudReadWhy": "The AI on this phone isn't ready to use. Google's cloud AI reads it and femio shows you a draft to check. Nothing is added to your record until you save it.",
   "@cloudReadWhy": {
     "description": "Preview sheet: why the cloud is used and that she checks a draft."
   },
@@ -1140,7 +1149,7 @@
   "@cloudReadWordsLabel": {
     "description": "Preview sheet: label above her words as they will be sent."
   },
-  "cloudReadWho": "Sent through Firebase AI Logic (Gemini Developer API, paid tier). Google keeps it for up to 55 days to detect misuse and does not use it to improve its products. femio has no server and keeps none of it.",
+  "cloudReadWho": "Sent through Firebase AI Logic (Google's paid Gemini Developer API). Google's paid terms say it does not use what is sent to improve its products; Google logs it for a limited time to detect misuse and records technical usage details to run the service. femio has no server and keeps none of it.",
   "@cloudReadWho": {
     "description": "Preview sheet: who receives it and how long it is kept."
   },
@@ -1156,7 +1165,7 @@
   "@cloudReadOfferTitle": {
     "description": "Dialog title when cloud reading is off on a phone without Gemini Nano."
   },
-  "cloudReadOfferBody": "This phone has no on-phone AI (Gemini Nano). Turn on cloud reading in Cloud boost and Google's cloud AI can read it for you. You'll see exactly what would be sent each time, and nothing goes until you tap Send.",
+  "cloudReadOfferBody": "The AI on this phone (Gemini Nano) isn't ready to use. Turn on cloud reading in Cloud boost and Google's cloud AI can read it for you. You'll see exactly what would be sent each time, and nothing goes until you tap Send.",
   "@cloudReadOfferBody": {
     "description": "Dialog body offering to turn on cloud reading."
   },
@@ -1259,7 +1268,7 @@
   "boostWhoHeading": "Who receives it, and where",
   "boostWho": "Google processes it for femio through Firebase AI Logic (the Gemini Developer API, paid tier). Google may process it in the United States or other countries where it has servers, under its data processing terms. femio (KM Digital Labs, Cairo, Egypt) decides what is sent and is responsible for it.",
   "boostKeptHeading": "How long it is kept",
-  "boostKept": "femio has no server and keeps none of it. Under the paid terms femio uses, Google does not use it to improve its products. Google keeps it for up to 55 days to detect misuse, and people at Google may review content that its systems flag as misuse.",
+  "boostKept": "femio has no server and keeps none of it. femio uses Google's paid Gemini API; Google's terms for paid use say it does not use what is sent to improve its products. Google logs it for a limited time, only to detect and stop misuse and for legal requirements, and people at Google may review content its systems flag as misuse. To run the service, Google also records technical usage details, such as request size, errors and device or app identifiers.",
   "boostAlsoSeen": "Like any internet connection, Google also sees your phone's internet address, and a check from Google Play that the request comes from the real femio app.",
   "boostChoiceHeading": "Your choice",
   "boostChoice": "Agreeing is optional, and you can agree to one use and not the other. You can turn Cloud boost off at any time, here or in Settings › Assistant, as easily as you turned it on. Each phone asks again: a restored backup does not carry your agreement.",
@@ -1591,7 +1600,7 @@
   },
   "leaveBoostBody": "Only if you agree: a general question you approve, four broad facts, or (on a phone without on-phone AI, if you turn on cloud reading) a report or your words that you approve each time on a preview, goes to Google's cloud AI. Google Play also confirms the request comes from the real femio app.",
   "leaveModelHeading": "The on-phone AI model",
-  "leaveModelBody": "If you tap Download, Android's AI service (AICore, run by Google) downloads Gemini Nano and keeps it up to date. Whenever the on-phone AI runs, Google's AI software may send Google technical usage information, such as an identifier for this installation, device and app details, errors, speed and the size of a request. It does not include your words, and femio adds none of your records to it. If you tap Download under “Translate for the AI on this phone”, Google’s ML Kit downloads a language file of about 30 MB; translation then runs on the phone, and the pair of languages may be part of that usage data. Speech to text, translation and reading your documents all run on the phone: no audio, text or document is sent.",
+  "leaveModelBody": "If you tap Download, Android's AI service (AICore, run by Google) downloads Gemini Nano and keeps it up to date. Whenever the on-phone AI runs, Google's AI software may send Google technical usage information, such as an identifier for this installation, device and app details, errors, speed and the size of a request. It does not include your words, and femio adds none of your records to it. If you tap Download under “Translate for the AI on this phone”, Google’s ML Kit downloads a language file of about 30 MB; translation then runs on the phone, and the pair of languages may be part of that usage data. Speech to text and translation run on the phone: no audio or text is sent. If you download an offline speech language, Android fetches it from Google. Reading your documents runs on the phone too, unless you turn on cloud reading and approve sending a page or your words (see Cloud boost). Google's Firebase and ML Kit libraries inside femio may also send Google their own technical reports, such as errors and usage counts, never your records. Checking Cloud boost sends one fixed sentence and an app check token, nothing about you.",
   "leavePlayHeading": "Google Play",
   "leavePlayBody": "Google Play installs and updates femio, may show its rating request, and handles femio Plus payments. It tells us only totals, such as installs and crashes. femio sends Google Play nothing of yours.",
   "leaveBackupHeading": "Your backup",
@@ -1611,6 +1620,10 @@
   "aiSeesIntro": "The AI never sees your whole record. Each feature receives only the items listed under it, and femio's own safety rules always answer first.",
   "aiSeesOff": "The assistant is off, so none of these run.",
   "aiUseAskInCloud": "Ask femio with Cloud boost",
+  "aiUseCloudCheck": "Cloud boost check",
+  "@aiUseCloudCheck": {
+    "description": "AI ledger name for the manual Cloud boost connection check (sends one fixed sentence)."
+  },
   "aiUseTips": "Tips for you",
   "aiHelpsAsk": "Turns the trusted sources into a short, plain answer to your question, with the sources linked. Without it, you read the source passages themselves.",
   "@aiHelpsAsk": {
@@ -1651,7 +1664,7 @@
   "assistIntroPhone": "It works on this phone. It answers from femio's trusted sources, turns a sentence into log entries, and suggests questions for your visits. Your records stay here.",
   "assistIntroRules": "It never tells you what condition you have. femio's safety rules always answer first, and nothing is saved until you confirm it.",
   "assistIntroCloudTitle": "Cloud boost, only if you choose it",
-  "assistIntroCloudBody": "If this phone cannot run the AI itself, you can let a general question you approve, or four broad facts, go to Google's cloud AI. It stays off unless you turn it on.",
+  "assistIntroCloudBody": "If the AI on this phone isn't ready, you can let a general question you approve, four broad facts, or a report, visit notes or a Say it note you approve go to Google's cloud AI. Each stays off unless you turn it on.",
   "assistIntroCloudAction": "Choose Cloud boost",
   "assistIntroContinue": "Continue on this phone",
   "assistIntroSettings": "You can change this, or turn the assistant off, in Settings › Assistant.",
@@ -1998,7 +2011,7 @@
     "description": "R10.3 / U34: the on-phone list of every model call."
   },
   "aiLedgerSub": "Each time femio used a model, kept on this phone",
-  "aiLedgerIntro": "Each time femio used a model, it is listed here, newest first. For Cloud boost, the exact text that was sent is kept as your receipt. This list stays on this phone: it is not in your backup, and \"Delete everything\" removes it.",
+  "aiLedgerIntro": "Each time femio used a model, it is listed here, newest first. For Cloud boost, the exact text that was sent is kept as your receipt; a page picture is noted, not copied. This list stays on this phone: it is not in your backup, and \"Delete everything\" removes it.",
   "aiLedgerEmpty": "femio has not used a model yet.",
   "aiLedgerOnPhone": "On this phone (Gemini Nano)",
   "aiLedgerInCloud": "Sent with Cloud boost",
@@ -2328,7 +2341,7 @@
   "@scanTitle": {
     "description": "Title of the draft screen after the AI read a document."
   },
-  "scanReading": "The AI on this phone is reading your document. This can take up to a minute.",
+  "scanReading": "Reading your document. This can take up to a minute.",
   "@scanReading": {
     "description": "Shown while Gemini Nano reads the pages."
   },
@@ -2492,7 +2505,7 @@
   "@afterVisitRead": {
     "description": "Button: read her words into a draft (on the phone; without AI, keeps them as a note)."
   },
-  "afterVisitReading": "Reading on this phone…",
+  "afterVisitReading": "Reading…",
   "@afterVisitReading": {
     "description": "Button label while Gemini Nano reads her words."
   },
@@ -2606,7 +2619,7 @@
   "@addResultHeading": {
     "description": "Heading in the + sheet above lab result, scan and document chips."
   },
-  "addResultHint": "Take a photo or choose a file: lab results, scans, reports. It stays on this phone.",
+  "addResultHint": "Take a photo or choose a file: lab results, scans, reports. It stays on this phone unless you share it or approve cloud reading.",
   "@addResultHint": {
     "description": "Hint under the result chips in the + sheet."
   },
@@ -2790,7 +2803,7 @@
       }
     }
   },
-  "recDocPrivate": "Documents and photos you add stay on your phone, sealed like the rest of your record, and travel only inside the backup file you save.",
+  "recDocPrivate": "Documents and photos you add stay on your phone, sealed like the rest of your record. They leave it only inside the backup file you save, when you share one, or when you approve sending a page to Google's cloud AI for reading.",
   "@recDocPrivate": {
     "description": "Privacy line under a document and in My documents (ADR-082 §6)."
   },
@@ -3724,7 +3737,7 @@
   "@chatNew": {
     "description": "Ask chat: app bar button that clears the thread."
   },
-  "chatFollowUpHint": "Ask a follow-up…",
+  "chatFollowUpHint": "Ask another question…",
   "@chatFollowUpHint": {
     "description": "Ask chat: the box's hint after the first answer."
   },
@@ -3733,39 +3746,92 @@
     "description": "Ask chat: starter chip that opens the add-a-file sheet."
   },
   "chatStarterPeriod": "What helps with period cramps?",
-  "@chatStarterPeriod": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "@chatStarterPeriod": {
+    "description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."
+  },
   "chatStarterTtc": "When is the fertile window?",
-  "@chatStarterTtc": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "@chatStarterTtc": {
+    "description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."
+  },
   "chatStarterPregnant": "What helps with heartburn in pregnancy?",
-  "@chatStarterPregnant": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "@chatStarterPregnant": {
+    "description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."
+  },
   "chatStarterPostpartum": "What helps with sore nipples when breastfeeding?",
-  "@chatStarterPostpartum": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "@chatStarterPostpartum": {
+    "description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."
+  },
   "chatStarterMenopause": "What helps with hot flushes?",
-  "@chatStarterMenopause": {"description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."},
+  "@chatStarterMenopause": {
+    "description": "Ask chat: a starter question for her life stage, general enough for Cloud boost."
+  },
   "settingsVersion": "Version {version}",
-  "@settingsVersion": {"description": "Settings, About: the installed app version, e.g. 1.0.0 (9).", "placeholders": {"version": {"type": "String"}}},
+  "@settingsVersion": {
+    "description": "Settings, About: the installed app version, e.g. 1.0.0 (9).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "chatUploadButton": "Upload a photo or report",
-  "@chatUploadButton": {"description": "Ask chat, empty state: the main button that adds a photo, camera shot or PDF of a report."},
+  "@chatUploadButton": {
+    "description": "Ask chat, empty state: the main button that adds a photo, camera shot or PDF of a report."
+  },
   "chatLogButton": "Log how I feel",
-  "@chatLogButton": {"description": "Ask chat, empty state: opens Say it, where she describes her day in her own words."},
-  "chatTryAsking": "Or try a question",
-  "@chatTryAsking": {"description": "Ask chat, empty state: the label above a suggested question."},
+  "@chatLogButton": {
+    "description": "Ask chat, empty state: opens Say it, where she describes her day in her own words."
+  },
   "aiModeChipOff": "AI off",
-  "@aiModeChipOff": {"description": "AI mode chip: the AI is off; femio uses its rules and guides only."},
+  "@aiModeChipOff": {
+    "description": "AI mode chip: the AI is off; femio uses its rules and guides only."
+  },
   "aiModeChipPhone": "AI on this phone",
-  "@aiModeChipPhone": {"description": "AI mode chip: the AI runs on this phone only."},
+  "@aiModeChipPhone": {
+    "description": "AI mode chip: the AI runs on this phone only."
+  },
   "aiModeChipCloud": "AI + Cloud boost",
-  "@aiModeChipCloud": {"description": "AI mode chip: Cloud boost is on. Keep 'Cloud boost' in English (feature name)."},
+  "@aiModeChipCloud": {
+    "description": "AI mode chip: Cloud boost is on. Keep 'Cloud boost' in English (feature name)."
+  },
   "aiModeChipTip": "Choose: AI off, on this phone, or with Cloud boost",
-  "@aiModeChipTip": {"description": "AI mode chip: tooltip and screen-reader hint; tapping opens the AI choices."},
+  "@aiModeChipTip": {
+    "description": "AI mode chip: tooltip and screen-reader hint; tapping opens the AI choices."
+  },
   "settingsAppearance": "Appearance",
-  "@settingsAppearance": {"description": "Settings: the section for light or dark mode."},
+  "@settingsAppearance": {
+    "description": "Settings: the section for light or dark mode."
+  },
   "themeSystem": "Phone setting",
-  "@themeSystem": {"description": "Settings, Appearance: follow the phone's light or dark mode."},
+  "@themeSystem": {
+    "description": "Settings, Appearance: follow the phone's light or dark mode."
+  },
   "themeLight": "Light",
-  "@themeLight": {"description": "Settings, Appearance: always light."},
+  "@themeLight": {
+    "description": "Settings, Appearance: always light."
+  },
   "themeDark": "Dark",
-  "@themeDark": {"description": "Settings, Appearance: always dark."},
+  "@themeDark": {
+    "description": "Settings, Appearance: always dark."
+  },
   "settingsLicences": "Open-source licences",
-  "@settingsLicences": {"description": "Settings, About: opens the list of open-source licences used by the app."}
+  "@settingsLicences": {
+    "description": "Settings, About: opens the list of open-source licences used by the app."
+  },
+  "assistantOnDeviceNeedsUpdate": "This phone supports Gemini Nano, but Google's AI service (AICore) needs an update from Google Play first. Until then femio answers from its trusted sources, and Cloud boost can summarise them.",
+  "@assistantOnDeviceNeedsUpdate": {
+    "description": "Settings, Assistant: Gemini Nano status when AICore is still the factory stub. Keep AICore, Gemini Nano, Google Play and Cloud boost in English."
+  },
+  "askNanoNeedsUpdate": "Gemini Nano needs Google's AICore service to be updated on this phone (Settings → Assistant → Update AICore). Until then femio shows the trusted sources word for word.",
+  "@askNanoNeedsUpdate": {
+    "description": "Ask femio: why the answer was not summarised on the phone when AICore needs an update."
+  },
+  "aicoreUpdateButton": "Update AICore",
+  "@aicoreUpdateButton": {
+    "description": "Settings, Assistant: opens AICore in Google Play."
+  },
+  "chatAskHint": "Type your health question",
+  "@chatAskHint": {
+    "description": "Ask femio: the chat box hint before her first question."
+  }
 }

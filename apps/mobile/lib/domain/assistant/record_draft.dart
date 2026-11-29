@@ -13,6 +13,7 @@
 
 import '../dates.dart';
 import '../health_record.dart';
+import 'prompts.dart' show quoteSafe;
 
 /// At most this many lines are kept from one reply (a dense lab page is about 25 tests).
 const maxDraftLines = 30;
@@ -124,7 +125,7 @@ NEXT|YYYY-MM-DD   (the next visit date, only if she said one)
 NOTE|one short sentence in her language summarising what the doctor said
 If there is nothing to record, reply NONE.
 
-Notes: """$words"""''';
+Notes: """${quoteSafe(words)}"""''';
 
 /// Reads a reply to [scanPagePrompt] or [afterVisitPrompt]. Unknown line shapes, empty names,
 /// lab lines without a number, oversized parts and impossible dates are dropped, so a bad reply

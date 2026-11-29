@@ -57,6 +57,10 @@ class AskTurn {
   RegistryAnswer? found;
   CitedAnswer? summary;
   AnswerOrigin origin = AnswerOrigin.verbatim;
+
+  /// True when Gemini Nano 4 wrote this turn's answer. Taken when the answer arrives, so a
+  /// later answer from another model never relabels this one (audit, build 10).
+  bool nano4 = false;
   List<GuideHit> guides = const [];
 
   /// True once femio has finished answering.
@@ -137,7 +141,7 @@ class AskTurnView extends StatelessWidget {
         ],
       ],
       if (answered && found != null && !found.notCovered)
-        ChatEnter(child: AnswerCard(answer: found, summary: turn.summary, origin: turn.origin)),
+        ChatEnter(child: AnswerCard(answer: found, summary: turn.summary, origin: turn.origin, nano4: turn.nano4)),
       if (answered && found != null && found.links.isNotEmpty) LinksBlock(links: found.links),
       // Offered once the answer is shown; nothing is written until she ticks and taps Save.
       if (answered && found != null && turn.signal == SafetySignal.none)

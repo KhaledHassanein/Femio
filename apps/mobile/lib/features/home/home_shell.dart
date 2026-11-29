@@ -3,6 +3,8 @@
 // Why it exists: it owns which tab is open and which day the Log tab shows, so tapping a
 // calendar day can jump straight to that day's log without the tabs knowing each other.
 
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 
 import '../../app.dart';
@@ -12,6 +14,8 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/femio_theme.dart';
 import '../../theme/type_sizes.dart';
 import '../../data/library.dart';
+import '../../data/trusted_registry.dart';
+import '../assistant/assistant_scope.dart';
 import '../assistant/assistant_pill.dart';
 import '../calendar/calendar_screen.dart';
 import '../learn/learn_screen.dart';
@@ -50,6 +54,17 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     _checkForUpdate();
+    // Build 10: parse her language's guides, load the trusted sources and ask AICore once,
+    // in the background after the first frame, so her first question starts with all three ready.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _warmUp());
+  }
+
+  void _warmUp() {
+    if (!mounted) return;
+    final lang = Localizations.localeOf(context).languageCode;
+    unawaited(_library.articles(lang));
+    unawaited(loadTrustedRegistry());
+    unawaited(AssistantScope.gatewayOf(context).status());
   }
 
   /// Asks Play once per app start. A high-priority release opens Play's full-screen update

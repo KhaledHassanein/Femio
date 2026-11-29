@@ -1183,6 +1183,16 @@ class L10nEn extends L10n {
       'I understand that this erases my records from this phone for good. femio keeps no copy anywhere, so they cannot be recovered.';
 
   @override
+  String get recordUnavailableTitle => 'Your records are safe';
+
+  @override
+  String get recordUnavailableBody =>
+      'This phone did not open its secure key just now. Nothing was changed or deleted. Try again in a moment; restarting the phone also helps.';
+
+  @override
+  String get recordUnavailableRetry => 'Try again';
+
+  @override
   String get corruptTitle => 'Your records could not be opened';
 
   @override
@@ -1596,6 +1606,10 @@ class L10nEn extends L10n {
       'This runs on your phone. femio does not send your words anywhere.';
 
   @override
+  String get sayItCloudNoDraft =>
+      'You approved sending this note to Google\'s cloud AI, but no draft came back. Nothing is saved until you tap Save.';
+
+  @override
   String get assistantModelNote =>
       'Gemini Nano, the AI on your phone, helped with this.';
 
@@ -1871,7 +1885,7 @@ class L10nEn extends L10n {
 
   @override
   String get askBoostConfirm =>
-      'This phone has no on-phone AI. With Cloud boost, Google\'s cloud AI can summarise these public sources for you. Check the question first.';
+      'The AI on this phone isn\'t ready to use. With Cloud boost, Google\'s cloud AI can summarise these public sources for you. Check the question first.';
 
   @override
   String get askReadSourcesInstead => 'Read the sources instead';
@@ -2063,10 +2077,6 @@ class L10nEn extends L10n {
   String get assistantCloudTitle => 'Cloud boost';
 
   @override
-  String get assistantCloudOn =>
-      'On. Used for general questions on phones without built-in AI.';
-
-  @override
   String get assistantCloudOff => 'Off. Everything is done on this phone.';
 
   @override
@@ -2194,7 +2204,7 @@ class L10nEn extends L10n {
 
   @override
   String get aiRecordIntro =>
-      'Each time you change femio\'s AI or Cloud boost, femio keeps a receipt here: what you chose, the statements you ticked, when, and the version and language of the text you read. Receipts stay on this phone and travel inside your encrypted backup. Each one is sealed with a code that changes if the receipt is edited.';
+      'Each time you change femio\'s AI or Cloud boost, femio keeps a receipt here: what you chose, the statements you ticked, when, and the version and language of the text you read. Receipts stay on this phone and travel inside your encrypted backup. Each one carries a check code, so a change made by accident shows.';
 
   @override
   String get aiRecordIntact =>
@@ -2300,14 +2310,14 @@ class L10nEn extends L10n {
 
   @override
   String get boostAgreeRecords =>
-      'I agree that, because this phone has no on-phone AI, femio may send a report, my words after a visit or a Say it note to Google\'s cloud AI to turn into a draft I check. femio shows me exactly what will be sent each time and sends it only when I tap Send.';
+      'I agree that, when the AI on this phone isn\'t ready, femio may send a report, my words after a visit or a Say it note to Google\'s cloud AI to turn into a draft I check. femio shows me exactly what will be sent each time and sends it only when I tap Send.';
 
   @override
   String get cloudReadTitle => 'Send this to Google\'s cloud AI?';
 
   @override
   String get cloudReadWhy =>
-      'This phone has no on-phone AI. Google\'s cloud AI reads it and femio shows you a draft to check. Nothing is added to your record until you save it.';
+      'The AI on this phone isn\'t ready to use. Google\'s cloud AI reads it and femio shows you a draft to check. Nothing is added to your record until you save it.';
 
   @override
   String cloudReadPages(int count) {
@@ -2325,7 +2335,7 @@ class L10nEn extends L10n {
 
   @override
   String get cloudReadWho =>
-      'Sent through Firebase AI Logic (Gemini Developer API, paid tier). Google keeps it for up to 55 days to detect misuse and does not use it to improve its products. femio has no server and keeps none of it.';
+      'Sent through Firebase AI Logic (Google\'s paid Gemini Developer API). Google\'s paid terms say it does not use what is sent to improve its products; Google logs it for a limited time to detect misuse and records technical usage details to run the service. femio has no server and keeps none of it.';
 
   @override
   String get cloudReadSend => 'Send';
@@ -2338,7 +2348,7 @@ class L10nEn extends L10n {
 
   @override
   String get cloudReadOfferBody =>
-      'This phone has no on-phone AI (Gemini Nano). Turn on cloud reading in Cloud boost and Google\'s cloud AI can read it for you. You\'ll see exactly what would be sent each time, and nothing goes until you tap Send.';
+      'The AI on this phone (Gemini Nano) isn\'t ready to use. Turn on cloud reading in Cloud boost and Google\'s cloud AI can read it for you. You\'ll see exactly what would be sent each time, and nothing goes until you tap Send.';
 
   @override
   String get cloudReadTurnOn => 'Turn on cloud reading';
@@ -2500,7 +2510,7 @@ class L10nEn extends L10n {
 
   @override
   String get boostKept =>
-      'femio has no server and keeps none of it. Under the paid terms femio uses, Google does not use it to improve its products. Google keeps it for up to 55 days to detect misuse, and people at Google may review content that its systems flag as misuse.';
+      'femio has no server and keeps none of it. femio uses Google\'s paid Gemini API; Google\'s terms for paid use say it does not use what is sent to improve its products. Google logs it for a limited time, only to detect and stop misuse and for legal requirements, and people at Google may review content its systems flag as misuse. To run the service, Google also records technical usage details, such as request size, errors and device or app identifiers.';
 
   @override
   String get boostAlsoSeen =>
@@ -3181,7 +3191,7 @@ class L10nEn extends L10n {
 
   @override
   String get leaveModelBody =>
-      'If you tap Download, Android\'s AI service (AICore, run by Google) downloads Gemini Nano and keeps it up to date. Whenever the on-phone AI runs, Google\'s AI software may send Google technical usage information, such as an identifier for this installation, device and app details, errors, speed and the size of a request. It does not include your words, and femio adds none of your records to it. If you tap Download under “Translate for the AI on this phone”, Google’s ML Kit downloads a language file of about 30 MB; translation then runs on the phone, and the pair of languages may be part of that usage data. Speech to text, translation and reading your documents all run on the phone: no audio, text or document is sent.';
+      'If you tap Download, Android\'s AI service (AICore, run by Google) downloads Gemini Nano and keeps it up to date. Whenever the on-phone AI runs, Google\'s AI software may send Google technical usage information, such as an identifier for this installation, device and app details, errors, speed and the size of a request. It does not include your words, and femio adds none of your records to it. If you tap Download under “Translate for the AI on this phone”, Google’s ML Kit downloads a language file of about 30 MB; translation then runs on the phone, and the pair of languages may be part of that usage data. Speech to text and translation run on the phone: no audio or text is sent. If you download an offline speech language, Android fetches it from Google. Reading your documents runs on the phone too, unless you turn on cloud reading and approve sending a page or your words (see Cloud boost). Google\'s Firebase and ML Kit libraries inside femio may also send Google their own technical reports, such as errors and usage counts, never your records. Checking Cloud boost sends one fixed sentence and an app check token, nothing about you.';
 
   @override
   String get leavePlayHeading => 'Google Play';
@@ -3237,6 +3247,9 @@ class L10nEn extends L10n {
 
   @override
   String get aiUseAskInCloud => 'Ask femio with Cloud boost';
+
+  @override
+  String get aiUseCloudCheck => 'Cloud boost check';
 
   @override
   String get aiUseTips => 'Tips for you';
@@ -3320,7 +3333,7 @@ class L10nEn extends L10n {
 
   @override
   String get assistIntroCloudBody =>
-      'If this phone cannot run the AI itself, you can let a general question you approve, or four broad facts, go to Google\'s cloud AI. It stays off unless you turn it on.';
+      'If the AI on this phone isn\'t ready, you can let a general question you approve, four broad facts, or a report, visit notes or a Say it note you approve go to Google\'s cloud AI. Each stays off unless you turn it on.';
 
   @override
   String get assistIntroCloudAction => 'Choose Cloud boost';
@@ -3711,7 +3724,7 @@ class L10nEn extends L10n {
 
   @override
   String get aiLedgerIntro =>
-      'Each time femio used a model, it is listed here, newest first. For Cloud boost, the exact text that was sent is kept as your receipt. This list stays on this phone: it is not in your backup, and \"Delete everything\" removes it.';
+      'Each time femio used a model, it is listed here, newest first. For Cloud boost, the exact text that was sent is kept as your receipt; a page picture is noted, not copied. This list stays on this phone: it is not in your backup, and \"Delete everything\" removes it.';
 
   @override
   String get aiLedgerEmpty => 'femio has not used a model yet.';
@@ -3987,7 +4000,7 @@ class L10nEn extends L10n {
 
   @override
   String get scanReading =>
-      'The AI on this phone is reading your document. This can take up to a minute.';
+      'Reading your document. This can take up to a minute.';
 
   @override
   String get scanIntro =>
@@ -4121,7 +4134,7 @@ class L10nEn extends L10n {
   String get afterVisitRead => 'Make a draft';
 
   @override
-  String get afterVisitReading => 'Reading on this phone…';
+  String get afterVisitReading => 'Reading…';
 
   @override
   String get afterVisitCheck =>
@@ -4220,7 +4233,7 @@ class L10nEn extends L10n {
 
   @override
   String get addResultHint =>
-      'Take a photo or choose a file: lab results, scans, reports. It stays on this phone.';
+      'Take a photo or choose a file: lab results, scans, reports. It stays on this phone unless you share it or approve cloud reading.';
 
   @override
   String get addBrowseGuides => 'Browse the guides';
@@ -4364,7 +4377,7 @@ class L10nEn extends L10n {
 
   @override
   String get recDocPrivate =>
-      'Documents and photos you add stay on your phone, sealed like the rest of your record, and travel only inside the backup file you save.';
+      'Documents and photos you add stay on your phone, sealed like the rest of your record. They leave it only inside the backup file you save, when you share one, or when you approve sending a page to Google\'s cloud AI for reading.';
 
   @override
   String get backupTooLarge =>
@@ -5139,7 +5152,7 @@ class L10nEn extends L10n {
   String get chatNew => 'New chat';
 
   @override
-  String get chatFollowUpHint => 'Ask a follow-up…';
+  String get chatFollowUpHint => 'Ask another question…';
 
   @override
   String get chatStarterAttach => 'Ask about a report or result';
@@ -5172,9 +5185,6 @@ class L10nEn extends L10n {
   String get chatLogButton => 'Log how I feel';
 
   @override
-  String get chatTryAsking => 'Or try a question';
-
-  @override
   String get aiModeChipOff => 'AI off';
 
   @override
@@ -5201,4 +5211,18 @@ class L10nEn extends L10n {
 
   @override
   String get settingsLicences => 'Open-source licences';
+
+  @override
+  String get assistantOnDeviceNeedsUpdate =>
+      'This phone supports Gemini Nano, but Google\'s AI service (AICore) needs an update from Google Play first. Until then femio answers from its trusted sources, and Cloud boost can summarise them.';
+
+  @override
+  String get askNanoNeedsUpdate =>
+      'Gemini Nano needs Google\'s AICore service to be updated on this phone (Settings → Assistant → Update AICore). Until then femio shows the trusted sources word for word.';
+
+  @override
+  String get aicoreUpdateButton => 'Update AICore';
+
+  @override
+  String get chatAskHint => 'Type your health question';
 }

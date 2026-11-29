@@ -1198,7 +1198,7 @@
           },
           {
             "lead": "How long it is kept.",
-            "body": "femio has no server and keeps none of it. Under the paid terms we use, Google does not use it to improve its products. Google keeps it for up to 55 days to detect misuse, and people at Google may review content that its systems flag as misuse. We keep Google’s optional request logging switched off."
+            "body": "femio has no server and keeps none of it. Under the paid terms we use, Google does not use it to improve its products. Google logs it for a limited time, only to detect and stop misuse and for legal requirements, and people at Google may review content that its systems flag as misuse. To run the service, Google also records technical usage details, such as request size, errors and device or app identifiers. We keep Google’s optional request logging switched off."
           },
           {
             "lead": "Your record of consent.",
@@ -1206,7 +1206,7 @@
           },
           {
             "lead": "Turning it off.",
-            "body": "One tap, on the Cloud boost screen or in Settings, Assistant. That stops anything new being sent. Nothing sent carries your name or an account, so neither we nor Google can find your past requests to delete them; Google deletes them within 55 days."
+            "body": "One tap, on the Cloud boost screen or in Settings, Assistant. That stops anything new being sent. Nothing sent carries your name or an account, so neither we nor Google can find your past requests to delete them; Google deletes them after a limited time."
           }
         ]
       },
@@ -1315,7 +1315,7 @@
       },
       {
         "heading": "Who receives it",
-        "body": "Cloud boost: Google LLC, through Firebase AI Logic (Gemini Developer API, paid tier), as our processor, only after your consent and only for the uses you ticked. Google’s privacy contact: policies.google.com/privacy. We have no affiliates that receive it. We do not sell it, and we do not share it with advertisers, data brokers or analytics companies. Requests sent to Google carry no name or account, so a deletion request cannot be matched to them; Google deletes them within 55 days. Separately, whenever the app uses Google’s AI software, even with Cloud boost off, that software may send Google technical usage data (device and app details, an identifier for this installation, errors and timings); femio adds none of your health data to it. When you share or export a file yourself, such as a document, your visit summary, a spreadsheet of your logs or a report about an AI answer, it goes to the app or place you pick; femio does not send it."
+        "body": "Cloud boost: Google LLC, through Firebase AI Logic (Gemini Developer API, paid tier), as our processor, only after your consent and only for the uses you ticked. Google’s privacy contact: policies.google.com/privacy. We have no affiliates that receive it. We do not sell it, and we do not share it with advertisers, data brokers or analytics companies. Requests sent to Google carry no name or account, so a deletion request cannot be matched to them; Google deletes them after a limited time. Separately, whenever the app uses Google’s AI software, even with Cloud boost off, that software may send Google technical usage data (device and app details, an identifier for this installation, errors and timings); femio adds none of your health data to it. When you share or export a file yourself, such as a document, your visit summary, a spreadsheet of your logs or a report about an AI answer, it goes to the app or place you pick; femio does not send it."
       },
       {
         "heading": "Your consent",

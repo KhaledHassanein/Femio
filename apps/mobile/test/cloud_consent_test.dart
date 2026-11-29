@@ -109,7 +109,7 @@ void main() {
   test('a consent given on the version 1 text (which promised names were removed) lapses', () {
     // Version 2 corrected the redaction sentence (PRIV-1); version 3 is the one AI wizard. Each
     // time she must agree again to the new text.
-    expect(cloudConsentVersion, 3);
+    expect(cloudConsentVersion, 4);
     final v1 = CloudConsent.fromJson([
       {'purposes': ['questions', 'tips'], 'at': at, 'version': 1},
     ]);
