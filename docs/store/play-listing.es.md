@@ -22,7 +22,7 @@ femio: salud y bienestar de la mujer, con ayuda de IA. Una aplicación privada p
 Por qué femio
 • Privacidad desde el diseño. Sin cuenta, sin anuncios, sin analítica propia. Diario cifrado en tu teléfono, tras un bloqueo que tú eliges. Tú decides cuándo guardar un archivo de copia de seguridad, y dónde.
 • Predicciones realistas. femio muestra tu próxima regla y tu ventana fértil como un rango con un nivel de confianza, nunca una fecha «segura». Si tus ciclos son irregulares o tienes SOP (síndrome de ovario poliquístico), no hay contador de retraso ni falsa precisión.
-• Un asistente que respeta tu privacidad. «Pregunta a femio» responde solo con fuentes fiables y las cita. «Dilo con tus palabras» convierte «ayer cólicos, hoy manchado» en entradas que revisas; no se guarda nada hasta que tocas el botón. «Para ti» sugiere consejos, y «¿Por qué veo esto?» muestra los datos detrás de cada uno. «Lo que hizo la IA» lista cada uso de un modelo. Todo funciona en tu teléfono si admite Gemini Nano; si no, femio usa su propia lista de palabras.
+• Un asistente que respeta tu privacidad. «Pregunta a femio» responde con fuentes fiables y las cita; toda otra respuesta de IA va marcada. «Dilo con tus palabras» convierte «ayer cólicos, hoy manchado» en entradas que revisas; no se guarda nada hasta que tocas el botón. «Para ti» sugiere consejos, y «¿Por qué veo esto?» muestra los datos detrás de cada uno. «Lo que hizo la IA» lista cada uso de un modelo. Todo funciona en tu teléfono si admite Gemini Nano; si no, femio usa su propia lista de palabras.
 • Escrito por un médico. Cada artículo de la biblioteca enumera sus fuentes.
 • Todo sigue a tu alcance, en un solo registro que crece contigo: cuando pasas de buscar embarazo a estar embarazada, femio añade el embarazo al mismo registro. No se borra nada.
 • Inglés, árabe, francés y español, con diseño de derecha a izquierda y fechas hiyrí junto a las gregorianas.
@@ -46,11 +46,10 @@ Embarazo
 • Tus citas en tu teléfono, con aviso el día anterior si quieres
 
 Privacidad desde el diseño
-• Carpeta de consulta con tus propias preguntas, en un segundo idioma si hace falta, compartida con el menú de compartir
+• Carpeta de consulta con tus propias preguntas, en un segundo idioma si hace falta
 • Los recordatorios preguntan primero. Solo dicen «femio: Abre la app», salvo que escribas tus palabras para un recordatorio de medicamento
-• Copia de seguridad y restauración desde un archivo que tú guardas
 • Borra todo en un solo paso
-• Cloud boost está desactivado salvo que tú lo actives. Solo para teléfonos sin IA integrada, y solo si tú lo aceptas, envía a la IA de Google una pregunta general que tú apruebas (sin números, correos ni enlaces; ves y editas el texto exacto antes) o cuatro datos generales. Nunca tu diario, tus notas ni tus fechas.
+• Cloud boost está desactivado salvo que tú lo actives. Solo para teléfonos sin IA integrada, y solo si tú lo aceptas, envía a la IA de Google solo lo que apruebas: una pregunta general (sin números, correos ni enlaces; ves y editas el texto antes), cuatro datos generales o, con la lectura en la nube, un informe o una nota que revisas en una vista previa. Nada más de tu registro.
 • Google Play gestiona las actualizaciones y la solicitud ocasional de valoración; femio no le envía nada tuyo.
 
 Importante

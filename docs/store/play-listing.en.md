@@ -26,9 +26,9 @@ femio: AI-assisted women's health & wellness. A private tracker for your period,
 Why femio
 • Private by design. No account, no sign-up, no ads and no analytics of our own. Your log is stored encrypted on your phone, behind an app lock you choose. You decide when to save a backup file, and where.
 • Honest predictions. femio shows your next period and fertile window as a range with a confidence level, never one "certain" date. If your cycles are irregular or you have PCOS, there is no "late" counter and no false precision.
-• An assistant that respects your privacy. Ask femio answers only from trusted sources, with citations. Say it turns "yesterday cramps, today spotting", even several days in one note, into entries you check first; nothing is saved until you tap. For you suggests tips, and "Why am I seeing this?" shows the facts behind each one. "What the AI did" lists every time femio used a model. It all runs on your phone where your phone supports Gemini Nano, and femio's own word list is used otherwise.
+• An assistant that respects your privacy. Ask femio answers from trusted sources, with citations; any AI answer beyond them is labelled. Say it turns "yesterday cramps, today spotting", even several days in one note, into entries you check first; nothing is saved until you tap. For you suggests tips, and "Why am I seeing this?" shows the facts behind each one. "What the AI did" lists every time femio used a model. It all runs on your phone with Gemini Nano where supported, or with femio's own word list.
 • Written by a physician, with sources. The in-app library explains ovulation, PCOS, early pregnancy and every week of pregnancy.
-• Everything stays open to you. femio adapts its home screen to where you are (period tracking, trying to conceive, pregnant or PCOS), and every article and tool stays one tap away.
+• Everything stays open to you: the home screen adapts to where you are, and every article and tool stays one tap away.
 • One record that grows with you. When you move from trying to pregnant, femio adds pregnancy to the same record. Nothing is deleted.
 • English, Arabic, French and Spanish, with right-to-left layout and Hijri dates beside Gregorian.
 
@@ -54,10 +54,9 @@ Pregnancy
 Private by design
 • A visit pack with your own questions, in a second language if the clinic needs one, shared through your phone's share sheet
 • Reminders ask first. They say only "femio: Open the app", unless you write your own words for a medicine reminder
-• App lock and encrypted storage on your phone
 • Backup and restore from a file you save yourself
 • Delete everything in one step
-• Cloud boost is off unless you turn it on. Only for phones without on-phone AI, and only if you agree, it sends a general question you approve (numbers, e-mail addresses and links removed; you see and edit the exact text first) or four broad facts, to Google's AI. Never your log, notes or dates.
+• Cloud boost is off unless you turn it on. Only for phones without on-phone AI, and only if you agree, it sends Google's AI only what you approve: a general question (numbers, e-mail addresses and links removed; you see and edit the exact text first), four general facts, or, with cloud reading on, one report or note you check on a preview. Nothing else from your record.
 • Google Play handles app updates and the occasional rating request; femio sends it nothing of yours.
 
 Important
